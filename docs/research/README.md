@@ -6,14 +6,38 @@ Last checked: 2026-12-29
 
 ## Fields
 
-- [Web development](fields/web.md). You build what people open in a browser.
-- [AI and data](fields/ai-data.md). You turn data into answers, or build software around AI models.
-- [Mobile apps](fields/mobile.md). You build apps for phones.
-- [Backend and cloud](fields/backend-cloud.md). You build the servers and data behind every app.
-- [Cybersecurity](fields/cybersecurity.md). You find weak points before someone else does. Only with permission.
+Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources.
+
+Web development:
+
+- [Frontend](fields/frontend.md). You build the part of a website people see and click.
+- [Backend](fields/backend.md). You build the servers and data behind every app.
+- [Full stack](fields/full-stack.md). You build the whole thing: page, server and database.
+
+AI and data:
+
+- [AI engineering](fields/ai-engineering.md). You build software around AI models that someone else trained.
+- [Data](fields/data.md). You turn raw data into answers people can use.
+- [LLMs](fields/llms.md). You learn how language models work inside, then train, tune or run one.
+- [Python for science](fields/python-science.md). You use Python to calculate, simulate and plot, for lab work, engineering or research.
+
+Security:
+
+- [Cybersecurity and low-level languages](fields/cybersecurity.md). You learn how systems break, down to the memory, so you can protect them. Only with permission.
+- [Red teaming](fields/red-teaming.md). You are paid to attack a system the way a real attacker would, then explain how to stop it.
+
+Building:
+
+- [Vibe coding and Claude Code skills](fields/vibe-coding.md). You describe what you want, an AI agent writes the code, and you check it.
+- [Software architecture](fields/software-architecture.md). You decide how the parts of a system fit together, and what each choice costs.
 - [Games](fields/games.md). You make things people play. Finish small ones.
-- [Embedded](fields/embedded.md). You program things that aren't computers: sensors, robots, machines.
-- [Desktop and systems](fields/desktop-systems.md). You build desktop apps, or the software underneath them.
+
+Not on the current field list. These are shorter pages from the first round, kept until the owner decides:
+
+- [Mobile apps](fields/mobile.md)
+- [Backend and cloud](fields/backend-cloud.md). Partly covered by Backend. Still the only page with Kubernetes and AWS courses
+- [Embedded](fields/embedded.md)
+- [Desktop and systems](fields/desktop-systems.md)
 
 ## Languages
 
@@ -58,10 +82,14 @@ The rankings disagree because they measure different things.
 - **Links** were opened by script, except those marked †, which block scripts. Links to roadmap.sh and the price sources on Class Central and DataCamp were not opened either.
 - **Prices** were compared with the page in the "Price source" column, where that page could be read. Several of those pages are run by course sellers or earn commission. Boot.dev, Scrimba and DataCamp review their own rivals. Check the provider before publishing a price.
 - **Videos** were confirmed to exist, with their title and channel. They were not watched.
+- **History dates** were checked against the linked page. Many of those pages are Wikipedia, because the W3C blocks scripts and the CERN pages tried had moved.
+- **Goals, verdicts and "our view"** are written for LearnKernel. They are opinions.
 - **Stars and last push** come from [ecosyste.ms](https://repos.ecosyste.ms/), which can be a few days behind GitHub. No listed repository is archived.
-- **roadmap.sh** gave the list of topics only. Its [terms](https://roadmap.sh/terms) ban automated access and derivative works, so nothing was copied and the site only links to it.
+- **roadmap.sh** gave the list of topics only. Its [terms](https://roadmap.sh/terms) ban automated access and derivative works, so its roadmaps were not read by script and nothing was copied. The order and content of each page are our own.
 
 ## Watch out for
 
+- TryHackMe's price could not be re-read in the second check. Open the page before publishing it.
+- Coursera Plus prices are list prices. Coursera was showing a sale for new subscribers.
 - The Helsinki Java course is listed, but the university no longer updates it.
 - ISC2's free entry-level security certificate offer closed on May 20, 2026, so ignore older guides that recommend it.
