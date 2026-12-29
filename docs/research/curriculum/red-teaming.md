@@ -48,15 +48,15 @@ This list is about attacking AI systems. The page also covers ordinary networks 
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| Shared lists of attacks | Learn | So your report uses words others know | OWASP Top 10 for LLM apps; excessive agency; system prompt leakage | [genai.owasp.org](https://genai.owasp.org/llm-top-10/) |
-| Tools that lie to agents | Learn | A tool description can hide an instruction | MCP tool poisoning; tool shadowing; least privilege; human approval | [owasp.github.io](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-4-Test/2-4-6-AI-LLM-Application-Security-Testing) |
-| Attacks over many messages | Learn | One polite question at a time | Crescendo; tree of attacks; multi-turn testing | [microsoft.github.io](https://microsoft.github.io/PyRIT/latest) |
-| Judging the result | Learn | Decide what counts as a break before you start | scorers; false alarms; repeat runs; checking by hand | [microsoft.github.io](https://microsoft.github.io/PyRIT/latest) |
-| Search and memory attacks | Later | The poisoned page your chatbot reads | RAG poisoning; vector and embedding weaknesses | [genai.owasp.org](https://genai.owasp.org/llm-top-10/) |
-| More than text | Later | An image can carry an instruction | images; audio; files | [microsoft.github.io](https://microsoft.github.io/PyRIT/latest/red-teaming/red-teaming) |
-| A standard for the vocabulary | Later | Free from NIST, and dry | adversarial machine learning terms; attack stages | [csrc.nist.gov](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| Shared lists of attacks | Learn | So your report uses words others know | OWASP Top 10 for LLM apps; excessive agency; system prompt leakage | [genai.owasp.org](https://genai.owasp.org/llm-top-10/) | 3 |
+| Tools that lie to agents | Learn | A tool description can hide an instruction | MCP tool poisoning; tool shadowing; least privilege; human approval | [owasp.github.io](https://owasp.github.io/DevSecOpsGuideline/2-Process/2-4-Test/2-4-6-AI-LLM-Application-Security-Testing) | 1 |
+| Attacks over many messages | Learn | One polite question at a time | Crescendo; tree of attacks; multi-turn testing | [microsoft.github.io](https://microsoft.github.io/PyRIT/latest) | 2 |
+| Judging the result | Learn | Decide what counts as a break before you start | scorers; false alarms; repeat runs; checking by hand | [microsoft.github.io](https://microsoft.github.io/PyRIT/latest) | 2 |
+| Search and memory attacks | Later | The poisoned page your chatbot reads | RAG poisoning; vector and embedding weaknesses | [genai.owasp.org](https://genai.owasp.org/llm-top-10/) | 1 |
+| More than text | Later | An image can carry an instruction | images; audio; files | [microsoft.github.io](https://microsoft.github.io/PyRIT/latest/red-teaming/red-teaming) | 1 |
+| A standard for the vocabulary | Later | Free from NIST, and dry | adversarial machine learning terms; attack stages | [csrc.nist.gov](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) | 0 |
 
 ## Where the topics come from
 

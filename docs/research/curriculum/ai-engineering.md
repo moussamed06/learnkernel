@@ -45,15 +45,15 @@ Last checked: 2026-12-29
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| Evals | Learn | The biggest gap here. Without tests you are guessing | test sets; graders; regression tests; promptfoo | [anthropic.com](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) |
-| Context engineering | Learn | What the model sees matters more than clever wording | choosing what goes in; long inputs; prompt caching | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
-| MCP | Learn | One standard plug for tools | MCP servers and clients | [modelcontextprotocol.io](https://modelcontextprotocol.io/docs/getting-started/intro) |
-| Structured output | Learn | Answers your code can use | JSON schema; checking the result | [developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs) |
-| Better retrieval | Later | When RAG finds the wrong page | hybrid search; reranking; measuring retrieval | [anthropic.com](https://www.anthropic.com/news/contextual-retrieval) |
-| Watching it in production | Learn | Know cost, speed and failures | tracing; cost and latency; fallbacks | [langfuse.com](https://langfuse.com/docs) |
-| Reasoning models | Learn | Slower, dearer, better at hard steps | when to use one; effort settings | [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| Evals | Learn | The biggest gap here. Without tests you are guessing | test sets; graders; regression tests; promptfoo | [anthropic.com](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | 0 |
+| Context engineering | Learn | What the model sees matters more than clever wording | choosing what goes in; long inputs; prompt caching | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | 1 |
+| MCP | Learn | One standard plug for tools | MCP servers and clients | [modelcontextprotocol.io](https://modelcontextprotocol.io/docs/getting-started/intro) | 1 |
+| Structured output | Learn | Answers your code can use | JSON schema; checking the result | [developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs) | 2 |
+| Better retrieval | Later | When RAG finds the wrong page | hybrid search; reranking; measuring retrieval | [anthropic.com](https://www.anthropic.com/news/contextual-retrieval) | 1 |
+| Watching it in production | Learn | Know cost, speed and failures | tracing; cost and latency; fallbacks | [langfuse.com](https://langfuse.com/docs) | 0 |
+| Reasoning models | Learn | Slower, dearer, better at hard steps | when to use one; effort settings | [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning) | 2 |
 
 ## Changed since the roadmap
 

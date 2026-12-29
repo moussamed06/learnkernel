@@ -52,16 +52,16 @@ Last checked: 2026-12-29
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| Reliability targets | Learn | Decide how good is good enough | SLIs; SLOs; error budgets | [sre.google](https://sre.google/sre-book/service-level-objectives/) |
-| Incidents | Learn | What to do at 3 a.m., and what to write afterwards | on-call; runbooks; blameless postmortems | [sre.google](https://sre.google/sre-book/postmortem-culture/) |
-| Supply chain security | Learn | Prove what you are shipping | image scanning; SBOM; signing with Cosign; SLSA | [slsa.dev](https://slsa.dev/) |
-| Cloud access rules | Learn | Give each thing only the access it needs | IAM; least privilege; short-lived credentials | [docs.aws.amazon.com](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
-| Cost | Later | The bill is also your job | FinOps; budgets; alerts | [finops.org](https://www.finops.org/introduction/what-is-finops/) |
-| Kubernetes extras | Later | You will need these soon after the basics | Helm; Gateway API | [gateway-api.sigs.k8s.io](https://gateway-api.sigs.k8s.io/) |
-| Platform engineering | Later | Tools that let other teams help themselves | internal developer platform; self-service | [tag-app-delivery.cncf.io](https://tag-app-delivery.cncf.io/whitepapers/platforms/) |
-| Measuring delivery | Later | Are we getting better | DORA metrics | [dora.dev](https://dora.dev/guides/dora-metrics-four-keys/) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| Reliability targets | Learn | Decide how good is good enough | SLIs; SLOs; error budgets | [sre.google](https://sre.google/sre-book/service-level-objectives/) | 0 |
+| Incidents | Learn | What to do at 3 a.m., and what to write afterwards | on-call; runbooks; blameless postmortems | [sre.google](https://sre.google/sre-book/postmortem-culture/) | 0 |
+| Supply chain security | Learn | Prove what you are shipping | image scanning; SBOM; signing with Cosign; SLSA | [slsa.dev](https://slsa.dev/) | 1 |
+| Cloud access rules | Learn | Give each thing only the access it needs | IAM; least privilege; short-lived credentials | [docs.aws.amazon.com](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) | 1 |
+| Cost | Later | The bill is also your job | FinOps; budgets; alerts | [finops.org](https://www.finops.org/introduction/what-is-finops/) | 0 |
+| Kubernetes extras | Later | You will need these soon after the basics | Helm; Gateway API | [gateway-api.sigs.k8s.io](https://gateway-api.sigs.k8s.io/) | 0 |
+| Platform engineering | Later | Tools that let other teams help themselves | internal developer platform; self-service | [tag-app-delivery.cncf.io](https://tag-app-delivery.cncf.io/whitepapers/platforms/) | 0 |
+| Measuring delivery | Later | Are we getting better | DORA metrics | [dora.dev](https://dora.dev/guides/dora-metrics-four-keys/) | 0 |
 
 ## Changed since the roadmap
 

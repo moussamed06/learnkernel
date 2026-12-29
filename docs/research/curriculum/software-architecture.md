@@ -47,18 +47,18 @@ Last checked: 2026-12-29
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| Writing decisions down | Learn | Future you will ask why | architecture decision records (ADRs) | [adr.github.io](https://adr.github.io/) |
-| Diagrams people understand | Learn | Simpler than UML for most teams | C4 model | [c4model.com](https://c4model.com/) |
-| Quality goals | Learn | Choose what matters most, because you can't have it all | performance; availability; security; cost; trade-offs | [aws.amazon.com](https://aws.amazon.com/architecture/well-architected/) |
-| Modular monolith | Learn | Tidy inside, one app outside | modules; boundaries; splitting later | [martinfowler.com](https://martinfowler.com/bliki/MonolithFirst.html) |
-| Event-driven systems | Later | Parts that react, not call | events; outbox; sagas | [martinfowler.com](https://martinfowler.com/articles/201701-event-driven.html) |
-| Seeing it run | Learn | You can't improve what you can't see | logs, metrics and traces; SLOs; failure planning | [opentelemetry.io](https://opentelemetry.io/docs/concepts/observability-primer/) |
-| Teams and systems | Later | Software ends up shaped like the company | Conway's law; team boundaries | [martinfowler.com](https://martinfowler.com/bliki/ConwaysLaw.html) |
-| Checks that run by themselves | Later | Rules nobody has to remember | fitness functions; architecture tests | [thoughtworks.com](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) |
-| AI in the design | Learn | A part that is sometimes wrong | where a model fits; cost; fallbacks; what agents may touch | [martinfowler.com](https://martinfowler.com/articles/gen-ai-patterns/) |
-| Threat modeling | Learn | Cheaper before the build | trust boundaries; data flows; STRIDE | [owasp.org](https://owasp.org/www-community/Threat_Modeling) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| Writing decisions down | Learn | Future you will ask why | architecture decision records (ADRs) | [adr.github.io](https://adr.github.io/) | 1 |
+| Diagrams people understand | Learn | Simpler than UML for most teams | C4 model | [c4model.com](https://c4model.com/) | 2 |
+| Quality goals | Learn | Choose what matters most, because you can't have it all | performance; availability; security; cost; trade-offs | [aws.amazon.com](https://aws.amazon.com/architecture/well-architected/) | 1 |
+| Modular monolith | Learn | Tidy inside, one app outside | modules; boundaries; splitting later | [martinfowler.com](https://martinfowler.com/bliki/MonolithFirst.html) | 1 |
+| Event-driven systems | Later | Parts that react, not call | events; outbox; sagas | [martinfowler.com](https://martinfowler.com/articles/201701-event-driven.html) | 1 |
+| Seeing it run | Learn | You can't improve what you can't see | logs, metrics and traces; SLOs; failure planning | [opentelemetry.io](https://opentelemetry.io/docs/concepts/observability-primer/) | 0 |
+| Teams and systems | Later | Software ends up shaped like the company | Conway's law; team boundaries | [martinfowler.com](https://martinfowler.com/bliki/ConwaysLaw.html) | 0 |
+| Checks that run by themselves | Later | Rules nobody has to remember | fitness functions; architecture tests | [thoughtworks.com](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) | 0 |
+| AI in the design | Learn | A part that is sometimes wrong | where a model fits; cost; fallbacks; what agents may touch | [martinfowler.com](https://martinfowler.com/articles/gen-ai-patterns/) | 0 |
+| Threat modeling | Learn | Cheaper before the build | trust boundaries; data flows; STRIDE | [owasp.org](https://owasp.org/www-community/Threat_Modeling) | 1 |
 
 ## Where the topics come from
 

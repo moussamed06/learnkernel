@@ -48,14 +48,14 @@ Last checked: 2026-12-29
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| Context engineering | Learn | Long tasks fail when the window fills with noise | context rot; compaction; loading things only when needed | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
-| Approval and least access | Learn | OWASP has a separate list for agents | human approval; narrow tool permissions; undo; audit log | [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) |
-| Agent skills | Learn | Instructions an agent loads when it needs them | SKILL.md; AGENTS.md | [agentskills.io](https://agentskills.io/) |
-| Several agents | Later | Only after one agent works | orchestrator and workers; handoffs; A2A | [a2a-protocol.org](https://a2a-protocol.org/latest/) |
-| Computer use | Later | An agent that clicks. Slow, and easy to trick | browser agents; desktop control | [platform.claude.com](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) |
-| Long-running work | Later | What happens when it stops halfway | saving progress; resuming; budgets and stop limits | [docs.langchain.com](https://docs.langchain.com/oss/python/langgraph/durable-execution) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| Context engineering | Learn | Long tasks fail when the window fills with noise | context rot; compaction; loading things only when needed | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | 1 |
+| Approval and least access | Learn | OWASP has a separate list for agents | human approval; narrow tool permissions; undo; audit log | [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) | 0 |
+| Agent skills | Learn | Instructions an agent loads when it needs them | SKILL.md; AGENTS.md | [agentskills.io](https://agentskills.io/) | 1 |
+| Several agents | Later | Only after one agent works | orchestrator and workers; handoffs; A2A | [a2a-protocol.org](https://a2a-protocol.org/latest/) | 0 |
+| Computer use | Later | An agent that clicks. Slow, and easy to trick | browser agents; desktop control | [platform.claude.com](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) | 0 |
+| Long-running work | Later | What happens when it stops halfway | saving progress; resuming; budgets and stop limits | [docs.langchain.com](https://docs.langchain.com/oss/python/langgraph/durable-execution) | 0 |
 
 ## Changed since the roadmap
 

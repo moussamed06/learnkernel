@@ -51,17 +51,17 @@ Last checked: 2026-12-29
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| The ones already in your language | Learn | You'll use these far more than you'll write them | deque; Counter; heapq; sets | [docs.python.org](https://docs.python.org/3/library/collections.html) |
-| Sorting by a rule | Learn | What you actually do at work | sort keys; stable sorts; sorting by two things | [docs.python.org](https://docs.python.org/3/howto/sorting.html) |
-| Hash collisions | Learn | Why a fast table can turn slow | hash functions; collisions; load factor; resizing | [en.wikipedia.org](https://en.wikipedia.org/wiki/Hash_table) |
-| Average cost | Later | One slow step can be fine | amortized cost; growing lists | [en.wikipedia.org](https://en.wikipedia.org/wiki/Amortized_analysis) |
-| Order with dependencies | Later | What must be built first | topological sort; cycle detection | [cp-algorithms.com](https://cp-algorithms.com/graph/topological-sort.html) |
-| Working with bits | Later | Small tricks, some still useful | AND, OR, XOR; masks | [cp-algorithms.com](https://cp-algorithms.com/algebra/bit-manipulation.html) |
-| Finding text | Later | How search inside a file works | prefix function; KMP; rolling hash | [cp-algorithms.com](https://cp-algorithms.com/string/prefix-function.html) |
-| Problems nobody can solve fast | Later | Know when to settle for good enough | NP-complete problems; approximation | [en.wikipedia.org](https://en.wikipedia.org/wiki/NP-completeness) |
-| Good enough structures | Later | A little wrong, very small | Bloom filters; approximate counts | [en.wikipedia.org](https://en.wikipedia.org/wiki/Bloom_filter) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| The ones already in your language | Learn | You'll use these far more than you'll write them | deque; Counter; heapq; sets | [docs.python.org](https://docs.python.org/3/library/collections.html) | 2 |
+| Sorting by a rule | Learn | What you actually do at work | sort keys; stable sorts; sorting by two things | [docs.python.org](https://docs.python.org/3/howto/sorting.html) | 2 |
+| Hash collisions | Learn | Why a fast table can turn slow | hash functions; collisions; load factor; resizing | [en.wikipedia.org](https://en.wikipedia.org/wiki/Hash_table) | 2 |
+| Average cost | Later | One slow step can be fine | amortized cost; growing lists | [en.wikipedia.org](https://en.wikipedia.org/wiki/Amortized_analysis) | 1 |
+| Order with dependencies | Later | What must be built first | topological sort; cycle detection | [cp-algorithms.com](https://cp-algorithms.com/graph/topological-sort.html) | 1 |
+| Working with bits | Later | Small tricks, some still useful | AND, OR, XOR; masks | [cp-algorithms.com](https://cp-algorithms.com/algebra/bit-manipulation.html) | 0 |
+| Finding text | Later | How search inside a file works | prefix function; KMP; rolling hash | [cp-algorithms.com](https://cp-algorithms.com/string/prefix-function.html) | 0 |
+| Problems nobody can solve fast | Later | Know when to settle for good enough | NP-complete problems; approximation | [en.wikipedia.org](https://en.wikipedia.org/wiki/NP-completeness) | 0 |
+| Good enough structures | Later | A little wrong, very small | Bloom filters; approximate counts | [en.wikipedia.org](https://en.wikipedia.org/wiki/Bloom_filter) | 0 |
 
 ## Where the topics come from
 

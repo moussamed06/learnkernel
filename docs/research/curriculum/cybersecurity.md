@@ -60,18 +60,18 @@ Last checked: 2026-12-29
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| AI security | Learn | The most reported skills need in ISC2's 2026 study, at 41% | prompt injection; securing AI agents; MITRE ATLAS; AI-made phishing and deepfakes | [isc2.org](https://www.isc2.org/Insights/2026/12/5-takeaways-from-the-2026-isc2-cybersecurity-workforce-study) |
-| Cloud access rules | Learn | Cloud security came second, at 31% | IAM; least privilege; misconfiguration; shared responsibility | [isc2.org](https://www.isc2.org/Insights/2026/12/5-takeaways-from-the-2026-isc2-cybersecurity-workforce-study) |
-| Supply chain | Learn | Attack the library, reach everyone who uses it | dependencies; SBOM; signed builds | [owasp.org](https://owasp.org/Top10/2025/) |
-| Passkeys | Learn | A login that phishing can't easily copy | passkeys; FIDO2 | [fidoalliance.org](https://fidoalliance.org/passkeys/) |
-| Threat modeling | Learn | Think it through before it is built | STRIDE; trust boundaries | [owasp.org](https://owasp.org/www-community/Threat_Modeling) |
-| Ransomware | Learn | Why backups are in this list twice | how it spreads; offline backups; recovery drills | [cisa.gov](https://www.cisa.gov/stopransomware/ransomware-guide) |
-| Writing detections | Later | Turning a log into an alert | detection engineering; Sigma rules | [sigmahq.io](https://sigmahq.io/docs/guide/about.html) |
-| Containers and Kubernetes | Later | Where many apps now run | image scanning; container isolation | [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) |
-| Post-quantum cryptography | Later | NIST has published the first standards. Know that it is coming | FIPS 203, 204 and 205 | [nist.gov](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) |
-| Low-level languages | Later | You asked for these, and the roadmap only names C++ | C; assembly; Rust; memory safety; Ghidra | [cisa.gov](https://www.cisa.gov/resources-tools/resources/memory-safe-languages-reducing-vulnerabilities-modern-software-development) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| AI security | Learn | The most reported skills need in ISC2's 2026 study, at 41% | prompt injection; securing AI agents; MITRE ATLAS; AI-made phishing and deepfakes | [isc2.org](https://www.isc2.org/Insights/2026/12/5-takeaways-from-the-2026-isc2-cybersecurity-workforce-study) | 0 |
+| Cloud access rules | Learn | Cloud security came second, at 31% | IAM; least privilege; misconfiguration; shared responsibility | [isc2.org](https://www.isc2.org/Insights/2026/12/5-takeaways-from-the-2026-isc2-cybersecurity-workforce-study) | 1 |
+| Supply chain | Learn | Attack the library, reach everyone who uses it | dependencies; SBOM; signed builds | [owasp.org](https://owasp.org/Top10/2025/) | 1 |
+| Passkeys | Learn | A login that phishing can't easily copy | passkeys; FIDO2 | [fidoalliance.org](https://fidoalliance.org/passkeys/) | 2 |
+| Threat modeling | Learn | Think it through before it is built | STRIDE; trust boundaries | [owasp.org](https://owasp.org/www-community/Threat_Modeling) | 2 |
+| Ransomware | Learn | Why backups are in this list twice | how it spreads; offline backups; recovery drills | [cisa.gov](https://www.cisa.gov/stopransomware/ransomware-guide) | 1 |
+| Writing detections | Later | Turning a log into an alert | detection engineering; Sigma rules | [sigmahq.io](https://sigmahq.io/docs/guide/about.html) | 0 |
+| Containers and Kubernetes | Later | Where many apps now run | image scanning; container isolation | [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) | 0 |
+| Post-quantum cryptography | Later | NIST has published the first standards. Know that it is coming | FIPS 203, 204 and 205 | [nist.gov](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) | 0 |
+| Low-level languages | Later | You asked for these, and the roadmap only names C++ | C; assembly; Rust; memory safety; Ghidra | [cisa.gov](https://www.cisa.gov/resources-tools/resources/memory-safe-languages-reducing-vulnerabilities-modern-software-development) | 0 |
 
 ## Where the topics come from
 

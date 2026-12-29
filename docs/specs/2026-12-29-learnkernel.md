@@ -27,7 +27,9 @@ Every ranking and AI claim needs a source link and a "last checked" date. Don't 
 
 Built. `index.html` is made by `node tools/build-home.mjs` from `docs/research/fields/`. Two things differ from the list below, at the owner's request: the hero is a map where every field is a line and every skill is a stop (`tools/map.mjs`), followed by a wall of windows, "Every window is something you can build.", and the rings are windows inside windows.
 
-Full field pages: `frontend.html`, `backend.html` and `full-stack.html`, made by `node tools/build-field.mjs`. Each has its own demo in `assets/js/lab-<id>.js`, and every roadmap topic links to a free place to learn it. To add another: list its id in `PAGES` in `tools/lib.mjs`, write `tools/fields/<id>.mjs` and `assets/js/lab-<id>.js`, then run both build scripts.
+Every field except Data has a page, made by `node tools/build-field.mjs` from `docs/research/`. The roadmap is drawn as a line: a stop for every part, its topics on the branch (blue learn, yellow later, red skip). The `Ring` column in `docs/research/curriculum/<id>.md` places the parts we added.
+
+`frontend.html`, `backend.html` and `full-stack.html` are the deep ones: nearly every topic links to a free place to learn it, and each has its own demo and advice. To make another page deep: research its topic links, add its id to `DEEP` in `tools/lib.mjs`, write `tools/fields/<id>.mjs` and `assets/js/lab-<id>.js`, then run both build scripts.
 
 1. **Hero.** "Get to the core of programming." One line under it: "What to learn, what to skip and what AI changed, for every field." Button: "Find your path".
 2. **Scroll through the rings.** The rings sit beside the text and stay in view. Each scroll step turns a ring until its gap opens, and a small dot moves inward: ring 3, 2, 1, then the core lights up. Each ring turns amber once passed.

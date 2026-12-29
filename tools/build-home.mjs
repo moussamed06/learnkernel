@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { map } from './map.mjs';
-import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, bar, logo, caret, dots, modes, page } from './lib.mjs';
+import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, DEEP, bar, logo, caret, dots, modes, page } from './lib.mjs';
 
 // Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
 const COLS = [['frontend', 'data-structures', 'machine-learning', 'devops'], ['games', 'backend', 'python-science', 'red-teaming', 'full-stack'], ['ai-agents', 'data', 'blockchain', 'software-architecture'], ['vibe-coding', 'prompt-engineering', 'ai-engineering', 'cybersecurity']];
@@ -28,7 +28,7 @@ const field = f => `
       <details class="win" id="${f.id}" name="field">
         <summary>${bar(f.name, f.color)}<span class="pic">${picture(f.id)}</span><span class="cap"><b>${f.name}</b> First project: ${esc(fix(f.rings[0][1]))}</span></summary>
         <div class="open">
-          <p class="what">${esc(f.what)}</p>${PAGES.includes(f.id) ? `\n          <a class="btn" href="${f.id}.html">See the full ${f.name} page</a>` : ''}
+          <p class="what">${esc(f.what)}</p>${PAGES.includes(f.id) ? `\n          <a class="btn" href="${f.id}.html">See the ${f.name} roadmap</a>` : ''}
           <div class="cols">
             <div><h3>What you’ll build</h3><ol class="path">${f.rings.map((r, i) => `<li><span class="ring ${RINGS[i][3]}">${3 - i}</span><span><b>${esc(fix(r[1]))}</b> ${esc(r[0])}</span></li>`).join('')}</ol></div>
             <div><h3>What to learn</h3><div class="calls">${verdicts(f)}</div></div>
@@ -111,7 +111,7 @@ const html = page({
     ${dots}
     <div class="wrap">
       <h2>Go on, open one.</h2>
-      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. ${PAGES.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')} have full pages with courses, videos and code. The others are planned.</p>
+      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Every field except Data has its own page with the whole roadmap, courses, videos and code. In ${DEEP.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')}, nearly every stop opens a free lesson. The rest are coming.</p>
       <div class="grid">${F.map(field).join('')}
       </div>
       <p class="note">Verdicts are our opinion. Last checked ${CHECKED}.</p>

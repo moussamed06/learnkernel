@@ -41,12 +41,12 @@ Last checked: 2026-12-29
 
 We searched for these ourselves. None of them is on the roadmap we were given.
 
-| Part | Verdict | Why | Topics | Source |
-| --- | --- | --- | --- | --- |
-| Context engineering | Learn | Prompting, plus everything else the model sees | choosing documents; order; trimming | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
-| Prompting reasoning models | Learn | Give the goal, not each step | effort settings; shorter instructions | [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning-best-practices) |
-| Prompt caching | Later | Put the parts that never change first | stable text first; cost | [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) |
-| Pictures and files | Later | A prompt is not only text | images; PDFs; audio | [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/vision) |
+| Part | Verdict | Why | Topics | Source | Ring |
+| --- | --- | --- | --- | --- | --- |
+| Context engineering | Learn | Prompting, plus everything else the model sees | choosing documents; order; trimming | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | 1 |
+| Prompting reasoning models | Learn | Give the goal, not each step | effort settings; shorter instructions | [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning-best-practices) | 1 |
+| Prompt caching | Later | Put the parts that never change first | stable text first; cost | [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) | 0 |
+| Pictures and files | Later | A prompt is not only text | images; PDFs; audio | [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/vision) | 0 |
 
 ## Where the topics come from
 

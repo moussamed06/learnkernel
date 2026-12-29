@@ -50,6 +50,8 @@ The 17 field pictures are in `tools/windows.mjs`.
 
 The first thing visitors see: five fields drawn as transit lines that all pass through the core. It is in `tools/map.mjs`. A line has the same color as its field's window. The map is a picture, so it keeps its colors in dark and in calm.
 
+Field pages draw their roadmap the same way: one thick line in the field's color, a stop for every part, topics on the branches. Branch colors mean the advice: blue learn, yellow later, red skip.
+
 ## Rings
 
 Rings are the progress system, taken from operating system protection rings. Learners move inward.
