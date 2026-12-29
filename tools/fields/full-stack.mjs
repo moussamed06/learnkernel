@@ -27,7 +27,6 @@ export default {
       'You’ll like it if you want to finish things, and if you’re curious about the next layer down. You may not if you’d rather know one thing deeply. Start with Frontend or Backend then, and come back.',
     ],
   },
-  extra: { TypeScript: 1, Testing: 1, Security: 1, Containers: 0, Accessibility: 2 },
   rules: [
     ['Ring 3', 'One side at a time', 'Ask about the page or the server, not “build me an app”. You need to know which half is broken.'],
     ['Ring 2', 'Draw the trip first', 'Sketch what travels where. Then let AI fill in one arrow and check it against your sketch.'],

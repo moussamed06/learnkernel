@@ -2,9 +2,10 @@
 // Run: node tools/build-home.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
+import { map } from './map.mjs';
 import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, bar, logo, caret, dots, modes, page } from './lib.mjs';
 
-// Hero: four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
+// Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
 const COLS = [['frontend', 'data-structures', 'machine-learning', 'devops'], ['games', 'backend', 'python-science', 'red-teaming', 'full-stack'], ['ai-agents', 'data', 'blockchain', 'software-architecture'], ['vibe-coding', 'prompt-engineering', 'ai-engineering', 'cybersecurity']];
 const wall = COLS.map(c => `<div>${c.map(id => `<a class="win" href="#${id}" tabindex="-1">${bar(by[id].name, by[id].color)}${picture(id)}</a>`).join('')}</div>`).join('');
 
@@ -40,24 +41,35 @@ const html = page({
   title: 'LearnKernel: get to the core of programming',
   description: `What to learn, what to skip and what AI changed, for ${F.length} fields of programming. Free, for beginners.`,
   js: 'home.js', made: 'build-home.mjs', body: `<header class="hero">
-  <div class="wall" aria-hidden="true">${wall}</div>
   <div class="wrap">
     <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a>${modes}</nav>
     <div class="copy" id="main" tabindex="-1">
-      <h1>Every window is&nbsp;<span class="soft">something you&nbsp;can&nbsp;build.</span></h1>
-      <p>What to learn, what to skip and what AI changed<span class="soft">, for every field of programming. Free, and made for beginners.</span></p>
-      <div class="acts"><a class="btn" href="#finder">Find your path</a><a class="btn plain" href="#fields">Open a window</a></div>
+      <h1>Get to the core of programming</h1>
+      <p><b>Every field is a line. Every skill is a stop.</b> <span class="soft">See where to get on, what you can skip, and what AI changed on the way.</span></p>
+      <div class="acts"><a class="btn" href="#finder">Find your line</a><a class="btn plain" href="#fields">See all ${F.length} fields</a></div>
     </div>
   </div>
+  ${map}
 </header>
 <main>
+  <section class="sheet paper show" id="windows">
+    ${dots}
+    <div class="view">
+      <div class="wall" aria-hidden="true">${wall}</div>
+      <div class="wrap"><div class="copy">
+        <h2>Every window is&nbsp;<span class="soft">something you&nbsp;can&nbsp;build.</span></h2>
+        <p>This is what waits along the lines. <span class="soft">Pick the one you wish you had made, and we’ll show you how to get there.</span></p>
+        <div class="acts"><a class="btn plain" href="#fields">Open a window</a></div>
+      </div></div>
+    </div>
+  </section>
   <section class="sheet yellow" id="rings">
     ${dots}
     <div class="wrap rings">
       <div class="nest" aria-hidden="true"><div class="n red" data-r="3"><span>3</span><div class="n blue" data-r="2"><span>2</span><div class="n pink" data-r="1"><span>1</span><div class="n green" data-r="0"><span>0</span></div></div></div></div></div>
       <div>
-        <h2>Get to the core of programming.</h2>
-        <p class="lead">Computers keep their most important code in the middle and call it the kernel. Every field here works the same way. You start at the edge, in ring 3, and build your way in. This is Frontend:</p>
+        <h2>Start at the edge. Build your way in.</h2>
+        <p class="lead">Computers keep their most important code in the middle and call it the kernel. Every field here works the same way, from ring 3 at the edge to ring 0. This is Frontend:</p>
         <ol class="steps">${RINGS.map(([n, name, q, c], i) => `<li data-r="${n}"><span class="ring ${c}">${n}</span><div><h3>${name}</h3><p>${q}</p><p class="make"><b>You make:</b> ${esc(by.frontend.rings[i][1][0].toLowerCase() + by.frontend.rings[i][1].slice(1))}.</p></div></li>`).join('')}</ol>
       </div>
     </div>

@@ -31,7 +31,6 @@ export default {
       'You’ll like it if you enjoy asking “and what if that fails?”, and if you don’t mind that nobody will ever say your work looks nice. You may not if you need to see what you made.',
     ],
   },
-  extra: { 'Safe retries': 1, 'Background jobs': 0, 'Authorization': 1, 'Dependencies': 1, 'Rate limiting and pagination': 1, 'Passkeys': 0 },
   rules: [
     ['Ring 3', 'Write it before you ask', 'Get a small script working badly. Then ask what you could have done better.'],
     ['Ring 2', 'Read every query', 'Say out loud what it returns before you run it. Never run a DELETE you can’t explain.'],
@@ -39,6 +38,6 @@ export default {
     ['Ring 0', 'Keep the keys to yourself', 'Let it draft, let it test. Changes to real data and real servers wait for you.'],
   ],
   ask: 'Here is my endpoint. Don’t rewrite it. List five ways a careless or dishonest user could break it, worst first.',
-  start: ['Full Stack Open, Helsinki', 'A real university course, free. You build servers, databases and tests, and it shows you the page side too. New to code? Write a few small scripts first.'],
+  start: ['Full Stack Open, University of Helsinki', 'A real university course, free. You build servers, databases and tests, and it shows you the page side too. New to code? Write a few small scripts first.'],
   next: ['full-stack', 'devops', 'data'],
 };

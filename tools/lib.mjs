@@ -8,11 +8,11 @@ export const SURVEY = 'https://survey.stackoverflow.co/2026';
 
 // id, name, title-bar colour. The order is the order on the page.
 export const FIELDS = [
-  ['frontend', 'Frontend', 'red'], ['backend', 'Backend', 'green'], ['full-stack', 'Full stack', 'pink'],
-  ['games', 'Games', 'blue'], ['data', 'Data', 'yellow'], ['machine-learning', 'Machine learning', 'red'],
+  ['frontend', 'Frontend', 'blue'], ['backend', 'Backend', 'pink'], ['full-stack', 'Full stack', 'green'],
+  ['games', 'Games', 'yellow'], ['data', 'Data', 'blue'], ['machine-learning', 'Machine learning', 'red'],
   ['ai-engineering', 'AI engineering', 'pink'], ['ai-agents', 'AI agents', 'green'], ['prompt-engineering', 'Prompt engineering', 'yellow'],
-  ['vibe-coding', 'Vibe coding', 'blue'], ['python-science', 'Python for science', 'yellow'], ['cybersecurity', 'Cybersecurity', 'red'],
-  ['red-teaming', 'Red teaming', 'pink'], ['devops', 'DevOps', 'blue'], ['software-architecture', 'Software architecture', 'green'],
+  ['vibe-coding', 'Vibe coding', 'blue'], ['python-science', 'Python for science', 'yellow'], ['cybersecurity', 'Cybersecurity', 'green'],
+  ['red-teaming', 'Red teaming', 'pink'], ['devops', 'DevOps', 'blue'], ['software-architecture', 'Software architecture', 'red'],
   ['data-structures', 'Data structures', 'pink'], ['blockchain', 'Blockchain', 'yellow'],
 ];
 

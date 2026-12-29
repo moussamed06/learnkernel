@@ -13,7 +13,8 @@ const link = s => { const m = s.match(/^\[(.+?)\]\((\S+)\)(?=$|[\s.,†])(.*)$/)
 const links = s => s.split('\n').filter(l => l.startsWith('- ')).map(l => link(l.slice(2)));
 const a = (l, text = l.name) => `<a href="${l.url.replace(/&/g, '&amp;')}">${esc(text)}</a>`;
 const host = u => new URL(u).hostname.replace(/^(www|en)\./, '');
-const topicList = s => s.split(/;\s*(?![^()]*\)(?!\())/).map(x => { const m = x.trim().match(/^\[(.+)\]\((https?:\S+)\)$/); return m ? a({ name: m[1], url: m[2] }) : esc(x.trim()); }).join(', ');
+const topicList = s => (/^\[?(npm|bcrypt)/.test(s) ? s : s.replace(/^\[?[a-z]/, c => c.toUpperCase())).split(/;\s*(?![^()]*\)(?!\())/).map(x => { const m = x.trim().match(/^\[(.+?)\]\((https?:[^)]*(?:\([^)]*\)[^)]*)*)\)(.*)$/); return m ? a({ name: m[1], url: m[2] }) + esc(m[3]) : esc(x.trim()); }).join(', ');
+const ORDER = ['Learn', 'Later', 'Skip'];
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const build = async id => {
@@ -22,10 +23,10 @@ const build = async id => {
 
   // Path: four rings, with every part from the curriculum
   const extra = table(section(cur, 'What the roadmap misses'));
-  for (const e of extra) if (!(e[0] in own.extra)) throw new Error(`Give "${e[0]}" a ring in tools/fields/${id}.mjs`);
+  for (const e of extra) if (!/^[0-3]$/.test(e[5])) throw new Error(`Give "${e[0]}" a ring in docs/research/curriculum/${id}.md`);
   const parts = [3, 2, 1, 0].map(n => {
     const s = cur.split(/^## /m).find(s => s.startsWith(`Ring ${n}:`));
-    return { name: cap(s.split('\n')[0].split(': ')[1]), rows: [...table(s), ...extra.filter(e => own.extra[e[0]] === n)] };
+    return { name: cap(s.split('\n')[0].split(': ')[1]), rows: [...table(s), ...extra.filter(e => +e[5] === n)].sort((x, y) => ORDER.indexOf(x[1]) - ORDER.indexOf(y[1])) };
   });
   const total = parts.reduce((t, p) => t + p.rows.length, 0);
   const ring = (p, i) => `
@@ -113,7 +114,7 @@ const build = async id => {
     <div class="wrap">
       <h2>One course. Then stop looking.</h2>
       <p class="lead">Choosing a course can feel like learning. It isn’t. If you don’t know which, take ours.</p>
-      <div class="win first"><div><p><b>Start here</b></p><h3>${esc(first.name)}</h3><p>${esc(own.start[1])}</p></div><a class="btn" href="${first.url}">Open ${esc(first.name)}</a></div>
+      <div class="win first"><div><p><b>Start here</b></p><h3>${esc(first.name)}</h3><p>${esc(own.start[1])}</p></div><a class="btn" href="${first.url}">Open the course</a></div>
       <div class="vault">
         ${box('Free courses', 'yellow', free.filter(l => l !== first).map(l => `<li>${a(l)}<span>${esc(l.rest)}</span></li>`).join(''))}
         ${box('Videos, in order', 'red', videos)}

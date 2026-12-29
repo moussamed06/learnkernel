@@ -1,9 +1,6 @@
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 document.documentElement.classList.add('js');
 
-// Hero windows open one after another
-$$('.wall .win').forEach((w, i) => w.style.setProperty('--i', (i * 7) % 17));
-
 // A link to a field opens its window
 const openField = () => {
   const d = document.getElementById(location.hash.slice(1));

@@ -40,7 +40,6 @@ export default {
     ],
   },
   // Parts we added ourselves in the curriculum, and the ring each belongs to
-  extra: { 'State and data fetching': 1, 'Design systems': 1, 'Core Web Vitals': 0, 'Server and client components': 0, 'Error tracking': 0 },
   rules: [
     ['Ring 3', 'Type it yourself', 'Ask AI what a line does. Don’t ask it for the page.'],
     ['Ring 2', 'Guess first', 'Say what you think is broken, then ask. Compare the two answers.'],

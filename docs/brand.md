@@ -46,6 +46,10 @@ The one shape we repeat: an ink outline, a colored title bar with three dots, an
 
 The 17 field pictures are in `tools/windows.mjs`.
 
+## The map
+
+The first thing visitors see: five fields drawn as transit lines that all pass through the core. It is in `tools/map.mjs`. A line has the same color as its field's window. The map is a picture, so it keeps its colors in dark and in calm.
+
 ## Rings
 
 Rings are the progress system, taken from operating system protection rings. Learners move inward.
