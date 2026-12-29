@@ -103,3 +103,25 @@ blockquote { font-size: clamp(23px, 2.5vw, 33px); font-weight: 650; letter-spaci
   .stages label span { padding: 8px 13px; } .parts label { display: flex; } .parts, .make { padding-left: 18px; padding-right: 18px; } .topics { margin-left: 0; }
   .vault { columns: 1; } .years { grid-template-columns: 1fr; border: 0; } .years li:nth-child(n) { margin: 0; border-top: var(--line) solid var(--edge); padding: 18px 0; } .years li::before { content: none; } .next { grid-template-columns: 1fr; }
 }
+
+/* Backend: the server you can ask */
+.log, .wire { font: 500 16px/1.6 var(--code); margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log { padding: 22px 22px 26px; min-height: 216px; background: var(--ink); color: var(--paper); }
+.log .q { font-weight: 700; } .log .ok { color: #4ED9A6; } .log .no { color: #FF8A70; }
+.reqs { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 9px; } .legend { width: 100%; font-size: 20px; font-weight: 800; letter-spacing: -.03em; }
+.reqs button { min-height: 48px; padding: 0 15px; font: 500 16px var(--code); color: var(--text); background: var(--surface); border: var(--line) solid var(--edge); border-radius: var(--radius-small); cursor: pointer; } .reqs button:hover { background: var(--bg); }
+.tell { margin-top: 18px; min-height: 3.1em; max-width: 34em; }
+
+/* Full stack: both ends of one app */
+.ends { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; } .ends .win:last-child { margin-top: 34px; }
+.shop { padding: 8px 18px; } .shop li + li { border-top: 1.5px solid var(--hair); }
+.shop label { display: flex; align-items: center; gap: 13px; min-height: 58px; margin: 0; } .shop label > span { display: block; min-height: 0; padding: 0; border: 0; background: none; font-size: 21px; }
+.shop label:hover > span, .shop input:checked + .box { box-shadow: none; } .shop label:hover > span { background: none; }
+.shop label > .box { flex: none; position: relative; width: 26px; height: 26px; border: var(--line) solid var(--edge); border-radius: 6px; background: var(--surface); } .shop input:checked + .box, .shop label:hover > input:checked + .box { background: var(--text); }
+.shop input:checked + .box::after { content: ""; position: absolute; left: 6px; top: 1px; width: 6px; height: 12px; border: solid var(--bg); border-width: 0 3px 3px 0; rotate: 42deg; } .shop input:checked ~ span:last-child { text-decoration: line-through; }
+.rows { display: table; margin: 0; font: 500 16px/1.3 var(--code); } .rows thead { display: table-header-group; position: static; clip-path: none; } .rows tbody { display: table-row-group; } .rows tr { display: table-row; padding: 0; }
+.rows :is(th, td), .rows tbody td:last-child { display: table-cell; width: auto; padding: 0 16px; height: 48px; vertical-align: middle; font-size: 16px; font-weight: 500; margin: 0; border-top: 1.5px solid var(--hair); } .rows thead th { border: 0; font-weight: 700; } .rows td:nth-child(n)::before { content: none; }
+.wire { margin-top: 22px; padding: 15px 18px; background: var(--ink); color: var(--paper); border: var(--line) solid var(--edge); border-radius: var(--radius-small); }
+.cut { margin-top: 16px; } .cut .tell { margin: 0 0 12px; } .cut label > span::before { content: ""; width: 16px; height: 16px; margin-right: 11px; border: 2.5px solid currentColor; border-radius: 4px; } .cut input:checked + span::before { background: currentColor; }
+@media (prefers-reduced-motion: no-preference) { .rows .new td { animation: arrive 1.1s ease-out; } @keyframes arrive { from { background: var(--yellow); color: var(--ink); } } }
+@media (max-width: 520px) { .ends { grid-template-columns: 1fr; } .ends .win:last-child { margin-top: 0; } }

@@ -99,7 +99,7 @@ const html = page({
     ${dots}
     <div class="wrap">
       <h2>Go on, open one.</h2>
-      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Frontend has a full page with courses, videos and code. The others are planned.</p>
+      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. ${PAGES.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')} have full pages with courses, videos and code. The others are planned.</p>
       <div class="grid">${F.map(field).join('')}
       </div>
       <p class="note">Verdicts are our opinion. Last checked ${CHECKED}.</p>

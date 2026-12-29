@@ -13,6 +13,7 @@ const link = s => { const m = s.match(/^\[(.+?)\]\((\S+)\)(?=$|[\s.,†])(.*)$/)
 const links = s => s.split('\n').filter(l => l.startsWith('- ')).map(l => link(l.slice(2)));
 const a = (l, text = l.name) => `<a href="${l.url.replace(/&/g, '&amp;')}">${esc(text)}</a>`;
 const host = u => new URL(u).hostname.replace(/^(www|en)\./, '');
+const topicList = s => s.split(/;\s*(?![^()]*\)(?!\())/).map(x => { const m = x.trim().match(/^\[(.+)\]\((https?:\S+)\)$/); return m ? a({ name: m[1], url: m[2] }) : esc(x.trim()); }).join(', ');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const build = async id => {
@@ -32,7 +33,7 @@ const build = async id => {
           <div class="step-head"><div class="stay"><span class="num">${3 - i}</span><div><h3>${esc(p.name)}</h3><p>${esc(f.rings[i][0])}.</p></div></div></div>
           <div class="step-body">
             <p class="make"><b>Build this:</b> ${esc(fix(f.rings[i][1]))}.</p>
-            <ul class="parts">${p.rows.map(([name, v, why, topics, src]) => `<li><label><input type="checkbox" value="${slug(name)}"><span class="box" aria-hidden="true"></span><span><b>${esc(name)}</b> <span class="tag ${VC[v]}">${v}</span><br>${esc(why)}</span></label><p class="topics">${esc((topics.startsWith('npm') ? topics : cap(topics)).replace(/; /g, ', '))}${src ? `. <a href="${link(src).url}">Source</a>` : ''}</p></li>`).join('')}</ul>
+            <ul class="parts">${p.rows.map(([name, v, why, topics, src]) => `<li><label><input type="checkbox" value="${slug(name)}"><span class="box" aria-hidden="true"></span><span><b>${esc(name)}</b> <span class="tag ${VC[v]}">${v}</span><br>${esc(why)}</span></label><p class="topics">${topicList(topics)}${src ? `. <a href="${link(src).url}">Source</a>` : ''}</p></li>`).join('')}</ul>
           </div>
         </li>`;
 
@@ -52,6 +53,7 @@ const build = async id => {
     const m = links(section(read(`docs/research/languages/${file}.md`), 'Official sources'))[0];
     return `<li>${a(m, name)}<span>${esc(note)}</span><small>${host(m.url)}</small></li>`;
   }).join('');
+  const books = md.includes('\n## Books\n') ? list('Books') : '';
   const box = (name, color, items, cls = '') => `<div class="win ${cls}">${bar(name, color)}<ul class="shelf">${items}</ul></div>`;
 
   const body = `<header class="fhero ${f.color}">
@@ -116,6 +118,7 @@ const build = async id => {
         ${box('Free courses', 'yellow', free.filter(l => l !== first).map(l => `<li>${a(l)}<span>${esc(l.rest)}</span></li>`).join(''))}
         ${box('Videos, in order', 'red', videos)}
         ${box('Paid courses', 'pink', paid)}
+        ${books && box('Books', 'green', books)}
         ${box('Libraries and tools', 'blue', repos('Libraries and tools'))}
         ${box('Code to learn from', 'yellow', repos('Repositories to learn from'))}
         ${box('Languages and official guides', 'pink', langs + list('Official sources'))}
@@ -140,7 +143,7 @@ const build = async id => {
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-  const html = page({ title: `${own.title} | LearnKernel`, description: `${esc(f.what)} The path, the tools, courses, videos and what AI changed.`, css: 'field.css', js: 'field.js', made: 'build-field.mjs', body });
+  const html = page({ title: `${own.title} | LearnKernel`, description: `${esc(f.what)} The path, the tools, courses, videos and what AI changed.`, css: 'field.css', js: ['field.js', `lab-${id}.js`], made: 'build-field.mjs', body });
   writeFileSync(new URL(`${id}.html`, root), html);
   console.log(`${id}.html: ${total} parts, ${(html.length / 1024).toFixed(0)} KB`);
 };
