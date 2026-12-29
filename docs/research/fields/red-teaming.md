@@ -4,6 +4,8 @@ You are paid to attack a system the way a real attacker would, then explain how 
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/red-teaming.md)
+
 **Written permission first, always. Testing a system without it is a crime in most countries.**
 
 ## Goals

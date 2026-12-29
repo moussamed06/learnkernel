@@ -30,7 +30,7 @@ Verdicts are LearnKernel opinions. "Used by" is the share in the [Stack Overflow
 | Vector search | Later | - | When your documents don't fit in the prompt. PostgreSQL can do it |
 | MCP | Later | - | A shared way to connect models to tools |
 | LangChain | Later | 30% (agent tools) | Useful, but call an API by hand first |
-| Training your own model | Skip | - | That's the LLMs page, and rarely the first answer |
+| Training your own model | Skip | - | Rarely the first answer. Try better prompts first |
 
 ## Languages
 

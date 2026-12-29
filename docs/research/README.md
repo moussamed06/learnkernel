@@ -6,7 +6,7 @@ Last checked: 2026-12-29
 
 ## Fields
 
-Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources. Twelve of them also link to a curriculum: every topic, in order.
+Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources. Every one except Data also links to a curriculum: every topic, in order.
 
 Web development:
 
@@ -22,7 +22,6 @@ AI and data:
 - [Prompt engineering](fields/prompt-engineering.md). You learn to ask a model for exactly what you need, and to check that you got it.
 - [Data](fields/data.md). You turn raw data into answers people can use.
 - [Machine learning](fields/machine-learning.md). You teach a computer to find patterns in data, then check whether it really did.
-- [LLMs](fields/llms.md). You learn how language models work inside, then train, tune or run one.
 - [Python for science](fields/python-science.md). You use Python to calculate, simulate and plot, for lab work, engineering or research.
 
 Security:
@@ -35,17 +34,18 @@ Building:
 - [Vibe coding and Claude Code skills](fields/vibe-coding.md). You describe what you want, an AI agent writes the code, and you check it.
 - [Software architecture](fields/software-architecture.md). You decide how the parts of a system fit together, and what each choice costs.
 - [Games](fields/games.md). You make things people play. Finish small ones.
+- [Data structures](fields/data-structures.md). You learn to store things so they are quick to find again.
+- [Blockchain](fields/blockchain.md). You write small programs that hold money and that nobody can quietly change.
 
 Not on the current field list. These are shorter pages from the first round, kept until the owner decides:
 
 - [Mobile apps](fields/mobile.md)
-- [Backend and cloud](fields/backend-cloud.md). Now covered by Backend and DevOps, so it can go
 - [Embedded](fields/embedded.md)
 - [Desktop and systems](fields/desktop-systems.md)
 
 ## Curricula
 
-Every topic on the 12 roadmaps the owner supplied, in our own order.
+Every topic on the 15 roadmaps the owner supplied, in our own order.
 
 | Curriculum | Topics from the roadmap | Parts we added |
 | --- | --- | --- |
@@ -61,8 +61,12 @@ Every topic on the 12 roadmaps the owner supplied, in our own order.
 | [Cybersecurity](curriculum/cybersecurity.md) | 256 | 10 |
 | [Games](curriculum/games.md) | 108 | 9 |
 | [Software architecture](curriculum/software-architecture.md) | 100 | 10 |
+| [AI red teaming](curriculum/red-teaming.md) | 74 | 7 |
+| [Blockchain](curriculum/blockchain.md) | 100 | 9 |
+| [Data structures and algorithms](curriculum/data-structures.md) | 87 | 9 |
+| [Python for science](curriculum/python-science.md) | No roadmap | 123 topics, all ours |
 
-Data, LLMs, Python for science and Red teaming have no curriculum yet, because no roadmap was supplied for them.
+Data has no curriculum yet, because no roadmap was supplied for it.
 
 ## Languages
 
@@ -110,7 +114,7 @@ The rankings disagree because they measure different things.
 - **History dates** were checked against the linked page. Many of those pages are Wikipedia, because the W3C blocks scripts and the CERN pages tried had moved.
 - **Goals, verdicts and "our view"** are written for LearnKernel. They are opinions.
 - **Stars and last push** come from [ecosyste.ms](https://repos.ecosyste.ms/), which can be a few days behind GitHub. No listed repository is archived.
-- **roadmap.sh**: the owner supplied 12 roadmaps as PDFs. A script compared every line of them with the curricula, and the leftovers were read by hand. Only topic names were used. The parts we added came from our own search. A script confirmed that each is absent from the roadmap and that its source page covers it. Which gaps matter is a judgement. The site itself was not read by script, because its [terms](https://roadmap.sh/terms) ban automated access. They also ban derivative works, so ask roadmap.sh before publishing the curricula.
+- **roadmap.sh**: the owner supplied 15 roadmaps as PDFs. A script compared every line of them with the curricula, and the leftovers were read by hand. Only topic names were used. The parts we added came from our own search. A script confirmed that each is absent from the roadmap and that its source page covers it. Which gaps matter is a judgement. The site itself was not read by script, because its [terms](https://roadmap.sh/terms) ban automated access. They also ban derivative works, so ask roadmap.sh before publishing the curricula.
 
 ## Watch out for
 

@@ -4,6 +4,8 @@ You use Python to calculate, simulate and plot, for lab work, engineering or res
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/python-science.md)
+
 ## Goals
 
 From the outside in. Each ring ends with something you made.
