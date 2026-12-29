@@ -4,6 +4,8 @@ You build software around AI models that someone else trained.
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/ai-engineering.md)
+
 ## Goals
 
 From the outside in. Each ring ends with something you made.

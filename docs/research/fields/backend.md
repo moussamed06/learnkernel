@@ -4,6 +4,8 @@ You build the servers and data behind every app.
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/backend.md)
+
 ## Goals
 
 From the outside in. Each ring ends with something you made.

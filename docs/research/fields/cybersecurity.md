@@ -4,6 +4,8 @@ You learn how systems break, down to the memory, so you can protect them. Only w
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/cybersecurity.md)
+
 **Practise only on your own machines, on labs built for it, or with written permission.**
 
 ## Goals

@@ -4,6 +4,8 @@ You describe what you want, an AI agent writes the code, and you check it.
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/vibe-coding.md)
+
 **The courses are free, but Claude Code itself needs a paid Claude plan or API credit.**
 
 ## Goals

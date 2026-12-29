@@ -4,6 +4,8 @@ You build the part of a website people see and click.
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/frontend.md)
+
 ## Goals
 
 From the outside in. Each ring ends with something you made.

@@ -6,18 +6,22 @@ Last checked: 2026-12-29
 
 ## Fields
 
-Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources.
+Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources. Twelve of them also link to a curriculum: every topic, in order.
 
 Web development:
 
 - [Frontend](fields/frontend.md). You build the part of a website people see and click.
 - [Backend](fields/backend.md). You build the servers and data behind every app.
 - [Full stack](fields/full-stack.md). You build the whole thing: page, server and database.
+- [DevOps](fields/devops.md). You get software from a laptop to real users, and keep it running.
 
 AI and data:
 
 - [AI engineering](fields/ai-engineering.md). You build software around AI models that someone else trained.
+- [AI agents](fields/ai-agents.md). You build programs where a model decides the next step and uses tools to take it.
+- [Prompt engineering](fields/prompt-engineering.md). You learn to ask a model for exactly what you need, and to check that you got it.
 - [Data](fields/data.md). You turn raw data into answers people can use.
+- [Machine learning](fields/machine-learning.md). You teach a computer to find patterns in data, then check whether it really did.
 - [LLMs](fields/llms.md). You learn how language models work inside, then train, tune or run one.
 - [Python for science](fields/python-science.md). You use Python to calculate, simulate and plot, for lab work, engineering or research.
 
@@ -35,9 +39,30 @@ Building:
 Not on the current field list. These are shorter pages from the first round, kept until the owner decides:
 
 - [Mobile apps](fields/mobile.md)
-- [Backend and cloud](fields/backend-cloud.md). Partly covered by Backend. Still the only page with Kubernetes and AWS courses
+- [Backend and cloud](fields/backend-cloud.md). Now covered by Backend and DevOps, so it can go
 - [Embedded](fields/embedded.md)
 - [Desktop and systems](fields/desktop-systems.md)
+
+## Curricula
+
+Every topic on the 12 roadmaps the owner supplied, in our own order.
+
+| Curriculum | Topics listed |
+| --- | --- |
+| [Frontend](curriculum/frontend.md) | 98 |
+| [Backend](curriculum/backend.md) | 116 |
+| [Full stack](curriculum/full-stack.md) | 24 |
+| [DevOps](curriculum/devops.md) | 106 |
+| [AI engineering](curriculum/ai-engineering.md) | 105 |
+| [AI agents](curriculum/ai-agents.md) | 100 |
+| [Prompt engineering](curriculum/prompt-engineering.md) | 56 |
+| [Machine learning](curriculum/machine-learning.md) | 124 |
+| [Claude Code](curriculum/vibe-coding.md) | 83 |
+| [Cybersecurity](curriculum/cybersecurity.md) | 256 |
+| [Games](curriculum/games.md) | 108 |
+| [Software architecture](curriculum/software-architecture.md) | 100 |
+
+Data, LLMs, Python for science and Red teaming have no curriculum yet, because no roadmap was supplied for them.
 
 ## Languages
 
@@ -85,7 +110,7 @@ The rankings disagree because they measure different things.
 - **History dates** were checked against the linked page. Many of those pages are Wikipedia, because the W3C blocks scripts and the CERN pages tried had moved.
 - **Goals, verdicts and "our view"** are written for LearnKernel. They are opinions.
 - **Stars and last push** come from [ecosyste.ms](https://repos.ecosyste.ms/), which can be a few days behind GitHub. No listed repository is archived.
-- **roadmap.sh** gave the list of topics only. Its [terms](https://roadmap.sh/terms) ban automated access and derivative works, so its roadmaps were not read by script and nothing was copied. The order and content of each page are our own.
+- **roadmap.sh**: the owner supplied 12 roadmaps as PDFs. A script compared every line of them with the curricula, and the leftovers were read by hand. Only topic names were used. The site itself was not read by script, because its [terms](https://roadmap.sh/terms) ban automated access. They also ban derivative works, so ask roadmap.sh before publishing the curricula.
 
 ## Watch out for
 

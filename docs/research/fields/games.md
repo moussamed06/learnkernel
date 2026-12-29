@@ -4,6 +4,8 @@ You make things people play. Finish small ones.
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/games.md)
+
 ## Goals
 
 From the outside in. Each ring ends with something you made.

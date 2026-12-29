@@ -4,6 +4,8 @@ You build the whole thing: page, server and database.
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/full-stack.md)
+
 ## Goals
 
 From the outside in. Each ring ends with something you made.

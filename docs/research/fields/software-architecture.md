@@ -4,6 +4,8 @@ You decide how the parts of a system fit together, and what each choice costs.
 
 Last checked: 2026-12-29
 
+Everything to learn, topic by topic: [curriculum](../curriculum/software-architecture.md)
+
 ## Goals
 
 From the outside in. Each ring ends with something you made.
