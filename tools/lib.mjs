@@ -1,0 +1,72 @@
+// Shared by build-home.mjs and build-field.mjs: the research, the logo and the page frame.
+import { readFileSync } from 'node:fs';
+
+export const root = new URL('../', import.meta.url);
+export const read = p => readFileSync(new URL(p, root), 'utf8');
+export const CHECKED = '29 December 2026';
+export const SURVEY = 'https://survey.stackoverflow.co/2026';
+
+// id, name, title-bar colour. The order is the order on the page.
+export const FIELDS = [
+  ['frontend', 'Frontend', 'red'], ['backend', 'Backend', 'green'], ['full-stack', 'Full stack', 'pink'],
+  ['games', 'Games', 'blue'], ['data', 'Data', 'yellow'], ['machine-learning', 'Machine learning', 'red'],
+  ['ai-engineering', 'AI engineering', 'pink'], ['ai-agents', 'AI agents', 'green'], ['prompt-engineering', 'Prompt engineering', 'yellow'],
+  ['vibe-coding', 'Vibe coding', 'blue'], ['python-science', 'Python for science', 'yellow'], ['cybersecurity', 'Cybersecurity', 'red'],
+  ['red-teaming', 'Red teaming', 'pink'], ['devops', 'DevOps', 'blue'], ['software-architecture', 'Software architecture', 'green'],
+  ['data-structures', 'Data structures', 'pink'], ['blockchain', 'Blockchain', 'yellow'],
+];
+
+const FIX = { 'The first rings of the cybersecurity page': 'The first two projects from Cybersecurity' };
+
+export const esc = s => s.replace(/&(?!\w+;)/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '’').replace(/"([^"]*)"/g, '“$1”');
+export const cells = l => l.split('|').slice(1, -1).map(s => s.trim());
+const load = id => {
+  const md = read(`docs/research/fields/${id}.md`), lines = md.split('\n');
+  const need = (v, what) => { if (!v || !v.length) throw new Error(`${id}: no ${what}`); return v; };
+  return {
+    what: need(lines[2], 'description'),
+    rings: need(lines.filter(l => /^\| Ring [0-3] /.test(l)).map(l => cells(l).slice(1)), 'rings'),
+    stack: need(lines.filter(l => /\| (Learn|Later|Skip) \|/.test(l)).map(cells).map(c => [c[0], c[1], FIX[c.at(-1)] ?? c.at(-1)]), 'stack'),
+    helps: need(md.match(/\*\*AI helps with:\*\* (.+)/)?.[1], 'AI helps'),
+    yours: need(md.match(/\*\*Still your job:\*\* (.+)/)?.[1], 'your job'),
+  };
+};
+export const F = FIELDS.map(([id, name, color]) => ({ id, name, color, ...load(id) }));
+export const by = Object.fromEntries(F.map(f => [f.id, f]));
+export const cap = s => s[0].toUpperCase() + s.slice(1);
+export const fix = s => FIX[s] ?? s;
+
+export const RINGS = [['3', 'Explore', 'Is this field for you?', 'red'], ['2', 'Basics', 'First language and tools', 'blue'], ['1', 'Build', 'Frameworks and real projects', 'pink'], ['0', 'Kernel', 'Job-ready, using AI well', 'green']];
+export const bar = (name, color) => `<span class="bar ${color}"><i></i><i></i><i></i><span>${name}</span></span>`;
+const file = read('assets/logo/logo-on-light.svg');
+export const [caret, pointer, word] = [...file.matchAll(/ d="([^"]+)"/g)].map(m => m[1]);
+const vw = file.match(/viewBox="0 0 (\d+)/)[1];
+export const logo = `<svg viewBox="0 0 ${vw} 100" role="img" aria-label="LearnKernel"><path class="caret" d="${caret}"/><path class="pointer" d="${pointer}"/><path class="word" d="${word}"/></svg>`;
+
+export const VC = { Learn: 'blue', Later: 'yellow', Skip: 'red' };
+// Fields with a full page: <id>.html
+export const PAGES = ['frontend'];
+export const dots = '<div class="top"><i></i><i></i><i></i></div>';
+export const page = ({ title, description, color = '#F5F5F2', css = '', js, body, made }) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<meta name="theme-color" content="${color}">
+<link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">${css && `\n<link rel="stylesheet" href="assets/css/${css}">`}
+<script src="assets/js/${js}" defer></script>
+</head>
+<body>
+<!-- Made by tools/${made}. Change that file, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+${body}
+</body>
+</html>
+`;

@@ -27,6 +27,8 @@ Every ranking and AI claim needs a source link and a "last checked" date. Don't 
 
 Built. `index.html` is made by `node tools/build-home.mjs` from `docs/research/fields/`. Two things differ from the list below, at the owner's request: the hero is a wall of windows with the headline "Every window is something you can build.", and the rings are windows inside windows.
 
+The first full field page is `frontend.html`, made by `node tools/build-field.mjs`. To add another: list its id in `PAGES` in `tools/lib.mjs`, write `tools/fields/<id>.mjs`, then run both build scripts.
+
 1. **Hero.** "Get to the core of programming." One line under it: "What to learn, what to skip and what AI changed, for every field." Button: "Find your path".
 2. **Scroll through the rings.** The rings sit beside the text and stay in view. Each scroll step turns a ring until its gap opens, and a small dot moves inward: ring 3, 2, 1, then the core lights up. Each ring turns amber once passed.
 3. **Verdicts sample.** A few real Learn / Later / Skip calls for the launch fields, each with its reason.
