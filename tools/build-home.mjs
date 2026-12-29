@@ -2,7 +2,7 @@
 // Run: node tools/build-home.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
-import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, bar, logo, caret, dots, page } from './lib.mjs';
+import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, bar, logo, caret, dots, modes, page } from './lib.mjs';
 
 // Hero: four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
 const COLS = [['frontend', 'data-structures', 'machine-learning', 'devops'], ['games', 'backend', 'python-science', 'red-teaming', 'full-stack'], ['ai-agents', 'data', 'blockchain', 'software-architecture'], ['vibe-coding', 'prompt-engineering', 'ai-engineering', 'cybersecurity']];
@@ -42,7 +42,7 @@ const html = page({
   js: 'home.js', made: 'build-home.mjs', body: `<header class="hero">
   <div class="wall" aria-hidden="true">${wall}</div>
   <div class="wrap">
-    <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a></nav>
+    <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a>${modes}</nav>
     <div class="copy" id="main" tabindex="-1">
       <h1>Every window is&nbsp;something you&nbsp;can&nbsp;build.</h1>
       <p>What to learn, what to skip and what AI changed, for every field of programming. Free, and made for beginners.</p>

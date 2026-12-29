@@ -47,6 +47,7 @@ export const VC = { Learn: 'blue', Later: 'yellow', Skip: 'red' };
 // Fields with a full page: <id>.html
 export const PAGES = ['frontend'];
 export const dots = '<div class="top"><i></i><i></i><i></i></div>';
+export const modes = '<div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="false" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="mono" aria-pressed="false" title="No colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>No colour</span></button></div>';
 export const page = ({ title, description, color = '#F5F5F2', css = '', js, body, made }) => `<!doctype html>
 <html lang="en">
 <head>
@@ -58,6 +59,7 @@ export const page = ({ title, description, color = '#F5F5F2', css = '', js, body
 <link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/logo/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<script src="assets/js/theme.js"></script>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">${css && `\n<link rel="stylesheet" href="assets/css/${css}">`}

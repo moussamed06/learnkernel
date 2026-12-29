@@ -3,7 +3,7 @@
 // Run: node tools/build-field.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
-import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, bar, logo, dots, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, bar, logo, dots, modes, page } from './lib.mjs';
 
 const plain = s => s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
 const section = (md, name) => { const m = md.split(/^## /m).find(s => s.startsWith(name + '\n')); if (!m) throw new Error('No section: ' + name); return m; };
@@ -56,7 +56,7 @@ const build = async id => {
 
   const body = `<header class="fhero ${f.color}">
   <div class="wrap">
-    <nav aria-label="Main"><a class="logo" href="index.html">${logo}</a><a href="#path">Path</a><a href="#tools">Tools</a><a href="#ai">AI</a><a href="#courses">Courses</a><a href="index.html#fields">All fields</a></nav>
+    <nav aria-label="Main"><a class="logo" href="index.html">${logo}</a><a href="#path">Path</a><a href="#tools">Tools</a><a href="#ai">AI</a><a href="#courses">Courses</a><a href="index.html#fields">All fields</a>${modes}</nav>
     <div class="fcols" id="main" tabindex="-1">
       <div>
         <h1>${f.name}</h1>

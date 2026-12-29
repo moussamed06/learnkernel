@@ -26,7 +26,7 @@ export default {
         </fieldset>
         <div class="say">
           <p data-s="html"><b>HTML is the content.</b> Everything is there and nothing is pretty. <code>&lt;button&gt;Add to basket&lt;/button&gt;</code></p>
-          <p data-s="css"><b>CSS is the look.</b> The buttons look right. Press one: nothing happens. <code>button { background: #2456FF; }</code></p>
+          <p data-s="css"><b>CSS is the look.</b> The buttons look right. Press one: nothing happens. <code>button { border-radius: 7px; }</code></p>
           <p data-s="js"><b>JavaScript is the behaviour.</b> Now they work. Pick a colour, fill the basket. <code>buy.onclick = () =&gt; basket++;</code></p>
         </div>
       </div>`,
