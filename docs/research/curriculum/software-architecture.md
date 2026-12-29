@@ -43,6 +43,23 @@ Last checked: 2026-12-29
 | Frameworks and certificates | Later | Mostly for very large companies | TOGAF; UML; BABOK; IAF; certifications |
 | Enterprise software | Later | Learn it if your employer runs it | MS Dynamics; SAP ERP, HANA, Business Objects; EMC DMS; IBM BPM; Salesforce |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Writing decisions down | Learn | Future you will ask why | architecture decision records (ADRs) | [adr.github.io](https://adr.github.io/) |
+| Diagrams people understand | Learn | Simpler than UML for most teams | C4 model | [c4model.com](https://c4model.com/) |
+| Quality goals | Learn | Choose what matters most, because you can't have it all | performance; availability; security; cost; trade-offs | [docs.aws.amazon.com](https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html) |
+| Modular monolith | Learn | Tidy inside, one app outside | modules; boundaries; splitting later | [martinfowler.com](https://martinfowler.com/bliki/MonolithFirst.html) |
+| Event-driven systems | Later | Parts that react, not call | events; outbox; sagas | [martinfowler.com](https://martinfowler.com/articles/201701-event-driven.html) |
+| Seeing it run | Learn | You can't improve what you can't see | logs, metrics and traces; SLOs; failure planning | [opentelemetry.io](https://opentelemetry.io/docs/concepts/observability-primer/) |
+| Teams and systems | Later | Software ends up shaped like the company | Conway's law; team boundaries | [martinfowler.com](https://martinfowler.com/bliki/ConwaysLaw.html) |
+| Checks that run by themselves | Later | Rules nobody has to remember | fitness functions; architecture tests | [thoughtworks.com](https://www.thoughtworks.com/radar/techniques/architectural-fitness-function) |
+| AI in the design | Learn | A part that is sometimes wrong | where a model fits; cost; fallbacks; what agents may touch | [martinfowler.com](https://martinfowler.com/articles/gen-ai-patterns/) |
+| Threat modeling | Learn | Cheaper before the build | trust boundaries; data flows; STRIDE | [owasp.org](https://owasp.org/www-community/Threat_Modeling) |
+
 ## Where the topics come from
 
 Topic names were checked against the [roadmap.sh software-architect roadmap](https://roadmap.sh/software-architect), from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.

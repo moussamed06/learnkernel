@@ -48,6 +48,21 @@ Last checked: 2026-12-29
 | Service mesh | Later | Traffic rules between many services | Istio; Linkerd; Consul; Envoy |
 | Cloud design patterns | Later | Known answers to known problems | availability; data management; design and implementation; management and monitoring |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Reliability targets | Learn | Decide how good is good enough | SLIs; SLOs; error budgets | [sre.google](https://sre.google/sre-book/service-level-objectives/) |
+| Incidents | Learn | What to do at 3 a.m., and what to write afterwards | on-call; runbooks; blameless postmortems | [sre.google](https://sre.google/sre-book/postmortem-culture/) |
+| Supply chain security | Learn | Prove what you are shipping | image scanning; SBOM; signing with Cosign; SLSA | [slsa.dev](https://slsa.dev/) |
+| Cloud access rules | Learn | Give each thing only the access it needs | IAM; least privilege; short-lived credentials | [docs.aws.amazon.com](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) |
+| Cost | Later | The bill is also your job | FinOps; budgets; alerts | [finops.org](https://www.finops.org/introduction/what-is-finops/) |
+| Kubernetes extras | Later | You will need these soon after the basics | Helm; Gateway API | [gateway-api.sigs.k8s.io](https://gateway-api.sigs.k8s.io/) |
+| Platform engineering | Later | Tools that let other teams help themselves | internal developer platform; self-service | [tag-app-delivery.cncf.io](https://tag-app-delivery.cncf.io/whitepapers/platforms/) |
+| Measuring delivery | Later | Are we getting better | DORA metrics | [dora.dev](https://dora.dev/guides/dora-metrics-four-keys/) |
+
 ## Changed since the roadmap
 
 - Heroku still accepts new customers, but new Enterprise contracts are limited ([Heroku](https://www.heroku.com/blog/an-update-on-heroku/)). We would pick another cloud to learn on.

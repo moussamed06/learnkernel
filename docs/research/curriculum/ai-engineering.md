@@ -41,6 +41,20 @@ Last checked: 2026-12-29
 | Safety and security | Learn | Before real users touch it | prompt injection attacks; security and privacy; bias and fairness; AI safety issues and ethics; adversarial testing |
 | Safety in practice | Learn | What to build in | moderation API; end-user IDs in requests; robust prompts; know your customers and use cases; constraining inputs and outputs; safety best practices |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Evals | Learn | The biggest gap here. Without tests you are guessing | test sets; graders; regression tests; promptfoo | [anthropic.com](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) |
+| Context engineering | Learn | What the model sees matters more than clever wording | choosing what goes in; long inputs; prompt caching | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
+| MCP | Learn | One standard plug for tools | MCP servers and clients | [modelcontextprotocol.io](https://modelcontextprotocol.io/docs/getting-started/intro) |
+| Structured output | Learn | Answers your code can use | JSON schema; checking the result | [developers.openai.com](https://developers.openai.com/api/docs/guides/structured-outputs) |
+| Better retrieval | Later | When RAG finds the wrong page | hybrid search; reranking; measuring retrieval | [anthropic.com](https://www.anthropic.com/news/contextual-retrieval) |
+| Watching it in production | Learn | Know cost, speed and failures | tracing; cost and latency; fallbacks | [langfuse.com](https://langfuse.com/docs) |
+| Reasoning models | Learn | Slower, dearer, better at hard steps | when to use one; effort settings | [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning) |
+
 ## Changed since the roadmap
 
 - The Assistants API was shut down on August 26, 2026. Learn the Responses API ([OpenAI](https://developers.openai.com/api/docs/assistants/migration)).

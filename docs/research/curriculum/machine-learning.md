@@ -50,6 +50,20 @@ Last checked: 2026-12-29
 | Reinforcement learning | Later | Learning by trying | what it is; Q-learning; deep-Q networks; policy gradient; actor-critic methods |
 | Advanced | Later | Once you have trained something useful | autoencoders; generative adversarial networks; explainable AI |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Baselines and leaks | Learn | Beat a simple guess first, honestly | baseline models; data leakage; class imbalance | [scikit-learn.org](https://scikit-learn.org/stable/common_pitfalls.html) |
+| MLOps | Later | Named in 52% of the 2,367 job ads one site counted | experiment tracking; model registry; pipelines; MLflow | [mettlespark.com](https://mettlespark.com/roles/machine-learning-engineer/skill-map) |
+| Serving and drift | Later | A model gets worse while you sleep | serving a model by API; monitoring; drift; retraining | [developers.google.com](https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring) |
+| Time series | Later | When order matters | forecasting; seasonality; testing on later data | [scikit-learn.org](https://scikit-learn.org/stable/modules/cross_validation.html) |
+| Using pre-trained models | Learn | Few people train from zero | transfer learning; fine-tuning; Hugging Face | [huggingface.co](https://huggingface.co/learn/llm-course/chapter1/1) |
+| Fairness and privacy | Learn | Whose mistakes does it make | bias; fairness; personal data | [developers.google.com](https://developers.google.com/machine-learning/crash-course/fairness) |
+| Git and testing | Learn | Notebooks alone don't survive a team | Git; tests; environments | [git-scm.com](https://git-scm.com/book/en/v2) |
+
 ## Where the topics come from
 
 Topic names were checked against the [roadmap.sh machine-learning roadmap](https://roadmap.sh/machine-learning), from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.

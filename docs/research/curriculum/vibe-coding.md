@@ -45,6 +45,21 @@ Last checked: 2026-12-29
 | Many at once | Later | Only when one is reliable | git worktrees; agent teams; scaling Claude |
 | Security | Learn | It runs commands on your machine | security best practices |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Tests as the check | Learn | Give Claude a way to know it is wrong | tests; screenshots; a command to run | [code.claude.com](https://code.claude.com/docs/en/best-practices) |
+| Reading the diff | Learn | You approve it, so you own it | diffs; `/code-review`; small commits | [code.claude.com](https://code.claude.com/docs/en/code-review-local) |
+| Sandboxing | Learn | A wall around what it can touch | sandboxed Bash; dev containers | [code.claude.com](https://code.claude.com/docs/en/sandboxing) |
+| Auto mode | Later | Fewer prompts, with a checker. Learn the others first | auto mode; permission rules | [code.claude.com](https://code.claude.com/docs/en/permission-modes) |
+| Beyond the terminal | Later | Work that runs while you are away | cloud sessions; mobile; scheduled tasks; `/goal`; `/loop` | [code.claude.com](https://code.claude.com/docs/en/goal) |
+| GitHub Actions | Later | Claude inside your pipeline | pull request help; issues to pull requests | [code.claude.com](https://code.claude.com/docs/en/github-actions) |
+| AGENTS.md | Learn | The same idea as CLAUDE.md, shared by other tools | AGENTS.md; memory files | [code.claude.com](https://code.claude.com/docs/en/memory) |
+| Plugin trust | Learn | A plugin can run code on your machine | who made it; what it can do | [code.claude.com](https://code.claude.com/docs/en/plugins/security) |
+
 ## Changed since the roadmap
 
 - `/cost` is now another name for `/usage` ([docs](https://code.claude.com/docs/en/commands)).

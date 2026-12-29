@@ -46,6 +46,22 @@ Last checked: 2026-12-29
 | Game AI: learning | Later | Rare in shipped games, common in research | decision learning; Naive Bayes classifier; decision tree learning; reinforcement learning; deep learning; artificial neural network |
 | Server side | Later | When people play together | see the backend curriculum |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Game design | Learn | The roadmap teaches the engine, not the fun | core loop; difficulty; level design; prototypes | [gdcvault.com](https://www.gdcvault.com/free) |
+| Playtesting | Learn | Watch someone play. Say nothing | playtests; feedback; cutting features | [vfs.edu](https://vfs.edu/resources/game-development/skills) |
+| Code patterns | Learn | Keeps a game from turning to soup | game loop; component; observer; object pool; ECS | [gameprogrammingpatterns.com](https://gameprogrammingpatterns.com/contents.html) |
+| Input, menus and saves | Learn | Half of any finished game | input; UI; settings; save files | [docs.unity3d.com](https://docs.unity3d.com/Manual/UIToolkits.html) |
+| Sound and art | Learn | Silence feels broken | sound effects; music; sprites; Blender; licences | [docs.unity3d.com](https://docs.unity3d.com/Manual/Audio.html) |
+| Profiling | Later | Find the slow part before you fix it | frame time; draw calls; memory | [docs.unity3d.com](https://docs.unity3d.com/Manual/Profiler.html) |
+| Multiplayer | Later | Much harder than it looks | client and server authority; prediction; lag | [docs.unity3d.com](https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@latest) |
+| Accessibility | Learn | More people can play | subtitles; remapped controls; colour | [gameaccessibilityguidelines.com](https://gameaccessibilityguidelines.com/basic/) |
+| Publishing | Learn | Finished means other people have it | builds; itch.io; Steam; a store page; Git with large files | [partner.steamgames.com](https://partner.steamgames.com/doc/gettingstarted) |
+
 ## Where the topics come from
 
 Topic names were checked against the [roadmap.sh game-developer roadmap](https://roadmap.sh/game-developer), from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.

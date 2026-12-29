@@ -47,20 +47,20 @@ Not on the current field list. These are shorter pages from the first round, kep
 
 Every topic on the 12 roadmaps the owner supplied, in our own order.
 
-| Curriculum | Topics listed |
-| --- | --- |
-| [Frontend](curriculum/frontend.md) | 98 |
-| [Backend](curriculum/backend.md) | 116 |
-| [Full stack](curriculum/full-stack.md) | 24 |
-| [DevOps](curriculum/devops.md) | 106 |
-| [AI engineering](curriculum/ai-engineering.md) | 105 |
-| [AI agents](curriculum/ai-agents.md) | 100 |
-| [Prompt engineering](curriculum/prompt-engineering.md) | 56 |
-| [Machine learning](curriculum/machine-learning.md) | 124 |
-| [Claude Code](curriculum/vibe-coding.md) | 83 |
-| [Cybersecurity](curriculum/cybersecurity.md) | 256 |
-| [Games](curriculum/games.md) | 108 |
-| [Software architecture](curriculum/software-architecture.md) | 100 |
+| Curriculum | Topics from the roadmap | Parts we added |
+| --- | --- | --- |
+| [Frontend](curriculum/frontend.md) | 98 | 5 |
+| [Backend](curriculum/backend.md) | 116 | 6 |
+| [Full stack](curriculum/full-stack.md) | 24 | 5 |
+| [DevOps](curriculum/devops.md) | 106 | 8 |
+| [AI engineering](curriculum/ai-engineering.md) | 105 | 7 |
+| [AI agents](curriculum/ai-agents.md) | 100 | 6 |
+| [Prompt engineering](curriculum/prompt-engineering.md) | 56 | 4 |
+| [Machine learning](curriculum/machine-learning.md) | 124 | 7 |
+| [Claude Code](curriculum/vibe-coding.md) | 83 | 8 |
+| [Cybersecurity](curriculum/cybersecurity.md) | 256 | 10 |
+| [Games](curriculum/games.md) | 108 | 9 |
+| [Software architecture](curriculum/software-architecture.md) | 100 | 10 |
 
 Data, LLMs, Python for science and Red teaming have no curriculum yet, because no roadmap was supplied for them.
 
@@ -110,7 +110,7 @@ The rankings disagree because they measure different things.
 - **History dates** were checked against the linked page. Many of those pages are Wikipedia, because the W3C blocks scripts and the CERN pages tried had moved.
 - **Goals, verdicts and "our view"** are written for LearnKernel. They are opinions.
 - **Stars and last push** come from [ecosyste.ms](https://repos.ecosyste.ms/), which can be a few days behind GitHub. No listed repository is archived.
-- **roadmap.sh**: the owner supplied 12 roadmaps as PDFs. A script compared every line of them with the curricula, and the leftovers were read by hand. Only topic names were used. The site itself was not read by script, because its [terms](https://roadmap.sh/terms) ban automated access. They also ban derivative works, so ask roadmap.sh before publishing the curricula.
+- **roadmap.sh**: the owner supplied 12 roadmaps as PDFs. A script compared every line of them with the curricula, and the leftovers were read by hand. Only topic names were used. The parts we added came from our own search. A script confirmed that each is absent from the roadmap and that its source page covers it. Which gaps matter is a judgement. The site itself was not read by script, because its [terms](https://roadmap.sh/terms) ban automated access. They also ban derivative works, so ask roadmap.sh before publishing the curricula.
 
 ## Watch out for
 

@@ -37,6 +37,17 @@ Last checked: 2026-12-29
 | Working like an engineer | Learn | A prompt is code. Treat it like code | variables and placeholders; prompt versions; automated evaluation and unit tests; latency and cost; notes on decisions, failures and learnings |
 | Attack and defence | Learn | Users will try | guarding against prompt injection; sanitizing user text; AI red teaming |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Context engineering | Learn | Prompting, plus everything else the model sees | choosing documents; order; trimming | [anthropic.com](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
+| Prompting reasoning models | Learn | Give the goal, not each step | effort settings; shorter instructions | [developers.openai.com](https://developers.openai.com/api/docs/guides/reasoning-best-practices) |
+| Prompt caching | Later | Put the parts that never change first | stable text first; cost | [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) |
+| Pictures and files | Later | A prompt is not only text | images; PDFs; audio | [platform.claude.com](https://platform.claude.com/docs/en/build-with-claude/vision) |
+
 ## Where the topics come from
 
 Topic names were checked against the [roadmap.sh prompt-engineering roadmap](https://roadmap.sh/prompt-engineering), from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.

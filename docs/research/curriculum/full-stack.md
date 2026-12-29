@@ -38,6 +38,18 @@ Last checked: 2026-12-29
 | Release and watch | Learn | No more copying files by hand | GitHub Actions for CI / CD; Monit for monitoring. Checkpoints: CI / CD, monitoring |
 | Automate the servers | Later | When you have more than one | Ansible (sets machines up); Terraform (creates them). Checkpoints: automation, infrastructure |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| TypeScript | Learn | The roadmap stops at JavaScript. 43.8% of surveyed developers use TypeScript | types; typed API responses | [survey.stackoverflow.co](https://survey.stackoverflow.co/2026/technology/data) |
+| Testing | Learn | There is no testing step in the roadmap | unit tests; browser tests with Playwright | [playwright.dev](https://playwright.dev/docs/intro) |
+| Security | Learn | You now own the login page | OWASP Top 10; checking input on the server; permissions | [owasp.org](https://owasp.org/Top10/2025/) |
+| Containers | Later | The most used tool in its part of the survey | Docker; Docker Compose | [survey.stackoverflow.co](https://survey.stackoverflow.co/2026/technology/data) |
+| Accessibility | Learn | Everyone should be able to use it | keyboard use; contrast; labels | [developer.mozilla.org](https://developer.mozilla.org/en-US/docs/Web/Accessibility) |
+
 ## Where the topics come from
 
 Topic names were checked against the [roadmap.sh full-stack roadmap](https://roadmap.sh/full-stack), from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.

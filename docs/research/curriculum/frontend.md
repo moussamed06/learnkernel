@@ -47,6 +47,18 @@ Last checked: 2026-12-29
 | Web components | Later | Components without a framework | custom elements; HTML templates; Shadow DOM |
 | Beyond the browser | Later | Reuse your skills elsewhere | PWAs (installable sites); mobile apps with React Native, Flutter or Ionic; desktop apps with Electron, Tauri or Flutter |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| State and data fetching | Learn | Where data lives, and what to show while it loads | client state; server state; loading, empty and error screens; TanStack Query | [react.dev](https://react.dev/learn/managing-state) |
+| Core Web Vitals | Learn | How Google measures a slow page | LCP; INP; CLS | [web.dev](https://web.dev/articles/vitals) |
+| Server and client components | Later | Which code runs where. Next.js expects you to know | React Server Components; hydration | [react.dev](https://react.dev/reference/rsc/server-components) |
+| Design systems | Later | Shared parts, so pages match | design tokens; Storybook; reading a Figma file | [storybook.js.org](https://storybook.js.org/docs) |
+| Error tracking | Later | Hear about a crash before the complaint | Sentry; source maps | [survey.stackoverflow.co](https://survey.stackoverflow.co/2026/technology/data) |
+
 ## Where the topics come from
 
 Topic names were checked against the [roadmap.sh frontend roadmap](https://roadmap.sh/frontend), from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.

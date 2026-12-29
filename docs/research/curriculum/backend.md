@@ -48,6 +48,19 @@ Last checked: 2026-12-29
 | Scaling | Later | When one server is not enough | types of scaling; data replication; sharding strategies; CAP theorem; migration strategies |
 | Staying up | Later | Failing a little instead of completely | graceful degradation; throttling; backpressure; loadshifting; circuit breaker; mitigation strategies |
 
+## What the roadmap misses
+
+We searched for these ourselves. None of them is on the roadmap we were given.
+
+| Part | Verdict | Why | Topics | Source |
+| --- | --- | --- | --- | --- |
+| Safe retries | Learn | The network will fail. Nobody should pay twice | timeouts; retries with backoff; idempotency keys | [docs.stripe.com](https://docs.stripe.com/api/idempotent_requests) |
+| Background jobs | Learn | Slow work that must not block a request | job queues; scheduled jobs; dead-letter queues; webhooks | [docs.bullmq.io](https://docs.bullmq.io/) |
+| Authorization | Learn | Logged in is not the same as allowed | checking who owns each record; roles; least privilege | [owasp.org](https://owasp.org/Top10/2025/) |
+| Dependencies | Learn | Most of your code was written by strangers | supply chain attacks; lock files; dependency scanning; secrets out of the code | [owasp.org](https://owasp.org/Top10/2025/) |
+| Rate limiting and pagination | Learn | So one client can't take everything | rate limiting; pagination; API versioning | [owasp.org](https://owasp.org/API-Security/editions/2023/en/0x11-t10/) |
+| Passkeys | Later | Logging in without a password | passkeys; WebAuthn | [fidoalliance.org](https://fidoalliance.org/passkeys/) |
+
 ## Where the topics come from
 
 Topic names were checked against the [roadmap.sh backend roadmap](https://roadmap.sh/backend), from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.
