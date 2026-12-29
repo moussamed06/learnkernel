@@ -28,12 +28,12 @@ Values are in `assets/css/tokens.css`. Paper and ink, plus five flat colors used
 - One color fills a whole section. Don't mix two as a gradient.
 - Buttons are blue. Learn is blue, Later is yellow, Skip is red, and the word is always written out.
 
-## Dark, and no colour
+## Dark, and calm
 
-Two switches in the menu, "Dark" and "No colour". They work alone or together, and the browser remembers them. Until someone presses Dark, the site follows the device.
+Two switches in the menu, "Dark" and "Calm". They work alone or together, and the browser remembers them. Until someone presses Dark, the site follows the device.
 
 - **Dark:** ink page, dark windows, grey outlines. Colour stays in title bars, labels and buttons.
-- **No colour:** paper page and greys. Learn and buttons are ink, or paper when it is dark. The logo is one color.
+- **Calm:** the page, title bars, labels and buttons are ink, paper and greys, and the logo is one color. Only the pictures inside the windows keep their colors.
 - Use the role names in `tokens.css` (`--bg`, `--surface`, `--text`, `--edge`, `--hair`, `--quiet`, `--focus`). Use `--ink` and `--paper` only where the color must never change, such as text on a yellow label.
 
 ## Type

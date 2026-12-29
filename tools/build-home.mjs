@@ -44,8 +44,8 @@ const html = page({
   <div class="wrap">
     <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a>${modes}</nav>
     <div class="copy" id="main" tabindex="-1">
-      <h1>Every window is&nbsp;something you&nbsp;can&nbsp;build.</h1>
-      <p>What to learn, what to skip and what AI changed, for every field of programming. Free, and made for beginners.</p>
+      <h1>Every window is&nbsp;<span class="soft">something you&nbsp;can&nbsp;build.</span></h1>
+      <p>What to learn, what to skip and what AI changed<span class="soft">, for every field of programming. Free, and made for beginners.</span></p>
       <div class="acts"><a class="btn" href="#finder">Find your path</a><a class="btn plain" href="#fields">Open a window</a></div>
     </div>
   </div>

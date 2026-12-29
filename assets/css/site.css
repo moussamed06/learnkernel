@@ -32,7 +32,7 @@ h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1
 
 /* logo */
 .caret { fill: light-dark(var(--blue), var(--paper)); } .pointer { fill: var(--red); } .word { fill: var(--text); }
-[data-color=mono] :is(.caret, .pointer, .word) { fill: var(--text); } [data-color=mono] .ink :is(.caret, .pointer, .word) { fill: var(--paper); }
+[data-color=calm] :is(.caret, .pointer, .word) { fill: var(--text); } [data-color=calm] .ink :is(.caret, .pointer, .word) { fill: var(--paper); }
 .ink .caret, .ink .word { fill: var(--paper); }
 
 /* hero */
@@ -148,15 +148,14 @@ footer.sheet { padding-bottom: 48px; }
 @media (max-width: 520px) { h1 { font-size: min(50px, 12.8vw); } h2, .rings h2, .last { font-size: min(44px, 11.2vw); } .grid { grid-template-columns: 1fr; } .cap { min-height: 0; } .steps h3 { font-size: 28px; } label { display: block; margin-right: 0; } .wrap { width: calc(100% - 40px); } }
 .open > .btn { margin-top: 26px; }
 
-/* Dark keeps colour in the title bars. No colour does the same with greys. */
+/* Dark keeps colour in the title bars. Calm turns those grey and leaves the pictures alone. */
 .blue, .ink { --focus: var(--yellow); }
-[data-color=mono] .blue { --focus: inherit; }
-[data-color=mono] .sheet:not(.ink) { background: var(--bg); color: var(--text); }
-[data-color=mono] .win svg:not(.chair, .blank svg, .modes svg) { filter: grayscale(1); }
+[data-color=calm] .blue { --focus: inherit; }
+[data-color=calm] .sheet:not(.ink) { background: var(--bg); color: var(--text); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(.wall, .pic, .next) svg { filter: brightness(.84); } }
 :root[data-theme=dark] :is(.wall, .pic, .next) svg { filter: brightness(.84); }
-@media (prefers-color-scheme: dark) { :root[data-color=mono]:not([data-theme=light]) :is(.wall, .pic, .next) svg { filter: grayscale(1) brightness(.84); } }
-:root[data-color=mono][data-theme=dark] :is(.wall, .pic, .next) svg { filter: grayscale(1) brightness(.84); }
+[data-color=calm] :is(.wall, summary, .next, .answer) .bar { --c: var(--surface); --t: var(--quiet); }
+[data-color=calm] .soft { color: var(--quiet); }
 
 /* the two switches */
 .modes { display: flex; gap: 8px; margin-left: auto; }
