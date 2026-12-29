@@ -1,0 +1,40 @@
+# LearnKernel: site brief
+
+## Decided
+
+- A free website that shows beginners how to learn programming, field by field.
+- International audience, English first.
+- Name, logo and look: see `docs/brand.md`.
+- The homepage is built in Claude Code.
+
+## Proposed, not confirmed yet
+
+- Plain HTML, CSS and JavaScript, with facts in `data/*.json`. No framework.
+- Launch with three fields (web, AI and data, mobile), then add backend and cloud, cybersecurity, games, embedded, and desktop and systems.
+- Hosting on Vercel from this repo.
+
+## Every field page
+
+1. The field in 100 seconds: what the job really is.
+2. The stack: top languages and frameworks, each marked Learn, Later or Skip with a one-line reason.
+3. The path: ring 3 to ring 0, with a project at each ring.
+4. AI reality check: what AI does well, what still needs you, how to use it without staying a beginner.
+5. The vault: about five each of the best libraries, repos, videos, free courses and open source tools.
+
+Every ranking and AI claim needs a source link and a "last checked" date. Don't invent statistics.
+
+## Homepage
+
+1. **Hero.** "Get to the core of programming." One line under it: "What to learn, what to skip and what AI changed, for every field." Button: "Find your path".
+2. **Scroll through the rings.** The rings sit beside the text and stay in view. Each scroll step turns a ring until its gap opens, and a small dot moves inward: ring 3, 2, 1, then the core lights up. Each ring turns amber once passed.
+3. **Verdicts sample.** A few real Learn / Later / Skip calls for the launch fields, each with its reason.
+4. **AI reality check.** What AI does well next to what is still your job.
+5. **Path finder.** Three quick questions that end in one field and one first step.
+6. **All fields.** Show which are ready and which are planned. No links to pages that don't exist.
+
+## Must work
+
+- Phone (390 px) and desktop (1440 px), with no sideways scrolling.
+- With reduced motion turned on, the rings show their final state and nothing animates.
+- All text is readable without JavaScript or scrolling effects.
+- Text contrast of at least 4.5:1, visible keyboard focus, 44 px touch targets.
