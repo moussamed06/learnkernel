@@ -2,44 +2,52 @@
 
 **Name:** LearnKernel, one word, capital L and K. Don't add ".dev" to the logo until the domain is bought.
 **Tagline:** Get to the core of programming.
+**Idea:** every window is something you can build.
 
-## Logo: the LK bracket
+## Logo: two cursors
 
-An L, with a code bracket `<` that turns it into LK. Files are in `assets/logo/`:
+The cursor you type with and the cursor you click with, side by side. Together they make a K. Files are in `assets/logo/`:
 
 | File | Use |
 |---|---|
-| `logo-on-dark`, `logo-on-light`, `logo-on-amber` (SVG, PNG) | Symbol and name together |
-| `symbol-on-dark`, `symbol-on-light`, `symbol-on-amber` (SVG) | Symbol alone, below 120 px wide |
+| `logo-on-light`, `logo-on-dark`, `logo-on-blue`, `logo-on-color` (SVG) | Symbol and name together. `on-color` is for red, yellow, green and pink |
+| `symbol-on-…` (SVG) | Symbol alone, below 120 px wide |
 | `icon.svg`, `icon-32.png`, `icon-512.png` | Browser and app icon |
-| `apple-touch-icon.png`, `icon-square.svg` | iPhone home screen, social avatars |
+| `icon-square.svg`, `apple-touch-icon.png` | Social avatars, iPhone home screen |
 
-The name is converted to outlines, so the files need no font. All PNG logos have a transparent background.
-
-- Keep clear space equal to three stroke widths on every side.
-- The bracket is amber, or white on amber. No other colors.
+- The name is converted to outlines, so the files need no font.
+- Keep clear space as wide as the text cursor on every side.
+- The text cursor may blink on hover. Nothing else about the logo moves.
 - No gradients, glows, outlines, stretching or tilting.
 
-## Color and type
+## Color
 
-Values are in `assets/css/tokens.css`. There is one accent, amber, and it marks what matters most. Never use rainbow or multicolor palettes.
+Values are in `assets/css/tokens.css`. Paper and ink, plus five flat colors used in large blocks: blue, red, yellow, green and pink.
 
-Red Hat Display 900 for headlines, Red Hat Text for reading, Red Hat Mono for code only. All three are bundled in `assets/fonts/` under the SIL Open Font License.
+- Text is white on blue and ink on every other color.
+- One color fills a whole section. Don't mix two as a gradient.
+- Buttons are blue. Learn is blue, Later is yellow, Skip is red, and the word is always written out.
+
+## Type
+
+Archivo for everything, at weight 850 and slightly wide for headlines. Geist Mono for code only. Both are in `assets/fonts/` under the SIL Open Font License.
+
+## Windows
+
+The one shape we repeat: an ink outline, a colored title bar with three dots, and something real inside. A window always shows a thing a learner could build, or opens to tell them more. Page sections are windows too, stacked on each other. Shadows are solid ink, never soft.
+
+The 17 field pictures are in `tools/windows.mjs`.
 
 ## Rings
 
 Rings are the progress system, taken from operating system protection rings. Learners move inward.
 
-| Ring | Name | Meaning |
-|---|---|---|
-| 3 | Explore | Is this field for you? |
-| 2 | Basics | First language and tools |
-| 1 | Build | Frameworks and real projects |
-| 0 | Kernel | Job-ready, using AI well |
-
-## Verdicts
-
-Learn is filled amber. Later is outlined. Skip is gray and struck through. The meaning never depends on color alone.
+| Ring | Name | Meaning | Color |
+|---|---|---|---|
+| 3 | Explore | Is this field for you? | Red |
+| 2 | Basics | First language and tools | Blue |
+| 1 | Build | Frameworks and real projects | Pink |
+| 0 | Kernel | Job-ready, using AI well | Green |
 
 ## Voice
 
