@@ -30,7 +30,7 @@ Values are in `assets/css/tokens.css`. Paper and ink, plus five flat colors used
 
 ## Dark, and calm
 
-Two switches in the menu, "Dark" and "Calm". They work alone or together, and the browser remembers them. Until someone presses Dark, the site follows the device.
+Two switches in the menu, "Dark" and "Calm". They work alone or together, and the browser remembers them. Everyone starts in dark, with color.
 
 - **Dark:** ink page, dark windows, grey outlines. Colour stays in title bars, labels and buttons.
 - **Calm:** the page, title bars, labels and buttons are ink, paper and greys, and the logo is one color. Only the pictures inside the windows keep their colors.

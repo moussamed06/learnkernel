@@ -152,8 +152,7 @@ footer.sheet { padding-bottom: 48px; }
 .blue, .ink { --focus: var(--yellow); }
 [data-color=calm] .blue { --focus: inherit; }
 [data-color=calm] .sheet:not(.ink) { background: var(--bg); color: var(--text); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) :is(.wall, .pic, .next) svg { filter: brightness(.84); } }
-:root[data-theme=dark] :is(.wall, .pic, .next) svg { filter: brightness(.84); }
+:root:not([data-theme=light]) :is(.wall, .pic, .next) svg { filter: brightness(.84); }
 [data-color=calm] :is(.wall, summary, .next, .answer) .bar { --c: var(--surface); --t: var(--quiet); }
 [data-color=calm] .soft { color: var(--quiet); }
 

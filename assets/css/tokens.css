@@ -2,7 +2,7 @@
 @font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  color-scheme: light dark; /* follows the device until someone presses the Dark button */
+  color-scheme: dark; /* everyone starts here; the Dark button switches to light */
   --paper: #F5F5F2;  /* page background, text on ink and blue */
   --ink: #141414;    /* text, window outlines, dark sections */
   --blue: #2456FF;   /* links, Learn; text on it is white */
@@ -31,7 +31,6 @@
 }
 
 :root[data-theme=light] { color-scheme: light; }
-:root[data-theme=dark] { color-scheme: dark; }
 
 /* Calm: the page goes grey, the pictures in the windows keep their colours. Text on these follows the same rules. */
 :root[data-color=calm] {
