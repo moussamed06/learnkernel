@@ -51,7 +51,7 @@ We searched for these ourselves. None of them is on the roadmap we were given.
 | --- | --- | --- | --- | --- |
 | Writing decisions down | Learn | Future you will ask why | architecture decision records (ADRs) | [adr.github.io](https://adr.github.io/) |
 | Diagrams people understand | Learn | Simpler than UML for most teams | C4 model | [c4model.com](https://c4model.com/) |
-| Quality goals | Learn | Choose what matters most, because you can't have it all | performance; availability; security; cost; trade-offs | [docs.aws.amazon.com](https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html) |
+| Quality goals | Learn | Choose what matters most, because you can't have it all | performance; availability; security; cost; trade-offs | [aws.amazon.com](https://aws.amazon.com/architecture/well-architected/) |
 | Modular monolith | Learn | Tidy inside, one app outside | modules; boundaries; splitting later | [martinfowler.com](https://martinfowler.com/bliki/MonolithFirst.html) |
 | Event-driven systems | Later | Parts that react, not call | events; outbox; sagas | [martinfowler.com](https://martinfowler.com/articles/201701-event-driven.html) |
 | Seeing it run | Learn | You can't improve what you can't see | logs, metrics and traces; SLOs; failure planning | [opentelemetry.io](https://opentelemetry.io/docs/concepts/observability-primer/) |
