@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { map } from './map.mjs';
-import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, DEEP, LANGS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
+import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, DEEP, LANGS, TOPICS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
 
 // Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
 const COLS = [['frontend', 'data-structures', 'machine-learning', 'devops'], ['games', 'backend', 'python-science', 'red-teaming', 'full-stack'], ['ai-agents', 'data', 'blockchain', 'software-architecture'], ['vibe-coding', 'prompt-engineering', 'ai-engineering', 'cybersecurity']];
@@ -42,7 +42,7 @@ const html = page({
   description: `What to learn, what to skip and what AI changed, for ${F.length} fields of programming. Free, for beginners.`,
   js: 'home.js', made: 'build-home.mjs', body: `<header class="hero">
   <div class="wrap">
-    <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a><a href="languages.html">Languages</a>${modes}</nav>
+    <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a><a href="languages.html">Languages</a><a href="how-it-works.html">How it works</a>${modes}</nav>
     <div class="copy" id="main" tabindex="-1">
       <h1>Get to the core of programming</h1>
       <p><b>Every field is a line. Every skill is a stop.</b> <span class="soft">See where to get on, what you can skip, and what AI changed on the way.</span></p>
@@ -120,10 +120,20 @@ const html = page({
   <section class="sheet yellow" id="languages">
     ${dots}
     <div class="wrap">
-      <h2>Same program, 18 languages.</h2>
+      <h2>Same program, ${LANGS.length} languages.</h2>
       <p class="lead">Every language page solves the same tiny problem, so you can see how they differ before you pick one. Each has its history, a path, courses, books and what AI gets wrong.</p>
       <ul class="chips">${LANGS.map(l => `<li><a href="${l.id}.html">${mark(l.id)}${l.name}</a></li>`).join('')}</ul>
       <a class="btn" href="languages.html">Compare them</a>
+    </div>
+  </section>
+
+  <section class="sheet paper" id="how">
+    ${dots}
+    <div class="wrap">
+      <h2>And what happens underneath?</h2>
+      <p class="lead">How a transistor, a compiler or the internet works, and how to use Git. Each page starts with something to play with.</p>
+      <ul class="chips">${TOPICS.map(t => `<li><a href="${t.id}.html">${t.name}</a></li>`).join('')}</ul>
+      <a class="btn" href="how-it-works.html">See them all</a>
     </div>
   </section>
 </main>

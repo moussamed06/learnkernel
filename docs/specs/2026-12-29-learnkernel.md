@@ -27,7 +27,9 @@ Every ranking and AI claim needs a source link and a "last checked" date. Don't 
 
 Built. `index.html` is made by `node tools/build-home.mjs` from `docs/research/fields/`. Two things differ from the list below, at the owner's request: the hero is a map where every field is a line and every skill is a stop (`tools/map.mjs`), followed by a wall of windows, "Every window is something you can build.", and the rings are windows inside windows.
 
-The 18 languages have pages too, plus `languages.html`, which shows the same small program in all of them. `node tools/build-lang.mjs` makes them from `docs/research/languages/`. Frameworks don't have pages yet.
+The 19 languages have pages too, plus `languages.html`, which shows the same small program in all of them. `node tools/build-lang.mjs` makes them from `docs/research/languages/`. Frameworks don't have pages yet.
+
+Twelve pages explain how things work underneath (transistor, binary, compiler, GPU, garbage collector, memory safety, debugging, internet, networking, servers, virtual machines) and how to use Git and GitHub. `how-it-works.html` lists them. `node tools/build-how.mjs` makes them from `docs/research/computer/`; the things to play with are in `tools/demos.mjs` and `assets/js/how.js`.
 
 Every field except Data has a page, made by `node tools/build-field.mjs` from `docs/research/`. The roadmap is drawn as a line: a stop for every part, its topics on the branch (blue learn, yellow later, red skip). The `Ring` column in `docs/research/curriculum/<id>.md` places the parts we added.
 

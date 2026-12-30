@@ -71,13 +71,30 @@ export const LANGS = [
   ['bash', 'Bash', 'green', ['devops', 'cybersecurity', 'vibe-coding']], ['swift', 'Swift', 'red', ['full-stack', 'games', 'backend']],
   ['kotlin', 'Kotlin', 'pink', ['full-stack', 'backend', 'games']], ['dart', 'Dart', 'blue', ['full-stack', 'games', 'frontend']],
   ['c', 'C', 'blue', ['cybersecurity', 'python-science', 'red-teaming']], ['cpp', 'C++', 'red', ['games', 'data-structures', 'cybersecurity']],
-  ['rust', 'Rust', 'red', ['cybersecurity', 'blockchain', 'backend']], ['gdscript', 'GDScript', 'yellow', ['games', 'frontend', 'data-structures']],
+  ['rust', 'Rust', 'red', ['cybersecurity', 'blockchain', 'backend']], ['assembly', 'Assembly', 'pink', ['cybersecurity', 'games', 'red-teaming']], ['gdscript', 'GDScript', 'yellow', ['games', 'frontend', 'data-structures']],
 ].map(([id, name, color, fields]) => ({ id, name, color, fields }));
+// How it works: id, name, colour, the fields that lean on it most, a peek. Each has a page, <id>.html, from docs/research/computer.
+const topic = ([id, name, color, fields, peek]) => ({ id, name, color, fields, peek });
+export const HOW = [
+  ['Inside the machine', 'From one switch to a chip with billions of them.', [
+    ['transistor', 'Transistor', 'yellow', ['cybersecurity', 'data-structures', 'games'], 'on or off'], ['binary', 'Binary', 'green', ['cybersecurity', 'data-structures', 'python-science'], '01000001'],
+    ['compiler', 'Compiler', 'blue', ['software-architecture', 'cybersecurity', 'data-structures'], 'if becomes cmp'], ['gpu', 'GPU', 'pink', ['games', 'machine-learning', 'ai-engineering'], '168 at once']]],
+  ['While your program runs', 'What it holds, what it lets go, and what went wrong.', [
+    ['garbage-collector', 'Garbage collector', 'green', ['backend', 'games', 'python-science'], 'kept 4, freed 2'], ['memory-safety', 'Memory safety', 'red', ['cybersecurity', 'red-teaming', 'software-architecture'], 'box 5 of 4'],
+    ['debugging', 'Debugging', 'yellow', ['frontend', 'backend', 'software-architecture'], '< or <= ?']]],
+  ['Between machines', 'How they find each other, and who answers.', [
+    ['internet', 'Internet', 'red', ['full-stack', 'devops', 'cybersecurity'], 'example.com'], ['networking', 'Networking', 'blue', ['devops', 'cybersecurity', 'red-teaming'], '192.168.1.1'],
+    ['servers', 'Servers', 'green', ['backend', 'devops', 'full-stack'], '200 OK'], ['virtual-machines', 'Virtual machines', 'pink', ['devops', 'cybersecurity', 'software-architecture'], '3 inside 1']]],
+  ['Between people', 'Every field uses this one.', [['git', 'Git and GitHub', 'red', ['frontend', 'full-stack', 'vibe-coding'], 'git commit']]],
+].map(([name, note, list]) => ({ name, note, list: list.map(topic) }));
+export const TOPICS = HOW.flatMap(g => g.list);
 // The language's own logo on a white tile. The name is always written next to it, so it needs no alt text.
 export const mark = id => `<i class="mark">${(id === 'html-css' ? ['html', 'css'] : [id]).map(n => `<img src="assets/lang/${n}.svg" alt="" width="32" height="32">`).join('')}</i>`;
+// How wide the longest word of a title is, in letters. m, w and g count for more.
+export const wide = name => Math.max(4, ...name.split(' ').map(w => +(w.length + .5 * (w.match(/[mw]/gi) ?? []).length + .3 * (w.match(/g/g) ?? []).length).toFixed(1)));
 export const dots = '<div class="top"><i></i><i></i><i></i></div>';
 export const modes = '<div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div>';
-export const page = ({ title, description, color = '#141414', css = '', js, body, made }) => `<!doctype html>
+export const page = ({ title, description, color = '#141414', css = '', js, body, made, id }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -91,10 +108,10 @@ export const page = ({ title, description, color = '#141414', css = '', js, body
 <script src="assets/js/theme.js"></script>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css">${css && `\n<link rel="stylesheet" href="assets/css/${css}">`}
+<link rel="stylesheet" href="assets/css/site.css">${[css].flat().filter(Boolean).map(c => `\n<link rel="stylesheet" href="assets/css/${c}">`).join('')}
 ${[js].flat().map(j => `<script src="assets/js/${j}" defer></script>`).join('\n')}
 </head>
-<body>
+<body${id ? ` data-page="${id}"` : ''}>
 <!-- Made by tools/${made}. Change that file, not this one. -->
 <a class="skip" href="#main">Skip to content</a>
 ${body}
