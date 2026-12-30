@@ -119,8 +119,8 @@ Ask today: Show me where this value changes and why the page updates. Then give 
 
 ## YouTube
 
-- [Svelte 5 Basics - Complete Svelte 5 Course for Beginners](https://www.youtube.com/watch?v=8DQailPy3q8), Syntax. A clear beginner course from Syntax
-- [The Complete Svelte 5 Course For The Most Loved JavaScript Framework](https://www.youtube.com/watch?v=B2MhkPtBWs4), Joy of Code. A long, thorough course from Joy of Code
+- [Svelte 5 Basics - Complete Svelte 5 Course for Beginners](https://www.youtube.com/watch?v=8DQailPy3q8), Syntax. A clear beginner course
+- [The Complete Svelte 5 Course For The Most Loved JavaScript Framework](https://www.youtube.com/watch?v=B2MhkPtBWs4), Joy of Code. A long, thorough course
 - [Svelte 5 Runes - How to talk to the compiler ft Rich Harris](https://www.youtube.com/watch?v=_SpO5T96AYY), Prismic. The creator explains the new special words
 - [Svelte 5 Complete Course ( 2025 )](https://www.youtube.com/watch?v=I9OL8WaZ8cU), HuXn WebDev. A short tour in under an hour
 

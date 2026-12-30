@@ -115,7 +115,7 @@ export default {
   'red-teaming': talk([
     'A company has built a chatbot, and before customers meet it, they meet you. Your job is to make it do what it shouldn’t: leak its instructions, use a tool it has no business using, or say something that would hurt somebody.',
     'Finding one strange answer is easy. The work is finding out why it happened, how often, and what a real person could do with it. You try it again, change one word, count, and write it all down.',
-    'Then comes the part that matters most. You explain it to the people who have to fix it, and you test again after they do. A finding nobody can repeat helps no one.',
+    'Then, most important, you explain it to the people who have to fix it, and you test again after they do. A finding nobody can repeat helps no one.',
     'You’ll like it if you’ve always wondered what happens when you press the wrong button. You may not if you dislike writing reports. And you only ever do this on systems that agreed to it.',
   ], [
     ['Learn the normal first', 'Use the system as it was meant to be used for an hour. Then you’ll notice what’s strange.'],
@@ -149,7 +149,7 @@ export default {
   ], 'Here is a decision I’m about to make, and why. Argue against it as well as you can. Then tell me what I’d have to see to change my mind.'),
 
   'data-structures': talk([
-    'You have a list of names and you want to know if “Sara” is in it. Ten names? Look at them all. Ten million? Then it matters how you stored them. That’s this whole field in one question.',
+    'You have a list of names and you want to know if “Sara” is in it. With ten names, you can look at them all. With ten million, it matters how you stored them. That’s this whole field in one question.',
     'It isn’t a job by itself. It’s something you’ll use in every other field here, and something many companies ask about when you apply. So there are two reasons to learn it, and they need different amounts.',
     'You learn a handful of shapes for keeping things, such as lists, tables, trees and graphs, and what each one is good at. Then you practise seeing which one a problem is asking for. That takes many small puzzles and a pencil.',
     'You’ll like it if you enjoy puzzles for their own sake. If you don’t, learn the first two rings well, and come back for the rest when you need it.',

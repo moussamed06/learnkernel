@@ -8,7 +8,7 @@ Last checked: 2026-12-29
 
 ASP.NET Core is Microsoft's free, open source web framework for .NET. A request comes in, passes through a chain of steps called middleware, and reaches your code, which sends back an answer. For small APIs you can write routes in a few lines (minimal APIs). It also offers controllers, Razor Pages and Blazor for larger apps and pages.
 
-**Good for:** Good for web APIs and business apps, especially for people and teams who already like C#.
+**Good for:** Web APIs and business apps, especially for people and teams who already like C#.
 
 **Not for:** If your team writes Java, Spring Boot is the natural pick. For a simple static page you do not need a framework at all.
 
@@ -115,7 +115,7 @@ Ask today: what happens to a request from arrival to answer in this program? Exp
 ## Books
 
 - [ASP.NET Core in Action, Third Edition, Andrew Lock](https://www.manning.com/books/asp-net-core-in-action-third-edition). Deep and clear, written for an older version. Paid
-- [Architect Modern Web Applications, Microsoft](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/). Free design guide, written for .NET 8. Free
+- [Architect Modern Web Applications, Microsoft](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/). Design guide, written for .NET 8. Free
 
 ## YouTube
 

@@ -6,7 +6,7 @@ Last checked: 2026-12-29
 
 ## What it is
 
-C++ began as C with classes and kept growing for forty years. It gives you speed and control plus a lot of ways to organise big programs. It is hard because there is simply so much of it.
+C++ began as C with classes and kept growing for forty years. It gives you speed and control plus a lot of ways to organise big programs. It is hard because there is so much of it.
 
 **Good for:** Big games, browsers, trading systems and anything that must be fast and huge.
 

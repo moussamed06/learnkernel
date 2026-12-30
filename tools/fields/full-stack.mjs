@@ -21,7 +21,7 @@ export default {
   job: {
     title: 'The job, in 100 seconds.',
     text: [
-      'You build the page, the server behind it, and the place where everything is kept. When a button doesn’t work, there’s nobody to pass it to. It’s all yours.',
+      'You build the page, the server behind it, and the place where everything is kept. When a button doesn’t work, there’s nobody to pass it to.',
       'That sounds like twice the work. Mostly it’s a different kind. You follow one thing, a name or a price or a photo, from the screen to the database and back, and make sure it arrives in one piece.',
       'You won’t be the best at any single part, and that’s fine. Small teams need somebody who can take an idea on Monday and show it working on Friday.',
       'You’ll like it if you want to finish things, and if you’re curious about the next layer down. You may not if you’d rather know one thing deeply. Start with Frontend or Backend then, and come back.',
