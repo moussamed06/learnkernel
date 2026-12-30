@@ -10,7 +10,7 @@ const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'htm
 // Topics are separated by ";" outside brackets, and may be links
 const topics = s => s.split(/;\s*(?![^()]*\)(?!\())/).map(x => x.trim()).filter(Boolean).map(x => {
   const m = x.match(/^\[(.+?)\]\((https?:[^)]*(?:\([^)]*\)[^)]*)*)\)(.*)$/);
-  return `<li>${m ? a({ name: m[1], url: m[2] }) + code(m[3]) : LANG[x] ? `<a href="${LANG[x]}.html">${esc(x)}</a>` : code(x)}</li>`;
+  return `<li>${m ? `<a href="${m[2].replace(/&/g, '&amp;')}">${code(m[1])}</a>` + code(m[3]) : LANG[x] ? `<a href="${LANG[x]}.html">${esc(x)}</a>` : code(x)}</li>`;
 }).join('');
 import TALK from './fields/talk.mjs';
 const ORDER = ['Learn', 'Later', 'Skip'];

@@ -5,7 +5,7 @@ Saved on 30 December 2026. The scripts expect to run from a scratch folder, so f
 ## Order
 
 1. **Software architecture.** Done on 30 December 2026.
-2. **Vibe coding.** First half (topic links) in `pending/`, not reviewed. The shelf (courses, books, videos, history, AI facts) is still missing.
+2. **Vibe coding.** Done on 30 December 2026.
 3. **Blockchain.** Only the topic list is ready. Teach building, never investing. Check that each tool is still maintained.
 4. **Data.** The page and curriculum exist. Topic links and the shelf are being researched.
 5. Check every page, save, update the private preview, then offer one pull request.
