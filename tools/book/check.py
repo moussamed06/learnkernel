@@ -89,6 +89,7 @@ def execute(lang, code, o, files, setup):
                 if r.returncode: ok = False; out = r.stdout + r.stderr; break
                 if not last and r.stderr.strip() and lang in ('c', 'cpp', 'rust'): out = r.stderr; ok = False; break  # a warning counts as a mistake
         out = out.replace(os.path.realpath(d) + '/', '').replace(d + '/', '').replace(d, '')
+        if lang == 'kotlin': out = re.sub(r'^WARNING: .*\n?', '', out, flags=re.M)
         if lang == 'gdscript': out = re.sub(r'^ERROR: Failed to load script.*\n?|^\s+(?:at: (?:load|GDScript::reload) \((?!res://main).*|GDScript backtrace.*|\[\d+\] .*play\.gd.*)\n?', '', out, flags=re.M)
         out = '\n'.join(l.rstrip() for l in out.replace('\r', '').split('\n')).strip('\n')
         res = [ok, out, round(time.time() - t, 1)]
