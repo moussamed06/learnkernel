@@ -27,9 +27,9 @@ The lines around it are the frame that every C program has. `main` is where the 
 
 Your computer can’t run C text. A **compiler** translates the text into instructions for the processor and puts them in a new file, and you run that file.
 
-- On Linux, install the compiler with the package manager. On Ubuntu and Debian that is `sudo apt install gcc make gdb`.
+- On Linux, install the compiler with the package manager. On Ubuntu and Debian that is `sudo apt update`, then `sudo apt install gcc make gdb`.
 - On a Mac, type `xcode-select --install` in the Terminal. You get a compiler called clang, which also answers to the name `gcc`.
-- On Windows, open PowerShell as administrator and type `wsl --install`. That gives you a real Linux inside Windows, and there you follow the Linux line. The last chapter needs it.
+- On Windows, open PowerShell as administrator and type `wsl --install`, and restart. That gives you a real Linux inside Windows, and there you follow the Linux line. The last chapter needs it.
 
 Save the program above as `visitors.c`, in a folder of its own, with an editor made for code. Then go to that folder in the terminal and type:
 
@@ -808,7 +808,7 @@ if (strcmp(wish, star) == 0)
     printf("Same star\n");
 ```
 
-It gives 0 when both are equal, a negative number when the first comes earlier in the alphabet, and a positive one when it comes later.
+It gives 0 when both are equal, a negative number when the first comes earlier in the alphabet, and a positive one when it comes later. Capitals count as earlier than small letters, so `Zeta` comes before `alpha`.
 
 `const char *` is a pointer to the first letter of a text that you won’t change. Text written between double quotes in your program must not be changed, so that is the type for it. If you want to change letters, make an array, as in `char star[] = "Vega"`, and you get your own copy.
 
@@ -837,7 +837,7 @@ MIND THE 3 STEPS
 
 The pointer `p` walks along the text and stops at the zero. This is the most common loop in all of C. `toupper` makes a capital, and `ctype.h` also has `isdigit`, `isalpha` and `isspace`. They expect an `unsigned char`, hence the cast.
 
-An `é` takes two bytes in UTF-8, the usual way to store text today, and an emoji takes four. `strlen("café")` is 5. The functions in `ctype.h` look at one byte at a time, so they work for plain English letters and leave the others alone.
+An `é` takes two bytes in UTF-8, the usual way to store text today, and an emoji takes four or more. `strlen("café")` is 5. The functions in `ctype.h` look at one byte at a time, so they work for plain English letters and leave the others alone.
 
 ### Read a line
 
@@ -884,7 +884,7 @@ int main(void) {
     if (end == line || (*end != '\n' && *end != '\0') || errno != 0)
         printf("That isn't a whole number.\n");
     else
-        printf("Tomorrow: %ld\n", n + 1);
+        printf("Noted: %ld\n", n);
     return 0;
 }
 ```
@@ -1022,7 +1022,7 @@ cloudy  1
 
 An `enum` gives names to the numbers 0, 1, 2 and so on. The last name here isn’t a kind of sky. It stands for how many there are, and it grows by itself when you add one.
 
-`switch` jumps to the `case` that matches and runs on from there. Each case here ends in a `return`. Where there is none, write `break;`, or C walks straight into the next case. `-Wextra` warns you about that, and `-Wall` tells you when a `switch` over an `enum` leaves out a name.
+`switch` jumps to the `case` that matches and runs on from there. Each case here ends in a `return`. Where there is none, write `break;`, or C walks straight into the next case. With gcc, `-Wextra` warns you about that. The clang on a Mac wants `-Wimplicit-fallthrough` for it. `-Wall` tells you when a `switch` over an `enum` leaves out a name.
 
 `{ 0 }` fills a whole array with zeros. `%-7s` prints text at the left side of a space seven wide.
 
@@ -1392,7 +1392,7 @@ int main(void) {
 }
 ```
 
-`#include` pastes the text of a file into this one. Quotes mean “a file of mine”, angle brackets mean “from the library”. The three lines with `#` in the header stop it from being pasted twice when two other headers ask for it. The body of the function stays out of the header, or every file that includes it would bring its own copy of `mean`.
+`#include` pastes the text of a file into this one. Quotes mean “a file of mine”, angle brackets mean “from the library”. The lines with `#ifndef`, `#define` and `#endif` stop it from being pasted twice when two other headers ask for it. The body of the function stays out of the header, or every file that includes it would bring its own copy of `mean`.
 
 Compile both `.c` files together:
 
@@ -1403,7 +1403,7 @@ gcc -std=c17 -Wall -Wextra -o report report.c visits.c
 What if you leave out `visits.c`? The message ends like this:
 
 ```text
-main.c:(.text+0x3d): undefined reference to `mean'
+report.c:(.text+0x3d): undefined reference to `mean'
 collect2: error: ld returned 1 exit status
 ```
 
@@ -1491,7 +1491,7 @@ The program stands still before line 6, and there is the trouble: `best` is 0 al
 | `next`, `step` | One line, or into the function |
 | `print x`, `backtrace` | Show a value, show who called whom |
 
-On a Mac the debugger is `lldb`, and the commands in this table work there too. After a `Segmentation fault`, start the program in the debugger, type `run`, and then `backtrace`. It names the line.
+On a Mac the debugger is `lldb`. There, write `b` for `break` and `bt` for `backtrace`. The other commands in this table are the same. After a `Segmentation fault`, start the program in the debugger, type `run`, and then `backtrace`. It names the line.
 
 ### Behaviour that nobody defined
 
@@ -1544,7 +1544,7 @@ assert(largest(one, 1) == 7);
 
 ## Project: a small shell
 
-A shell reads a line, starts the program you named, waits until it has finished, and asks again. You have used one since the first page. This one takes about eighty lines, and it needs Linux, a Mac or WSL, because it talks to the system in the Unix way.
+A shell reads a line, starts the program you named, waits until it has finished, and asks again. You have used one since the first page. This one takes about fifty lines, and it needs Linux, a Mac or WSL, because it talks to the system in the Unix way.
 
 ### Step 1: cut the line into words
 
@@ -1559,7 +1559,7 @@ while (w != NULL && n < MAX_WORDS - 1) {
 words[n] = NULL;
 ```
 
-The first call gets the line. Later calls get `NULL`, which means “go on in the same one”. The words aren’t copied. Each pointer leads into `line`, so `line` has to stay alive as long as you use them. The row ends with a `NULL`, because the next step wants it that way.
+The first call gets the line. Later calls get `NULL`, which means “go on in the same one”. The words aren’t copied. Each pointer leads into `line`, so `line` has to stay alive as long as you use them. Words that don’t fit into the array are left out. The row ends with a `NULL`, because the next step wants it that way.
 
 ### Step 2: start another program
 
@@ -1574,6 +1574,7 @@ int main(void) {
     char *words[] = { "echo", "Saturn", "is", "up", NULL };
 
     pid_t child = fork();
+    if (child < 0) { perror("fork"); return 1; }
     if (child == 0) {
         execvp(words[0], words);
         perror(words[0]);
@@ -1591,7 +1592,7 @@ Saturn is up
 Done, status 0
 ```
 
-`fork` returns twice. The copy, called the **child**, gets 0. The original gets the number of its child. That is how each knows who it is.
+`fork` returns twice. The copy, called the **child**, gets 0. The original gets the number of its child, or -1 if no copy could be made. That is how each knows who it is.
 
 If `execvp` works, it never comes back, since the program that called it has been replaced. So the line after it runs only when it failed. `_exit(127)` then ends the copy at once, and 127 is what shells use for “command not found”. Meanwhile the original waits for its child, and `WEXITSTATUS` takes out the number that the child’s `main` returned.
 
@@ -1663,7 +1664,7 @@ nowhere: No such file or directory
 ehco: No such file or directory
 ```
 
-`for (;;)` is a loop with no question, so it goes on until a `break`. `printf` keeps text in memory for a while before it shows it, and `fflush(stdout)` sends it out now. Without that, the child would inherit a copy of the waiting text, and you might see the prompt twice.
+`for (;;)` is a loop with no question, so it goes on until a `break`. `printf` keeps text in memory for a while before it shows it, and `fflush(stdout)` sends it out now. Without that, the words of the child could come out before the prompt, for example when the output goes into a file.
 
 `static` in front of a function means “only for this file”. The compiler then warns you about one that nobody uses.
 

@@ -28,7 +28,9 @@ VOLS = {'vol1': ['python', 'javascript', 'html-css', 'typescript', 'sql', 'php']
         'vol2': ['bash', 'r', 'go', 'java', 'kotlin', 'csharp', 'swift', 'dart', 'gdscript'],
         'vol3': ['rust', 'c', 'cpp', 'assembly']}
 ORDER = sum(VOLS.values(), [])
-ABOUT = {'vol1': 'Volume 1: first steps, Python, the web and SQL', 'vol2': 'Volume 2: tools, data, servers, apps and games', 'vol3': 'Volume 3: close to the machine, then frameworks and fields'}
+HISTORY = ['history-computers', 'history-internet']
+IDEAS = ['statistics', 'chance', 'markov-chains', 'ai', 'learning-from-data', 'neural-networks', 'language-models']
+ABOUT = {'vol1': 'Volume 1: first steps, Python, the web, SQL and AI', 'vol2': 'Volume 2: tools, data, servers, apps and games', 'vol3': 'Volume 3: close to the machine, then frameworks and fields'}
 LEX = {'asm': 'nasm', 'typescript': 'ts', 'html-css': 'html', 'sh': 'bash', 'console': 'text', 'output': 'text'}
 SHOTS = {}
 
@@ -109,11 +111,13 @@ def parts(which='full'):
     L = lambda ids: [(LANG[i]['name'], '', lang_units(i)) for i in ids]
     fields = [u for id, n, _ in META['fields'] for u in field_units(id, n)] + [u for id, n in (('mobile', 'Mobile'), ('embedded', 'Embedded'), ('desktop-systems', 'Desktop and systems')) for u in field_units(id, n)]
     first = [('Start here', 'How to use this book, and where to begin.', [front('start-here'), front('choose'), front('with-ai')]),
-             ('How computers work', 'What happens under your program, and how to keep your work safe.', [one(f'docs/research/computer/{t["id"]}.md', t['id'], 'How computers work', 'topic') for g in META['how'] for t in g['list']])]
+             ('How computers work', 'What happens under your program, and how to keep your work safe.', [one(f'docs/research/computer/{t["id"]}.md', t['id'], 'How computers work', 'topic') for g in META['how'] for t in g['list']]),
+             ('How we got here', 'Two short histories: the computer, and the internet.', [one(f'docs/book/ideas/{i}.md', i, 'How we got here', 'idea') for i in HISTORY])]
+    ideas = [('Chance, data and AI', 'Statistics, Markov chains, learning machines and language models, built from zero in Python.', [one(f'docs/book/ideas/{i}.md', i, 'Chance, data and AI', 'idea') for i in IDEAS])]
     last = [('Frameworks', 'Tools built on top of a language. Learn the language first.', [one(f'docs/research/frameworks/{f["id"]}.md', f['id'], 'Frameworks', 'framework') for g in META['frames'] for f in g['list']]),
             ('Fields', 'Twenty kinds of programming work, and everything each one asks for.', fields),
             ('How people learn to program', 'The research behind the lessons.', [one('docs/research/on-site-learning/findings.md', 'learning-research', 'How people learn', 'research'), one('docs/research/on-site-learning/sample-lesson.md', 'sample-lesson', 'How people learn', 'research')])]
-    return (first if which in ('full', 'vol1') else []) + L(VOLS.get(which, ORDER)) + (last if which in ('full', 'vol3') else [])
+    return (first if which in ('full', 'vol1') else []) + L(VOLS.get(which, ORDER)) + (ideas if which in ('full', 'vol1') else []) + (last if which in ('full', 'vol3') else [])
 
 # ---------- links ----------
 def target(href, ids):
@@ -269,7 +273,7 @@ def web():
     pages = lambda w: sum(1 for _ in __import__('pypdf').PdfReader(f'{OUT}/pdf/learnkernel-{w}.pdf').pages) if os.path.exists(f'{OUT}/pdf/learnkernel-{w}.pdf') else 0
     dl = ''.join(f'<li><a class="btn" href="pdf/learnkernel-{w}.pdf">{n}</a><span>{pages(w):,} pages, PDF, {size(f"learnkernel-{w}.pdf")}. {d}</span></li>' for w, n, d in (('full', 'The whole book', 'Links work.'), ('short', 'The short version', 'Two pages for each language, one for everything else.'), ('vol1', 'Print, volume 1', 'Black and white, 7 × 10 inches.'), ('vol2', 'Print, volume 2', 'Black and white, 7 × 10 inches.'), ('vol3', 'Print, volume 3', 'Black and white, 7 × 10 inches.')))
     toc = ''.join(f'<section class="tp"><h2><a href="{us[0].id}.html">{esc(t)}</a></h2>' + (f'<p>{esc(us[0].line or line)}</p>' if us[0].kind == 'opener' else f'<p>{esc(line)}</p>') + '<ol>' + ''.join(f'<li><a href="{u.id}.html">{esc(u.title)}</a></li>' for u in us if u.kind != 'opener') + '</ol></section>' for t, line, us in ps)
-    open(f'{OUT}/index.html', 'w').write(shell('index.html', TITLE, 'A free book for beginners: 19 programming languages from the first program to a finished project, 24 frameworks and 20 fields.', f'<article class="home hero"><p class="num">The LearnKernel book</p><h1>{TITLE}</h1><script src="../assets/js/decode.js"></script><p class="lead">Nineteen languages, from your first program to a finished project. Free to read here, download or print.</p><p class="me"><img src="img/author.jpg" alt="{AUTHOR}" width="72" height="72"><span>By <b>{AUTHOR}</b></span></p><p><a class="btn" href="start-here.html">Start reading</a> <a class="btn plain" href="short.html">Read the short version</a></p><h2 id="download">Download</h2><ul class="dl">{dl}</ul><h2>Contents</h2><div class="tps">{toc}</div></article>'))
+    open(f'{OUT}/index.html', 'w').write(shell('index.html', TITLE, 'A free book for beginners: 19 programming languages from the first program to a finished project, statistics and AI from zero, 24 frameworks and 20 fields.', f'<article class="home hero"><p class="num">The LearnKernel book</p><h1>{TITLE}</h1><script src="../assets/js/decode.js"></script><p class="lead">Nineteen languages, from your first program to a finished project. How AI works, built from zero. Free to read here, download or print.</p><p class="me"><img src="img/author.jpg" alt="{AUTHOR}" width="72" height="72"><span>By <b>{AUTHOR}</b></span></p><p><a class="btn" href="start-here.html">Start reading</a> <a class="btn plain" href="short.html">Read the short version</a></p><h2 id="download">Download</h2><ul class="dl">{dl}</ul><h2>Contents</h2><div class="tps">{toc}</div></article>'))
     shots(); print(f'{OUT}: {len(flat) + 1} web pages')
 
 # ---------- the short edition ----------
@@ -294,6 +298,8 @@ def short():
     U += [brief(f'docs/research/computer/{t["id"]}.md', t['id'], t['name'], 'How computers work') for g in META['how'] for t in g['list']]
     U += [brief(f'docs/research/frameworks/{f["id"]}.md', f['id'], f['name'], 'Frameworks') for g in META['frames'] for f in g['list']]
     U += [brief(f'docs/research/fields/{id}.md', id, n, 'Fields') for id, n in [(a, b) for a, b, _ in META['fields']] + [('mobile', 'Mobile'), ('embedded', 'Embedded'), ('desktop-systems', 'Desktop and systems')]]
+    k = next(i for i, u in enumerate(U) if u.group == 'Frameworks')
+    U[k:k] = [Unit(f's-{i}', (r := read(f'docs/book/short/{i}.md')).split('\n')[0][2:], body(after_title(r), f's-{i}'), 'History, chance and AI', 's1') for i in ('history-computers', 'statistics', 'language-models')]
     groups = list(dict.fromkeys(u.group for u in U)); T = 'The Short Version'; ids = set()
     toc = ''.join(f'<li class="p"><b>{g}</b><ol>' + ''.join(f'<li><a href="#{u.id}">{esc(u.title)}</a></li>' for u in U if u.group == g) + '</ol></li>' for g in groups)
     intro = 'The book, cut down to what you look up. Each language gets the parts you type every day. Everything else gets its purpose, its path and what to skip. The full book explains why.'

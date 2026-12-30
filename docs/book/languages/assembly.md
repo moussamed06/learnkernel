@@ -45,15 +45,15 @@ Everything after a `;` is a comment. In assembly, people comment nearly every li
 
 ### There is more than one assembly
 
-Every family of processors has its own language. These lessons use **x86-64**, the family of nearly all Windows and Linux computers, on Linux. The program that translates the text is an **assembler**, and ours is called NASM. The ideas carry over to other processors. The words don’t.
+Every family of processors has its own language. These lessons use **x86-64**, the family of most Windows and Linux computers, on Linux. The program that translates the text is an **assembler**, and ours is called NASM. The ideas carry over to other processors. The words don’t.
 
-- **Linux on such a computer:** install the tools, on Ubuntu and Debian with `sudo apt install nasm binutils gcc gdb`.
+- **Linux on such a computer:** install the tools, on Ubuntu and Debian with `sudo apt update`, then `sudo apt install nasm binutils gcc gdb`.
 - **Windows:** open PowerShell as administrator, type `wsl --install`, and restart. You get a real Linux inside Windows. Follow the Linux line there. The programs won’t run in Windows itself, which has other system calls.
-- **A Mac with an Intel processor:** macOS has its own numbers for system calls. Run Linux in a container: `docker run --rm -it -v "$PWD":/work -w /work ubuntu`, then `apt update && apt install nasm binutils`.
+- **A Mac with an Intel processor:** macOS has its own numbers for system calls. Run Linux in a container: `docker run --rm -it -v "$PWD":/work -w /work ubuntu`, then `apt update && apt install nasm binutils gcc gdb`. Your files stay in your folder. The installed tools are gone when you leave, so install them again the next time.
 - **A Mac with an Apple processor:** that one speaks ARM. The same container works with `--platform linux/amd64` added after `run`, and Docker translates while the program runs. The debugger may not work in there.
 - **Any computer with a browser:** Compiler Explorer, at godbolt.org, offers NASM among its languages and can run what you write.
 
-Check that `uname -m` answers `x86_64`. If it says `aarch64`, you have a Linux for ARM, and the container is the way to go there too.
+Check that `uname -m` answers `x86_64`. If it says `aarch64`, you have a Linux for ARM, and the container is the way to go there too. Without Docker Desktop, you may have to install QEMU for the translating.
 
 ### Build and run
 
@@ -261,7 +261,7 @@ Memory is one long street of bytes, and each has a number, its **address**. `sto
 
 `lea` stands for “load effective address”. It does the sum between the brackets and never touches the memory.
 
-One instruction can use memory once. `mov [backup], [stops]` doesn’t exist, so the copy takes two steps through a register.
+An instruction with two parts can have only one of them in memory. `mov [backup], [stops]` doesn’t exist, so the copy takes two steps through a register.
 
 ### Sizes
 
@@ -387,7 +387,7 @@ A label that begins with a dot is local: it belongs to the last label without on
 | CF, carry | didn’t fit, as a plain number |
 | OF, overflow | didn’t fit, as a signed number |
 
-The jumps look at these flags. `add`, `sub`, `inc` and many other instructions set flags too, and `mov` doesn’t. So a jump has to come soon after its `cmp`, before something else writes over the answer.
+The jumps look at these flags. `add`, `sub`, `inc` and many other instructions set flags too, and `mov` doesn’t. (`inc` and `dec` leave the carry flag as it was.) So a jump has to come soon after its `cmp`, before something else writes over the answer.
 
 ### Two families of jumps
 
@@ -618,7 +618,7 @@ A function needs registers for its own work. What if the caller had something in
 | --- | --- |
 | `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` | Arguments 1 to 6 |
 | `rax` | The result |
-| `rbx`, `rbp`, `r12` to `r15` | Must be the same after the call |
+| `rbx`, `rbp`, `rsp`, `r12` to `r15` | Must be the same after the call |
 | All others | May be different after the call |
 
 If your function wants to use `rbx`, it saves the old value first and restores it before `ret`. If you need `rdi` after calling somebody, save it yourself.
@@ -802,9 +802,6 @@ write:  mov     rax, 1
 Which floor? Closing the doors
 ```
 
-```output
-```
-
 `parse` multiplies what it has by ten and adds the next digit. For `12` it goes through 0, 1 and 12. The range check needs one jump instead of two: characters below `'0'` become negative after the subtraction, and read as a plain number a negative one is gigantic, so `ja` catches both sides.
 
 The buffer starts out full of zeros and is one byte larger than what we read. So even a line without an Enter key ends at a zero, which isn’t a digit. **If you ask for more bytes than the buffer holds, `read` writes over whatever comes next.** A great many break-ins started with exactly that.
@@ -865,7 +862,7 @@ At `.L4` there should be a multiplication by 3, and there is none. `lea` was mad
 | `xor eax, eax` | Set to 0 |
 | `test eax, eax`, then `je` | Is it 0? |
 | `lea eax, [rdi+rdi*4]` | Times 5 |
-| `sal eax, 3`, `sar eax, 1` | Times 8, half |
+| `sal eax, 3`, `sar eax, 1` | Times 8, half (rounded down) |
 
 The options change everything. With `-O0` the compiler fetches each variable from memory and puts it back after each step, line by line as you wrote it. With `-O2` it rearranges, joins and removes until you hardly know your own program. Begin with `-O1`.
 
@@ -882,7 +879,7 @@ That is **AT&T syntax**, and gcc writes it unless you ask for `-masm=intel`. It 
 
 ### On a phone or a new Mac
 
-Choose an ARM64 compiler in Compiler Explorer and look at the same function. The registers are called `w0`, `w1` and so on, the arguments start in `w0`, and the result comes back there too. `cmp` is still `cmp`. Instructions have three parts, `add w0, w0, w1`, and only loads and stores touch memory. You will be able to follow it.
+Choose an ARM64 compiler in Compiler Explorer and look at the same function. The registers are called `w0`, `w1` and so on, the arguments start in `w0`, and the result comes back there too. `cmp` is still `cmp`. Sums have three parts, `add w0, w0, w1`, and only loads and stores touch memory. You will be able to follow it.
 
 ### Practice
 
@@ -942,6 +939,8 @@ int main(void) {
 ```
 
 There is no `_start` this time. C brings its own and calls `main`. The line that announces `sum` tells the compiler what goes in and out, and it believes you. `movsxd` widens a signed 32-bit number to 64 bits. The last line of `sum.asm` says that this file doesn’t need to run instructions from the stack. Leave it out and the linker warns you.
+
+The agreement has one more rule, for the day your own function calls a C function such as `printf`. At the `call`, `rsp` must be a multiple of 16. When your function starts it is 8 off, because of the address that `call` pushed. One `push` puts that right. Without it, the program may crash inside the C function.
 
 ```console
 nasm -felf64 -g sum.asm
@@ -1031,7 +1030,7 @@ Is it worth it? We compared it with a plain loop in C, adding up 4096 numbers 20
 | `-O1` | 0.25 | 0.07 |
 | `-O2` | 0.06 | 0.07 |
 
-The assembly beats a compiler that wasn’t trying. With `-O2`, gcc produces the same kind of instructions by itself, and the readable version is as fast. So the order of work is: switch on the compiler’s optimiser, measure, look at what it made of the slow part, and only then write your own. There are still programs where people do it better, mostly for video, sound and encryption.
+The assembly beats a compiler that wasn’t trying. With `-O2`, gcc 13 produces the same kind of instructions by itself, and the readable version is as fast. It does so because it can see that there are always 4096 numbers. For a function that takes any count, it needs `-O3`. So the order of work is: switch on the compiler’s optimiser, measure, look at what it made of the slow part, and only then write your own. There are still programs where people do it better, mostly for video, sound and encryption.
 
 ### Practice
 
@@ -1472,7 +1471,7 @@ print_number:
    ```
 
    `jns` jumps when the sign flag is 0. `rdi` has to be saved, because `write` uses it.
-4. Something wrong, because the upper bits fall off with each multiplication. After `imul`, the overflow flag tells you that the result didn’t fit: add `jo .bad` there. The `add` needs its own check, `jc .bad`.
+4. Something wrong, because the upper bits fall off with each multiplication. After `imul`, the overflow flag tells you that the result didn’t fit: add `jo .bad` there. The `add` can go over the edge too, so put another `jo .bad` behind it.
 
 ### Read what a compiler wrote
 

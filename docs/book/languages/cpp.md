@@ -26,9 +26,9 @@ Games: 64, euros: 32
 
 C++ text has to be translated before it can run. The program that does it is a **compiler**.
 
-- On Linux, install it with the package manager. On Ubuntu and Debian that is `sudo apt install g++`.
+- On Linux, install it with the package manager. On Ubuntu and Debian that is `sudo apt update`, then `sudo apt install g++`.
 - On a Mac, type `xcode-select --install` in the Terminal. The compiler you get is clang, and the command `g++` starts it too.
-- On Windows, install Visual Studio with the workload “Desktop development with C++”, which brings Microsoft’s compiler. Or type `wsl --install` in a PowerShell opened as administrator, and follow the Linux line inside it.
+- On Windows, install Visual Studio with the workload “Desktop development with C++”, which brings Microsoft’s compiler. Open “Developer Command Prompt for VS” from the Start menu. There, `cl /std:c++20 /EHsc /W4 token.cpp` takes the place of the `g++` line below, and `token` runs the program. Or type `wsl --install` in a PowerShell opened as administrator, restart, and follow the Linux line inside it.
 
 Save the program as `token.cpp`, go to its folder in the terminal, then compile and run:
 
@@ -202,7 +202,7 @@ Noor        4200
 2.33 euros
 ```
 
-`<10` means at the left of a space ten wide, `>6` at the right of six, and `.2f` two decimals. It came with C++20. In older code you will meet `std::setw` and `printf` instead.
+`<10` means at the left of a space ten wide, `>6` at the right of six, and `.2f` two decimals. It came with C++20, and g++ has it since version 13. `g++ --version` tells you which one you have. In older code you will meet `std::setw` and `printf` instead.
 
 ### Practice
 
@@ -308,7 +308,7 @@ default:  std::cout << "Keys: l, r\n";
 }
 ```
 
-Forget a `break`, and the program walks on into the next case. `-Wextra` warns you.
+Forget a `break`, and the program walks on into the next case. With g++, `-Wextra` warns you. The clang on a Mac wants `-Wimplicit-fallthrough` for it.
 
 ### Practice
 
@@ -480,7 +480,7 @@ terminate called after throwing an instance of 'std::out_of_range'
   what():  vector::_M_range_check: __n (which is 7) >= this->size() (which is 2)
 ```
 
-This is an exception that nobody caught, so the program ended. While you’re learning, use `at`. While you’re testing, compile with `-g -fsanitize=address,undefined`. Those two **sanitizers** build checks into the program. At the first bad access it stops and reports the kind of mistake with file and line, and it sees most mistakes with `[]` too.
+This is an exception that nobody caught, so the program ended. While you’re learning, use `at`. While you’re testing, compile with `-g -fsanitize=address,undefined`. Those two **sanitizers** build checks into the program. At the first access to memory that isn’t yours it stops and reports the kind of mistake with file and line. A vector often has spare room behind its last value, though, and a step into that goes unseen. With g++, add `-D_GLIBCXX_ASSERTIONS`, and every `[]` on a vector is checked.
 
 ### Scores with names
 
@@ -527,6 +527,7 @@ A `struct` puts several values together under one name. You reach them with a do
 
 ```cpp run
 #include <algorithm>
+#include <functional>
 #include <iostream>
 #include <vector>
 
@@ -850,7 +851,7 @@ Going home
 (yo-yo gone)
 ```
 
-`std::make_unique` creates the object and returns a **`std::unique_ptr`**, its one and only owner. When the owner goes, the object goes. There can’t be two owners, so you can’t copy it. `std::move` hands the object over, and the old pointer is empty afterwards.
+`std::make_unique` creates the object and returns a **`std::unique_ptr`**, its one and only owner. When the owner goes, the object goes. There can’t be two owners, so you can’t copy it. `std::move`, from `<utility>`, hands the object over, and the old pointer is empty afterwards.
 
 Moving works for strings and vectors too. A copy of a vector with a million numbers makes a million new ones. A move passes on the memory. The old variable stays valid, but don’t count on what is in it.
 
@@ -982,7 +983,7 @@ coin 2
 
 ## One function, many types
 
-The highest score is an `int`, the best time is a `double`, and the first name in the alphabet is a `std::string`. The function is the same three times.
+The highest score is an `int`, the longest time is a `double`, and the last name in the alphabet is a `std::string`. The function is the same three times.
 
 ```cpp run
 #include <iostream>
@@ -1119,6 +1120,11 @@ int main() {
     }
 
     std::ofstream out("good.txt");
+    if (!out) {
+        std::cerr << "Can't write good.txt\n";
+        return 1;
+    }
+
     std::string line;
     for (int number = 1; std::getline(in, line); number++) {
         try {
@@ -1140,7 +1146,7 @@ line 2: stoi
 
 `std::ifstream` reads files and `std::ofstream` writes them. They work with `<<`, `>>` and `getline`, as the screen and keyboard do. The file is closed by the destructor. A new `ofstream` wipes an existing file, unless you add `std::ios::app`. `std::cerr` is a second channel to the screen for complaints. The book prints it after the normal output.
 
-`throw` leaves the function, and every function that called it, until a `catch` fits. On the way out all destructors run, so nothing is left open. Catch by `const std::exception&`, and `what()` gives you the reason. The one from `std::stoi` is a single word that only its author found sufficient.
+`throw` leaves the function, and every function that called it, until a `catch` fits. On the way out all destructors run, so nothing is left open. Catch by `const std::exception&`, and `what()` gives you the reason. With g++, the one from `std::stoi` is a single word that only its author found sufficient.
 
 Return 0 from `main` for success and another number for trouble. Without a `return`, `main` returns 0.
 
@@ -1201,7 +1207,7 @@ Entry parse(const std::string& line);
 
 Every file that uses `parse` has `#include "score.h"`. `#pragma once` makes sure that the header is read only once per file. Don’t write `using namespace std;` in a header. It pours every name of the library into all the files that include it, and one day your `count` meets theirs.
 
-**CMake** builds such a project on every system. It reads a file called `CMakeLists.txt`:
+**CMake** builds such a project on every system. Get it from cmake.org, or on Ubuntu and Debian with `sudo apt install cmake`. It reads a file called `CMakeLists.txt`:
 
 ```cmake
 cmake_minimum_required(VERSION 3.20)
@@ -1583,7 +1589,7 @@ The C++ Core Guidelines, free on the web, are a long list of good habits from th
 1. `5`. `x` is a copy of each value. With `for (int& x : v)` the vector itself would change, and the answer would be 10.
 2. Sort with the largest first, and stop at 3 or at the end, whichever comes first: `for (std::size_t i = 0; i < 3 && i < v.size(); i++)`. The second question is what keeps a vector of two alive.
 3. Add everything up as a `double`, then divide by `v.size()`. For an empty vector, 0 would be a lie, since a real average can be 0 as well. Throw an exception, or return a `std::optional<double>`; both are in the chapter on files and errors.
-4. The counting loop from the chapter does the work, with `while (std::cin >> word) times[word]++;`. If `Pong` and `pong` should be one key, turn each letter into a small one first:
+4. The counting loop from the chapter does the work, with `while (std::cin >> word) times[word]++;`. If `Pong` and `pong` should be one key, turn each letter into a small one first, with `tolower` from `<cctype>`:
 
    ```cpp
    for (char& c : word)

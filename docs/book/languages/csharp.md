@@ -644,7 +644,7 @@ True
 Easy
 ```
 
-An **enum** is a type with a short list of values. A text could contain “hrad”. A `Level` can’t, because the compiler knows all the names. Inside it is a number, counted up from the one you give.
+An **enum** is a type with a short list of values. A text could contain “hrad”. A `Level` can’t, because the compiler knows all the names. Inside it is a number, counted up from the one you give. That leaves a hole: `TryParse` also says yes to a text like `"99"`. For typed input, check `Enum.IsDefined(typed)` as well.
 
 ### Interfaces, and asking what something is
 
@@ -973,7 +973,7 @@ Attic Ltd takes too long
 
 An exception inside a task appears at the `await`, and you catch it there as usual. The `CancellationToken` is a message you can pass down: please stop. The methods in .NET that may take long accept one. `using` tidies up the source at the end of each round.
 
-Two rules save much trouble. Never write `async void` for a method of your own, because nobody can await it, and an exception in it can end the whole program. Return a `Task`. And don’t call `.Result` or `.Wait()` on a task to avoid writing `async`. It blocks the thread, and in a program with windows it can hang for ever.
+Two rules save much trouble. Never write `async void` for a method of your own, because nobody can await it, and an exception in it can end the whole program. Return a `Task`. The one exception is a method that a window calls when somebody clicks a button. And don’t call `.Result` or `.Wait()` on a task to avoid writing `async`. It blocks the thread, and in a program with windows it can hang for ever.
 
 ### Practice
 
@@ -1077,7 +1077,7 @@ record NewRoom(string Name, int Minutes);
 
 `MapGet` connects an address with a method. `{id:int}` takes a whole number out of the address and hands it over as `id`. For a `POST`, the JSON in the request becomes a `NewRoom`, and what you return becomes JSON again. 200 means fine, 201 created, 404 not found.
 
-For a server that stays, delete everything from `StartAsync` to `StopAsync`, write `app.Run();` there, and open the address it prints. Start larger ones with `dotnet new webapi`. Two things are missing here for real use: the list is gone when the server stops, and two visitors at the same moment can disturb each other in a `List`. A database solves both. The usual library is Entity Framework Core, which lets you ask it questions with LINQ.
+For a server that stays, delete everything from `StartAsync` to `StopAsync` and write `app.Run();` there. Take out the line with `ClearProviders`, or the server says nothing, and change the `:0` to a fixed port such as `:5050`. Then open `http://127.0.0.1:5050/rooms/1`. Start larger ones with `dotnet new webapi`. Two things are missing here for real use: the list is gone when the server stops, and two visitors at the same moment can disturb each other in a `List`. A database solves both. The usual library is Entity Framework Core, which lets you ask it questions with LINQ.
 
 ### Practice
 
@@ -1092,7 +1092,7 @@ For a server that stays, delete everything from `StartAsync` to `StopAsync`, wri
 
 A finished program is a project. `dotnet new console -o keys` makes a folder with a `Program.cs` and a `keys.csproj`, the file that lists settings and packages. Other people’s work comes from **NuGet**, a public store of packages, most of them free: `dotnet add package Humanizer` fetches one and notes its version. In a single file, a line such as `#:package Humanizer@3.0.1` does the same.
 
-Tests get a project of their own, `dotnet new xunit -o keys.tests`, joined to the first with `dotnet add keys.tests reference keys`. A test looks like this:
+Tests get a project of their own, `dotnet new xunit -o keys.tests`, joined to the first with `dotnet add keys.tests reference keys`. Put `Game` in a file of its own in `keys` and write `public class Game`. Without `public`, another project can’t see it. A test looks like this:
 
 ```csharp
 public class GameTests
@@ -1147,11 +1147,11 @@ public class Door : MonoBehaviour
 
 `MonoBehaviour` is Unity’s class for things that live in a scene. You don’t create it with `new`, and Unity calls `Update` once for every picture it draws. `Time.deltaTime` is the time since the last picture. Multiply by it, and the door opens equally fast on a slow and a quick computer. `[SerializeField]` puts `speed` into the editor, where you can change it without touching code.
 
-Whatever stands in `Update` runs many times a second. Search for objects and load things in `Start`, once, and keep them in a field. Unity uses its own version of .NET, which is behind the newest C#, so a few things from these lessons may not work there. File-based programs and top-level instructions are among them. Classes, lists, LINQ and `async` are the same.
+Whatever stands in `Update` runs many times a second. Search for objects and load things in `Start`, once, and keep them in a field. Unity uses its own version of .NET, which is behind the newest C#. Unity 6 understands C# 9 (last checked: 2026-12-30), and these lessons use C# 14. File-based programs don’t work there, nor do lists filled with `[1, 2]`, nor constructor brackets behind the name of a class. Write `new List<int> { 1, 2 }`, and a constructor inside the class: `public Game(string room) { ... }`. A `record` needs a small workaround, which Unity’s manual describes. LINQ and `async` are the same.
 
 ### Phones and windows
 
-.NET MAUI builds apps for Android, iPhone, Windows and Mac from one project. For Windows alone there are also WPF and WinForms, old, solid, and used in thousands of offices. In all of them the rules of your program belong in ordinary classes that know nothing about screens. The next chapter builds such a class.
+.NET MAUI builds apps for Android, iPhone, Windows and Mac from one project. For Windows alone there are also WPF and WinForms, old, solid, and still used in many offices. In all of them the rules of your program belong in ordinary classes that know nothing about screens. The next chapter builds such a class.
 
 ### Practice
 
@@ -1337,7 +1337,7 @@ while (!game.Won)
 
 ### Where to take it
 
-Write the map into a JSON file, so that Nell can change it without you. Give the player a limited number of moves. Save the game: the room’s name and the bag are all you need. Then put a web page in front with `MapPost("/do", ...)`, or a Unity scene, where a click on the door calls the same `Do("go down")`. Your class `Game` doesn’t need to know which of them it is.
+Write the map into a JSON file, so that Nell can change it without you. Give the player a limited number of moves. Save the game: the room’s name and the bag are enough, if you take what is in the bag out of the rooms when you load it. Then put a web page in front with `MapPost("/do", ...)`, or a Unity scene, where a click on the stairs calls the same `Do("go down")`. Your class `Game` doesn’t need to know which of them it is, though for Unity 6 you must rewrite the newer C# in it.
 
 ### Practice
 
@@ -1406,7 +1406,7 @@ Write the map into a JSON file, so that Nell can change it without you. Give the
 
 ### Values
 
-1. 6. `7 / 2` is 3, and twice 3 is 6. The half was gone before `b` got its value.
+1. It prints 6. `7 / 2` is 3, and twice 3 is 6. The half was gone before `b` got its value.
 2. `Console.WriteLine($"{2860 / 60}:{2860 % 60:D2}");`. Without `:D2`, a time of 47 minutes and 5 seconds would read `47:5`.
 3. Both numbers are `int`, so the division gives 0, and only then does it become a `double`. Write `1.0 / 3`, or put a cast in front of one of them: `(double)a / b`.
 4. `Console.WriteLine($"{word[0]} {word[^1]}");`. If the player only presses Enter, there is no position 0, and the program stops with an `IndexOutOfRangeException`. Check `word.Length > 0` first.
@@ -1444,7 +1444,7 @@ Write the map into a JSON file, so that Nell can change it without you. Give the
    1 2 lock 4 key lock 7 8 lock key 11 lock 13 14 lockkey 16 17 lock 19 key
    ```
 
-3. Two more lines in the `switch`: `"^" => $"{Math.Pow(a, b)}",` and `"%" => $"{a % b}",`. For `%` with a zero on the right you get `NaN`, “not a number”, so give it the same guard as the division.
+3. Two more lines in the `switch`, above the one with `_`: `"^" => $"{Math.Pow(a, b)}",` and `"%" => $"{a % b}",`. For `%` with a zero on the right you get `NaN`, “not a number”, so give it the same guard as the division.
 4. Count the tries in the `for` itself, and leave it with `break` when the lock opens.
 
    ```csharp run in="500|400|471"
@@ -1496,7 +1496,7 @@ Write the map into a JSON file, so that Nell can change it without you. Give the
 ### Methods
 
 1. `bool IsOpen(string day, int hour) => day != "Monday" && hour >= 10 && hour < 22;`. The condition is the answer, so there is no need for `if ... return true`.
-2. 5. The method gets a copy of the number and changes the copy. With the list it gets a copy of the reference, which leads to the same list, so the lamp is there afterwards.
+2. It prints 5. The method gets a copy of the number and changes the copy. With the list it gets a copy of the reference, which leads to the same list, so the lamp is there afterwards.
 3. Begin with the first number for both.
 
    ```csharp run
@@ -1523,7 +1523,7 @@ Write the map into a JSON file, so that Nell can change it without you. Give the
 
 ### Classes
 
-1. 50. `new` was used once, so there is one game with two names.
+1. It has 50 left. `new` was used once, so there is one game with two names.
 2. The start must be kept, since `Left` forgets it: `public void Bonus(int n) => Left = Math.Min(minutes, Left + n);`. `minutes` from the constructor can be used in the whole class. C# warns that the number is now kept in two places, which is what you want here: one for the start, one for what is left.
 3. Two facts to remember, both private.
 
@@ -1655,7 +1655,7 @@ Write the map into a JSON file, so that Nell can change it without you. Give the
 ### Files, JSON and a web API
 
 1. For people who read the file. Programs don’t care, and the compact form is smaller.
-2. It fills in 0 minutes and says nothing, which would make the Night Shift the best team ever. Check what you read, or mark the property as `required`, and then it throws a `JsonException`.
+2. It fills in 0 minutes and says nothing, which would make the Night Shift the best team ever. Check what you read. Or take `Minutes` out of the brackets and give the record a body with `public required int Minutes { get; init; }`. Then it throws a `JsonException`.
 3. `app.MapGet("/rooms", () => rooms);` is enough for the first. For the second, `RemoveAll` says how many it removed:
 
    ```csharp

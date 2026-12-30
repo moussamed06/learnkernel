@@ -142,7 +142,7 @@ fun main() {
 3
 ```
 
-Between two whole numbers, `/` leaves the rest out and `%` gives you the rest. With one `Double` you get decimals, usually more than you want, so `format` shows a chosen number of them. `toInt` cuts and doesn’t round.
+Between two whole numbers, `/` leaves the rest out and `%` gives you the rest. With one `Double` you get decimals, usually more than you want, so `format` shows a chosen number of them. On a computer set to German or French you may see `3,3`, because `format` follows the habits of the country. `toInt` cuts and doesn’t round.
 
 ### Ask something
 
@@ -505,7 +505,7 @@ fun main() {
 NK
 ```
 
-An **extension function** is called as if it belonged to the type, although you wrote it. `this` is the value in front of the dot. `Int` itself isn’t changed. The function is yours, and in another file it must be imported. Much of what you use every day on lists and texts is made this way.
+An **extension function** is called as if it belonged to the type, although you wrote it. `this` is the value in front of the dot. `Int` itself isn’t changed. The function is yours, and in another package it must be imported. Much of what you use every day on lists and texts is made this way.
 
 ### Practice
 
@@ -558,7 +558,7 @@ Salt Road: nobody has dared
 0
 ```
 
-Inside the `if`, Kotlin knows that `r` isn’t `null` and treats it as a plain `Int`. This is called a **smart cast**. The `?:` gives the left side unless it is `null`, and otherwise the right side. It is named the Elvis operator. Tilt your head and look at the hair.
+Inside the `if`, Kotlin knows that `r` isn’t `null` and treats it as a plain `Int`. This is called a **smart cast**. It fails for a `var` property of an object, such as `table.guest`, because something else might change it in between. Copy that into a `val` first. The `?:` gives the left side unless it is `null`, and otherwise the right side. It is named the Elvis operator. Tilt your head and look at the hair.
 
 ### Only if it’s there
 
@@ -998,7 +998,7 @@ On a phone you work with other tools, because an app may only touch its own corn
 
 ### Tests
 
-A test is a function that calls your code and complains if the answer is wrong. In a project from IntelliJ or Android Studio, tests live in `src/test/kotlin`:
+A test is a function that calls your code and complains if the answer is wrong. In a Kotlin project that IntelliJ makes with Gradle, tests live in `src/test/kotlin`. Android Studio puts them in `app/src/test/java`, even though they are Kotlin, and its template imports `org.junit.Test` and `org.junit.Assert.*` in place of `kotlin.test` (last checked: 2026-12-30). A test looks like this:
 
 ```kotlin
 import kotlin.test.Test
@@ -1141,7 +1141,7 @@ Pawn Shop: closed
 Tidied up
 ```
 
-Exceptions work as they do everywhere else. `withTimeoutOrNull` stops the work after a time and gives `null`. `cancel` asks a coroutine to stop, and it does so at its next pause.
+Inside one coroutine, exceptions work as they do everywhere else. A `try` around `launch { }` catches nothing from inside it, though. Put the `try` in the block. `withTimeoutOrNull` stops the work after a time and gives `null`. `cancel` asks a coroutine to stop, and it does so at its next pause.
 
 A coroutine always belongs to a **scope**, here that of `runBlocking`. When the scope ends, its coroutines are cancelled or waited for. On Android, a screen has a scope. The guest closes the screen, and the download that nobody needs any more stops too.
 
@@ -1208,7 +1208,7 @@ fun DiceScreen() {
 }
 ```
 
-This is the dice roller again, now as an app. To run it, make a new project in Android Studio with the template Empty Activity, put the function into `MainActivity.kt`, and call it where the template calls its `Greeting`. Android Studio adds the imports when you press Alt and Enter on a red name. A phone on the screen, the emulator, comes with it, or you connect your own by cable.
+This is the dice roller again, now as an app. To run it, make a new project in Android Studio with the template Empty Activity, put the function into `MainActivity.kt`, and call it where the template calls its `Greeting`. Android Studio adds the imports when you press Alt and Enter (Option and Enter on a Mac) on a red name. A phone on the screen, the emulator, comes with it, or you connect your own by cable.
 
 You never write “change the text to 5”. The text is described with `rolled` in it. `mutableIntStateOf` makes a value that Compose watches, and when it changes, Compose runs the function again. That is called **state**. `remember` keeps it from one run to the next, and `by` lets you use it like an ordinary variable. Turning the phone makes a new screen, and then `rolled` is 1 again, unless you write `rememberSaveable`.
 
@@ -1227,7 +1227,7 @@ class NotesViewModel(private val store: NoteStore) : ViewModel() {
 }
 ```
 
-`all()` returns a flow, `add` is a suspend function, and `viewModelScope` is the scope that ends with the screen. You have met all three.
+`all()` returns a flow, `add` is a suspend function, and `viewModelScope` is a scope that ends when the ViewModel does: when the user leaves the screen for good, and not when they turn the phone. A ViewModel that needs something handed over, like `store` here, is made by a small **factory** that you write. Google’s guide shows how.
 
 To remember data, apps use **Room**, a library around a small database on the phone. You describe a table as a data class and the questions as an interface:
 
@@ -1248,11 +1248,11 @@ interface NoteDao {
 }
 ```
 
-Room writes the code behind it and checks your SQL while it builds. The part of this book on SQL explains the question inside the quotes.
+A third class, marked `@Database`, ties the two together. Room writes the code behind it and checks your SQL while it builds. Since Room 3.0 its imports begin with `androidx.room3`, and older lessons have `androidx.room` (last checked: 2026-12-30). The part of this book on SQL explains the question inside the quotes.
 
 ### Into the store
 
-Test the rules on your computer, and the app on a real phone, best on an old and slow one. To publish, you need a developer account at Google Play, a signed app bundle (Android Studio makes one under Build), pictures, and honest answers about the data you collect. New personal accounts have to run a closed test with real people first. Read the current rules before you promise anyone a date.
+Test the rules on your computer, and the app on a real phone, best on an old and slow one. To publish, you need a developer account at Google Play, a signed app bundle (Android Studio makes one under Build), pictures, and honest answers about the data you collect. A personal account made after 13 November 2023 must run a closed test first, with at least 12 testers who stay in it for 14 days without a break. Only then can you apply to publish for everyone (last checked: 2026-12-30). Read the current rules before you promise anyone a date.
 
 ### Other places
 
@@ -1535,7 +1535,7 @@ Add `tag broken`, which lists the notes with one tag. Add a date with `java.time
 
 ### Values
 
-1. 6. `7 / 2` is 3 between whole numbers, and 3 times 2 is 6. The half is lost at the first step and doesn’t come back.
+1. It prints 6. `7 / 2` is 3 between whole numbers, and 3 times 2 is 6. The half is lost at the first step and doesn’t come back.
 2. `/` gives the hours, `%` the minutes that are left.
 
    ```kotlin run in="200"

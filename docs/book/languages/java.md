@@ -34,7 +34,7 @@ Save the program as `Main.java` in a folder of its own, and run it from there:
 java Main.java
 ```
 
-That single command translates the file and runs it. Large programs do this in two steps. `javac Main.java` writes the translation to `Main.class`, and `java Main` runs that. A `.class` file works on any computer that has Java, whether it was made on Windows, Mac or Linux.
+That single command translates the file and runs it. Large programs do this in two steps. `javac Main.java` writes the translation to `Main.class`, and `java Main` runs that. A `.class` file works on any computer that has the same Java version or a newer one, whether it was made on Windows, Mac or Linux.
 
 ### The long form
 
@@ -184,7 +184,7 @@ Text can do a lot more. These don’t change the original. They give you a new `
 
 | Write | Gives |
 | --- | --- |
-| `s.length()` | Number of characters |
+| `s.length()` | Number of characters (an emoji counts as 2 or more) |
 | `s.charAt(0)` | The first one, a `char` |
 | `s.substring(0, 3)` | Characters 0, 1 and 2 |
 | `s.contains("cup")` | `true` or `false` |
@@ -209,7 +209,7 @@ Which school? How many? Mill Road: 195.50 euros
 
 `IO.readln` shows a question and waits for a line. It always gives text, so `Integer.parseInt` makes a number of it. If someone types `twenty`, the program stops with a `NumberFormatException`. We’ll catch that later.
 
-In `formatted`, each `%` marks a gap: `%s` for anything as text, `%d` for a whole number, `%.2f` for two decimals. A number in between sets the width, so `%6d` takes six places and columns line up.
+In `formatted`, each `%` marks a gap: `%s` for anything as text, `%d` for a whole number, `%.2f` for two decimals. On a computer set to German or French you may see `195,50`, because `formatted` follows the habits of the country. A number in between sets the width, so `%6d` takes six places and columns line up.
 
 ### Practice
 
@@ -329,7 +329,7 @@ Your guess: Yes! Tries: 3
 
 `new Random(4)` makes a random generator with a fixed start, a seed, so your game matches the page. Remove the 4 and every game is different. `nextInt(1, 101)` gives 1 to 100, because the end isn’t included.
 
-`line.matches("\\d{1,4}")` asks whether the line consists of one to four digits. The pattern is a **regular expression**, a small language of its own for describing text. In the last line, `a ? b : c` is a short `if` with a value: `b` when `a` is true, otherwise `c`.
+`line.matches("\\d{1,4}")` asks whether the line consists of one to four digits. The pattern is a **regular expression**, a small language of its own for describing text. `split` reads its argument that way too. A dot means “any character” there, so to cut at dots write `split("\\.")`. In the last line, `a ? b : c` is a short `if` with a value: `b` when `a` is true, otherwise `c`.
 
 On the page the answers aren’t visible, since they come from the keyboard. On your screen each one stands behind its question.
 
@@ -419,7 +419,7 @@ doorbell, false
 
 The part between `<` and `>` says what the list holds. Try to add a number and the program won’t build. On the left stands `List`, which says what it can do, on the right `ArrayList`, which says how it is made. The next chapters explain why people split it like that.
 
-A list can’t hold a bare `int`. Write `List<Integer>`, with the type’s full name, and Java packs and unpacks the numbers for you.
+A list can’t hold a bare `int`. Write `List<Integer>`, with the type’s full name, and Java packs and unpacks the numbers for you. A packed number is an object, so compare two of them with `equals`. With `==`, two that both hold 1000 can count as different.
 
 `List.of("cup", "spoon")` makes a list that never changes. Call `add` on it and you get an `UnsupportedOperationException`. That is a good thing to have: nobody can alter your list of opening days behind your back.
 
@@ -477,7 +477,7 @@ Exception in thread "main" java.util.ConcurrentModificationException
 	at Main.main(Main.java:3)
 ```
 
-You can’t change a list while a loop walks over it. The message sounds as if two programs fought, but it is only you and the loop. Write `box.removeIf(thing -> thing.equals("cup"));` for this. The arrow gets its own chapter.
+You can’t add to a list or remove from it while a loop like this walks over it. Java usually notices, but not always: take out `rust` here instead of `cup`, and the loop ends early without a word. The message sounds as if two programs fought, but it is only you and the loop. Write `box.removeIf(thing -> thing.equals("cup"));` for this. The arrow gets its own chapter.
 
 ### Practice
 
@@ -756,7 +756,7 @@ You have relied on one already. `List` is an interface, and `ArrayList` is one c
 
 ### Records
 
-`record Postcard(String picture)` is a whole class in one line. It gets a constructor, a method `picture()` to read the field, a useful `toString`, and an `equals` that compares contents. The fields can’t change afterwards.
+`record Postcard(String picture)` is a whole class in one line. It gets a constructor, a method `picture()` to read the field, a useful `toString`, and an `equals` that compares contents. The fields can’t change afterwards, though a list inside a field still can.
 
 ```java run
 record Item(String name, int year) {
@@ -1084,7 +1084,7 @@ CUP BELL THIMBLE
 
 The type of a lambda is an interface with a single method. `Function<A, B>` takes an `A` and gives a `B`. `Predicate<A>` answers yes or no. `Comparator.comparing` builds a rule for sorting from the thing you want to sort by. Add `.reversed()` for the other direction, or `.thenComparing(...)` for a draw.
 
-A lambda may use variables from around it only if they never change. Otherwise the compiler complains about variables that are not “effectively final”.
+A lambda may use the variables of the method around it only if they never change. Otherwise the compiler complains about variables that are not “effectively final”.
 
 ### Collect in groups
 
@@ -1233,7 +1233,7 @@ museum/
   src/test/java/museum/...      the tests
 ```
 
-IntelliJ makes such a project for you if you choose New Project and then Maven. After that, `mvn test` compiles and tests, and `mvn package` makes a `.jar`, one file with all your classes in it.
+IntelliJ makes such a project for you. (In the New Project window, Maven stands in the list Build system.) IntelliJ brings its own Maven, with buttons for the steps below. To type them in a terminal you must install Maven as well. Then `mvn test` compiles and tests, and `mvn package` makes a `.jar`, one file with all your classes in it.
 
 ### Tests
 
@@ -1260,7 +1260,7 @@ class CardTest {
 }
 ```
 
-`@Test` marks a method that JUnit should run. `assertEquals` wants the expected value first. Give tests names that say what should be true, because when one fails, the name is the first thing you see.
+`@Test` marks a method that JUnit should run. `assertEquals` wants the expected value first. The second test expects the `Card` from the practice on exceptions, which throws for a negative amount. The first `Card` returned `false`, and with that one the test fails. Give tests names that say what should be true, because when one fails, the name is the first thing you see.
 
 You can test in one file as well, without any library. The next chapter does that.
 
@@ -1271,18 +1271,24 @@ You can test in one file as well, without any library. The next chapter does tha
 ```java
 @RestController
 class ItemController {
+    private final Items items;
+
+    ItemController(Items items) { this.items = items; }
+
     @GetMapping("/items/{id}")
     Item one(@PathVariable int id) {
-        return store.find(id);
+        return items.find(id);
     }
 }
 ```
 
+`Items` stands for a class of yours that looks things up. Mark it with `@Component`, and Spring makes one and hands it to the constructor.
+
 Build a small server without it first, as you will in the project. Then you know which work Spring takes off your hands, and its error messages make more sense.
 
-For phones, Android began with Java, and much of its older code still is. New apps are written in Kotlin, which uses the same libraries and can live in the same project. If a phone is your goal, finish this part, then read the one on Kotlin. It will go quickly.
+For phones, Android began with Java, and much of its older code still is. New apps are mostly written in Kotlin, which uses the same libraries and can live in the same project. If a phone is your goal, finish this part, then read the one on Kotlin. It will go quickly.
 
-For games, there is libGDX for writing your own. And Minecraft’s Java Edition can be changed with mods written in Java, which has probably taught more people the language than any course.
+For games, there is libGDX for writing your own. And Minecraft’s Java Edition can be changed with mods written in Java.
 
 ### Many things at once
 
@@ -1371,7 +1377,7 @@ ok    unknown id
 ok    json
 ```
 
-Two things are new. `synchronized` lets only one thread into the object’s methods at a time, because a busy server answers several people at once. And `json()` writes JSON by hand, which is all right for three fields and a lesson. At work you would use a library, Jackson for example, because names can contain more awkward characters than a quotation mark.
+Two things are new. `synchronized` lets only one thread into the object’s methods at a time, because a busy server may answer several people at once. And `json()` writes JSON by hand, which is all right for three fields and a lesson. At work you would use a library, Jackson for example, because names can contain more awkward characters than a quotation mark.
 
 ### Step 2: put it on the web
 
@@ -1475,7 +1481,7 @@ void main() throws Exception {
 
 `HttpServer` calls `handle` for each request. `getRequestMethod` is `GET` for reading and `POST` for adding. The numbers are the web’s own: 200 fine, 201 created, 400 you sent something wrong, 404 not found. A wrong year or an empty name ends in the `catch` and becomes a 400, so a visitor’s mistake can’t stop the server.
 
-`main` plays both sides. It starts the server on port 0, which means “any free one”, sends five requests with Java’s own `HttpClient`, and stops. For a server that stays, choose a port such as 8080, delete everything after `server.start()`, and open `http://localhost:8080/items/1` in a browser.
+`main` plays both sides. It starts the server on port 0, which means “any free one”, sends five requests with Java’s own `HttpClient`, and stops. For a server that stays, use `new InetSocketAddress("localhost", 8080)`, which only your own computer can reach. Put `store.add("eggcup", 1931);` before `server.start()`, delete everything after it in `main`, and open `http://localhost:8080/items/1` in a browser. This server answers one request at a time. To let it answer several at once, write `server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());` before the start. That is when `synchronized` earns its place.
 
 ### Where to take it
 
@@ -1498,7 +1504,7 @@ Keep the objects when the program stops: write them to a file after each `add`, 
 | `var x = 5;`, `final int x = 5;` | Type from the value, never changes |
 | `(int) 2.9` | 2, the rest is cut off |
 | `Integer.parseInt(s)` | Text to number |
-| `a.equals(b)` | Same content; `==` is for numbers and enums |
+| `a.equals(b)` | Same content; `==` is for `int`, `double` and enums |
 | `"%s %.2f".formatted(s, d)` | Fill the gaps |
 | `"""` ... `"""` | Text over several lines |
 
@@ -1643,7 +1649,7 @@ Keep the objects when the program stops: write them to a file after each `add`, 
 
 1. `return !day.equals("Monday") && hour >= 10 && hour < 17;`. No `if` is needed, because the condition is already a `boolean`. “Up to 17” is read here as closed from 17 on. Ask the museum.
 2. Start with `""` and add `s` in each round. The ready-made one is `s.repeat(n)`.
-3. 4. The method changed its own copy, and its result was thrown away. `x = twice(x);` keeps it.
+3. It prints 4. The method changed its own copy, and its result was thrown away. `x = twice(x);` keeps it.
 4. Give the new price back: `double discount(double price) { return price * 0.9; }`, and call it with `price = discount(price);`.
 
 ### Classes and objects
@@ -1679,7 +1685,7 @@ Keep the objects when the program stops: write them to a file after each `add`, 
 
 ### Interfaces, records and enums
 
-1. `record Ticket(int age) implements Priced { public int cents() { return age < 6 ? 0 : age < 18 ? 300 : 600; } }`. The method must be `public`, because everything in an interface is.
+1. `record Ticket(int age) implements Priced { public int cents() { return age < 6 ? 0 : age < 18 ? 300 : 600; } }`. The method must be `public`, because what an interface promises is public.
 2. The compiler refuses, since fields of a record are final. Make a new one: `new Item(a.name(), 1932)`.
 3. First, that `Repaired` isn’t allowed to implement a sealed interface that doesn’t list it. After you add it to `permits`, the `switch` in `line` “does not cover all possible input values”.
 4. An enum for the day, or the ready-made `DayOfWeek`: there are seven, and a misspelled one is caught before the program runs. A name can be anything, so it is a `String`.
@@ -1714,7 +1720,7 @@ Keep the objects when the program stops: write them to a file after each `add`, 
    ```
 
    An empty `catch` is all right here, because the next line deals with the problem. The comment says so.
-3. The disk was full, or the folder was gone, and the program knew it and said nothing. He should at least print the exception, and better let it stop the program, so that somebody finds out the same evening.
+3. Perhaps the disk was full, or the folder was gone. The program knew it and said nothing. He should at least print the exception, and better let it stop the program, so that somebody finds out the same evening.
 4. Put `if (amount < 0) throw new IllegalArgumentException("amount " + amount);` first. Too little money is an ordinary event at a till, and the caller has to deal with it. A negative amount means that the calling code is wrong.
 5. 3 and 0. `map` works on the value if there is one and does nothing to an empty Optional.
 
@@ -1738,7 +1744,7 @@ Keep the objects when the program stops: write them to a file after each `add`, 
 
 ### Files: the visitor report
 
-1. Add up the people as well, and guard the division: `people == 0 ? 0 : cents / people`. With `int` values, dividing by zero throws an `ArithmeticException`, on the one day when nobody is there to see it.
+1. Add up the people as well, as `int heads`, since `people` is already the name of the map. Guard the division: `heads == 0 ? 0 : cents / heads`. With `int` values, dividing by zero throws an `ArithmeticException`, on the one day when nobody is there to see it.
 2. Group by the date. A `TreeMap` sorts dates correctly.
 
    ```java
@@ -1782,7 +1788,7 @@ Keep the objects when the program stops: write them to a file after each `add`, 
 
 ### Project: the museum answers
 
-1. 400. `Integer.parseInt("abc")` throws a `NumberFormatException`, which is a `RuntimeException`, and the `catch` at the end of `answer` turns it into “bad request”. One could argue for 404. Decide once and stay with it.
+1. It gives 400. `Integer.parseInt("abc")` throws a `NumberFormatException`, which is a `RuntimeException`, and the `catch` at the end of `answer` turns it into “bad request”. One could argue for 404. Decide once and stay with it.
 2. Give `Store` a method `synchronized List<Item> all()` that returns `List.copyOf(items.values())`. In `answer`, join the pieces before the line that asks for `/items/`:
 
    ```java

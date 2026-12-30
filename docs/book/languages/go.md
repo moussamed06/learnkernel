@@ -74,17 +74,17 @@ func main() {
 ./main.go:5:2: "time" imported and not used
 ```
 
-Read the first number as the line and the second as the column. Nothing ran. Other languages would let the extra import pass, or give a warning that everybody learns to ignore. Go refuses, and does the same for a variable you never use. The Go extension removes unused imports each time you save, so you will meet this message less than you fear.
+Read the first number as the line and the second as the column. Nothing ran. Other languages would let the extra import pass, or give a warning that everybody learns to ignore. Go refuses, and does the same for a variable inside a function that you never use. The Go extension removes unused imports each time you save, so you will meet this message less than you fear.
 
 ### Formatting is not your problem
 
 Go code is indented with tabs, opening brackets stay at the end of the line, and nobody argues about it, because a tool decides:
 
 ```console
-go fmt
+gofmt -w main.go
 ```
 
-It rewrites your files in the one accepted style. Most editors run it on every save. The bracket rule is more than taste, though. Put the `{` of `main` on a line of its own and the program won’t build.
+It rewrites your file in the one accepted style. (In a larger project you will type `go fmt ./...`, which does this for every file.) Most editors run it on every save. The bracket rule is more than taste, though. Put the `{` of `main` on a line of its own and the program won’t build.
 
 A comment starts with `//` and runs to the end of the line. Go ignores it. Use one for a reason the code can’t show, such as `// Gannet Rock has no telephone`.
 
@@ -223,7 +223,7 @@ The other new thing is `Printf`. It fills the gaps in a text, and each gap says 
 
 ### Text is bytes
 
-`len("Ørsay")` is 6, though you count five letters. `len` counts bytes, and `Ø` needs two of them. A **rune** is Go’s word for one character, and `len([]rune("Ørsay"))` is 5. For English text you will never notice. For everybody else’s names it matters.
+`len("Ørsay")` is 6, though you count five letters. `len` counts bytes, and `Ø` needs two of them. A **rune** is Go’s word for one Unicode character, and `len([]rune("Ørsay"))` is 5. (Some emoji are built from several runes.) For English text you will never notice. For everybody else’s names it matters.
 
 ### Practice
 
@@ -347,7 +347,7 @@ North Skerry or Hest
 Evening round
 ```
 
-One case runs and then the switch is over. If you know C, Java or JavaScript, you will reach for `break`. You don’t need it here. The second form has no value after `switch`, and each case is a condition of its own. It reads better than a long row of `else if`.
+One case runs and then the switch is over. If you know C, Java or JavaScript, you will reach for `break`. You don’t need it here. Inside a loop it can even fool you: a `break` in a `switch` leaves the `switch` and not the loop. The second form has no value after `switch`, and each case is a condition of its own. It reads better than a long row of `else if`.
 
 ### Build it: guess the number
 
@@ -565,7 +565,7 @@ Lamb Holm 60
 
 A key that isn’t there gives the zero value, so `oil["Atlantis"]` says 0 without complaint. Is the tank empty, or is there no such lighthouse? Take the second value, usually called `ok`, and you know.
 
-The last loop does something that may look like extra work. A plain `for name := range oil` goes through a map in a random order, different on every run. Go does that on purpose, so that nobody builds on an order that was never promised. `slices.Sorted(maps.Keys(oil))` gives you the keys in alphabetical order.
+The last loop does something that may look like extra work. A plain `for name := range oil` goes through a map in a random order, which can differ from run to run. Go does that on purpose, so that nobody builds on an order that was never promised. `slices.Sorted(maps.Keys(oil))` gives you the keys in alphabetical order.
 
 ### Practice
 
@@ -614,7 +614,7 @@ func main() {
 17.6
 ```
 
-Read the first line aloud: a function `nights` that takes two floats and returns a float. The type comes after the name, which feels backwards if you know C, and normal after a day. A function gets copies of its arguments. It may change them without anyone outside noticing.
+Read the first line aloud: a function `nights` that takes two floats and returns a float. The type comes after the name, which feels backwards if you know C, and normal after a day. A function gets copies of its arguments. It may change a number or a text without anyone outside noticing. Slices and maps are different: the copy leads to the same values, so `litres[0] = 0` inside a function is seen outside.
 
 ### More than one result
 
@@ -735,7 +735,7 @@ Door is stuck, going home
 Lock Hest
 ```
 
-`defer` puts a call aside until the function ends, whichever way it ends. Write it directly after the thing it cleans up, and a `return` you add next year can’t skip it.
+`defer` puts a call aside until the function ends, whichever way it ends. Write it directly after the thing it cleans up, and a `return` you add next year can’t skip it. Only `os.Exit`, which stops the program on the spot, does.
 
 ### Hand over a function
 
@@ -889,11 +889,11 @@ Lamb Holm: 3 nights left
 Hest: 3 nights left
 ```
 
-An **interface** lists methods. Any type that has them fits, and it doesn’t have to say so. `Oil` never mentions `Power`. That means you can write an interface for a type somebody else made. Keep them small: one or two methods is normal in Go, and you usually write the interface next to the function that needs it.
+An **interface** lists methods. Any type that has them fits, and it doesn’t have to say so. `Oil` never mentions `Power`. That means you can write an interface for a type somebody else made. If its methods have a star, hand over the address: `warn("Hest", &tank)`. Keep them small: one or two methods is normal in Go, and you usually write the interface next to the function that needs it.
 
 In `if n := p.Nights(); n < 5` the variable is made and tested on one line, and exists only inside the `if`.
 
-You have been using interfaces all along. An `error` is anything with a method `Error() string`, so your own types can be errors too. And `Println` looks for a method `String() string` before it prints a value. After `type Coins int`, a new type made from an old one, you can give `Coins` such a method, and 5740 comes out as €57.40 everywhere.
+You have been using interfaces all along. An `error` is anything with a method `Error() string`, so your own types can be errors too. And `Println` looks for a method `String() string` before it prints a value. After `type Coins int`, a new type made from an old one, you can give `Coins` such a method, and `Println` shows 5740 as €57.40.
 
 ### Build with parts
 
@@ -969,7 +969,7 @@ line 4, Lamb Holm: strconv.Atoi: parsing "sixty": invalid syntax
 Total: 515
 ```
 
-It is the same `Scanner` that read the keyboard in the guessing game. It takes anything it can read from, and a file is one of those. `defer file.Close()` stands directly after the check, so every way out of `main` closes the file.
+It is the same `Scanner` that read the keyboard in the guessing game. It takes anything it can read from, and a file is one of those. `defer file.Close()` stands directly after the check, so every way out of `main` closes the file. `Scan` also returns `false` when reading fails, or when a line is longer than 64 kilobytes. After the loop, `lines.Err()` tells you whether that happened. Check it in a real program.
 
 For a small file there is a shorter road: `os.ReadFile("oil.txt")` returns the whole content as `[]byte`, a slice of bytes, and `string(data)` turns that into text. The scanner is the better choice when the file might be large, since it holds one line at a time.
 
@@ -1114,7 +1114,7 @@ The three waits add up to 600 milliseconds, and the program needed about 300. Ea
 
 Why wait at all? Because the program ends when `main` ends, no matter who is still on the phone.
 
-Replace the three `wg.Go` lines by `go call("Hest", 300)` and take out `wg.Wait()`. The program prints its last line and is gone, and Hest answers an empty room. If the call is quick, the answer may arrive on some days and not on others, and a program that works on some days is the worst kind.
+Replace the three `wg.Go` lines by `go call("Hest", 300)` and take out the other two lines with `wg`, and the import of `sync`. The program prints its last line and is gone, and Hest answers an empty room. If the call is quick, the answer may arrive on some days and not on others, and a program that works on some days is the worst kind.
 
 ### Channels
 
@@ -1257,7 +1257,7 @@ This ought to print 1000. It may print 987, or 1000 on your machine and 961 on t
 go run -race main.go
 ```
 
-It prints `WARNING: DATA RACE` with the two lines that got in each other’s way. Use it whenever you have more than one goroutine. (On Windows and Linux it needs a C compiler installed.)
+It prints `WARNING: DATA RACE` with the two lines that got in each other’s way. It sees only the races that happen during that run. Use it whenever you have more than one goroutine. (On Windows and Linux it needs a C compiler installed.)
 
 One repair is a **mutex**, a lock that only one goroutine can hold.
 
@@ -1411,7 +1411,7 @@ func main() {
 }
 ```
 
-Run it and open `http://localhost:8080` in a browser. It keeps running until you press Ctrl and C. A **handler** is a function with two arguments: `r` is the request that came in, and what you write to `w` goes back.
+Run it and open `http://localhost:8080` in a browser. `localhost` means this computer, so no phone can reach it yet. The program keeps running until you press Ctrl and C. A **handler** is a function with two arguments: `r` is the request that came in, and what you write to `w` goes back.
 
 A program that never stops is awkward on paper. The next one starts a server, sends it requests like a browser would, and stops. The package `httptest` is made for that, and you will use it again for tests.
 
@@ -1554,11 +1554,11 @@ GET /s/9 404
 
 Every request runs in its own goroutine, so two crews can arrive in the same instant. That is what the mutex is for. A **redirect** is an answer with code 302 and a header `Location`, and the browser goes there by itself. The function `try` uses a recorder in place of a real connection, which is quicker and enough for checking a handler.
 
-To put it on the web, replace `main` with `http.ListenAndServe("localhost:8080", routes())`. The links are gone when the program stops. For that you want a database.
+To try it in a browser, make `fmt.Println(http.ListenAndServe("localhost:8080", routes()))` the only line of `main`. On a server that others should reach, the address is `":8080"`. Before you do that, decide who may add links, and limit the size of a request with `http.MaxBytesReader`. The links are gone when the program stops. To keep them you want a database.
 
 ### A database, in words and one block
 
-The package `database/sql` talks to databases, and each kind of database needs a **driver**, which is a module you add. The commands are the same for all.
+The package `database/sql` talks to databases, and each kind of database needs a **driver**, which is a module you add. The Go functions are the same for all.
 
 ```go
 rows, err := db.QueryContext(ctx,
@@ -1577,7 +1577,7 @@ for rows.Next() {
 return rows.Err()
 ```
 
-Ask, scan each row into variables, close. The question mark is a hole for a value. Never glue text from a visitor into the SQL yourself, or the visitor can write SQL too.
+Ask, scan each row into variables, close. The question mark is a hole for a value. (Some drivers write it differently: for PostgreSQL it is `$1`, `$2` and so on.) Never glue text from a visitor into the SQL yourself, or the visitor can write SQL too.
 
 ### Practice
 
@@ -1629,12 +1629,13 @@ func TestLit(t *testing.T) {
 }
 ```
 
-Type `go test` in the folder, and this comes back:
+The folder needs a file `go.mod` first. `go mod init example.com/lamps` makes one, and the next section explains it. Then type `go test`, and this comes back:
 
 ```text
 --- FAIL: TestLit (0.00s)
     lamps_test.go:17: lit(3, 4) = "0%", want "75%"
 FAIL
+exit status 1
 FAIL	example.com/lamps	0.002s
 ```
 
@@ -1798,7 +1799,7 @@ Under five seconds: true
 
 Begin with `check`. It asks one address and reports whether it worked, and if not, why.
 
-`http.Get` would do for a first try, but it waits for ever. This version takes a context, so whoever calls it sets the limit.
+`http.Get` would do for a first try, but it has no time limit of its own and can wait for ever. This version takes a context, so whoever calls it sets the limit.
 
 `checkAll` has the shape you know: workers take addresses from one channel and put results in another. Look for the end of each goroutine. The workers end when `jobs` is closed. The goroutine that feeds them ends after closing `results`. Here `cancel()` is called directly and not deferred, because a `defer` inside a loop runs only when the whole function ends, and a worker may run for a long time.
 
@@ -1837,7 +1838,7 @@ For games and phone apps, look elsewhere first. Go has libraries for both, but f
 | `for i, v := range list` | Position and value |
 | `for x < 9`, `for` | While true, for ever |
 | `if v, ok := m[k]; ok` | Make, then test |
-| `switch { case a > b: }` | First true case, no `break` |
+| `switch { case a > b: }` | First true case, no `break` needed |
 | `defer f()` | When the function ends |
 
 ### Slices and maps
@@ -1868,7 +1869,7 @@ For games and phone apps, look elsewhere first. Go has libraries for both, but f
 
 | Type | To |
 | --- | --- |
-| `go run .` | Build and run this folder |
+| `go run .` | Build and run this folder (needs `go.mod`) |
 | `go fmt ./...`, `go vet ./...` | Format, look for mistakes |
 | `go test -race ./...` | Run all tests, look for races |
 | `go mod init`, `go mod tidy` | Start a module, clean it up |
@@ -1888,7 +1889,7 @@ For games and phone apps, look elsewhere first. Go has libraries for both, but f
 1. `8 5`. `b := a` copies the value that `a` has at that moment. Later changes to `a` don’t reach it.
 2. `1000 / 36` is 27, and `1000 % 36` is 28. Both are whole numbers, so `/` gives full crates without any rounding.
 3. Convert first, since `7 / 9` alone would be 0. `fmt.Printf("%.1f%%\n", float64(7)/float64(9)*100)` prints `77.8%`.
-4. `:=` makes a new variable, and `burning` exists already. Write `burning = 8`, or give the second one another name.
+4. `:=` makes a new variable, and `burning` exists already. Write `burning = 8`, or give the second one another name and print that one too, since Go refuses an unused variable.
 5. Floats can’t hold 1.64 exactly, and in a long bill the tiny errors add up. Whole cents are exact.
 
    ```go run

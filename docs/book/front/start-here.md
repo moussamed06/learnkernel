@@ -14,6 +14,10 @@ If you don’t know what you want yet, read the next chapter, Choose a path. It 
 
 Skim the first chapters of the new one and read the code. When a program does something you didn’t expect, stop there and read the text around it. Then go to the chapters about what makes the language different. Rust’s chapters on ownership and Go’s on goroutines are the reason those books get opened.
 
+### If you came for AI
+
+Learn Python first, as far as Dictionaries and sets. Then read the part called Chance, data and AI. It starts with averages and ends with a language model, and you build a small version of everything on the way, with nothing to install.
+
 ### What is on a page
 
 A box with a solid line is a program, or a command to type. A box with a dashed line under it is what the program showed when we ran it. Every output in the lessons was made that way, error messages too. Your version of a language may word a message slightly differently.

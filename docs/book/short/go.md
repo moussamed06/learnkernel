@@ -99,9 +99,9 @@ Burning: [Gannet Hest Lamb]
 
 | Type | To |
 | --- | --- |
+| `go mod init example.com/x` | Start a project, before the others |
 | `go run .` | Build and run |
 | `go build` | Make one file you can copy |
-| `go mod init example.com/x` | Start a project |
 | `go test -race ./...` | Test, and look for races |
 
 ### Three mistakes to avoid

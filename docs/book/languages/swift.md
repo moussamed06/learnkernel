@@ -19,10 +19,10 @@ Hours a week: 7
 
 ### Get Swift
 
-- **On a Mac**, install Xcode from the App Store. Swift is part of it. For the lessons up to the chapter on SwiftUI you can choose New and then Playground, or use the terminal as below.
+- **On a Mac**, install Xcode from the App Store. Swift is part of it. Up to the chapter on SwiftUI, use the terminal as below.
 - **On Linux and Windows**, follow the instructions for your system at swift.org/install. You can do nearly everything in these lessons there. What you can’t do is build apps for an iPhone, because Apple’s tools run on a Mac only.
 
-Check it with `swift --version`. These lessons use Swift 6.4, in the language mode called Swift 6, which is strict about work that happens at the same time.
+Check it with `swift --version`. These lessons use Swift 6.4 (the newest when last checked: 2026-12-30), in the language mode called Swift 6, which is strict about work that happens at the same time.
 
 Put the program into a file called `piano.swift`, go to its folder in the terminal, and type:
 
@@ -1128,7 +1128,7 @@ What travels between tasks must be safe to share, and Swift calls this `Sendable
 
 This chapter needs a Mac with Xcode. The code here **was not run** for this book, because Apple’s libraries for screens exist only on Apple’s systems. Everything you’ve learned so far is what it is made of.
 
-In Xcode, choose File, New, Project, then App under iOS. Pick SwiftUI, and give it a name. You get two files: one that starts the app, and `ContentView.swift`, which is the screen. On the right, the preview shows it while you type. The Run button starts it in a simulator, a phone in a window.
+In Xcode, choose File, New, Project, and select App. You get a SwiftUI project, and you name it when you save it (Xcode 27, last checked: 2026-12-30). Older versions ask first: choose App under iOS, a name, and SwiftUI as the interface. There are two files: one that starts the app, and `ContentView.swift`, which is the screen. On the right, the preview shows it while you type. Choose an iPhone in the list beside the Run button. The button then starts the app in a simulator, a phone in a window.
 
 ### Say what the screen shows
 
@@ -1211,6 +1211,7 @@ struct PiecesView: View {
 
 ```swift
 import SwiftData
+import SwiftUI
 
 @Model
 final class Session {
@@ -1227,9 +1228,11 @@ struct SessionsView: View {
     @Query(sort: \Session.date) private var sessions: [Session]
 
     var body: some View {
-        List(sessions) { Text("\($0.minutes) min") }
-        Button("Add 15 minutes") {
-            context.insert(Session(date: .now, minutes: 15))
+        VStack {
+            List(sessions) { Text("\($0.minutes) min") }
+            Button("Add 15 minutes") {
+                context.insert(Session(date: .now, minutes: 15))
+            }
         }
     }
 }
@@ -1239,7 +1242,7 @@ struct SessionsView: View {
 
 ### To somebody else’s phone
 
-Your own iPhone, connected to the Mac, can run your app with an ordinary Apple account. To give it to other people you need the paid Apple Developer Program. **TestFlight** then sends a test version to people you invite. Do this early. A friend with a real thumb finds more in five minutes than you will in a week. The store comes last, with a review by Apple, and its guidelines are worth reading before you build, since some kinds of app aren’t accepted at all.
+Your own iPhone, connected to the Mac, can run your app with an ordinary Apple account. Turn on Developer Mode on the phone first, in Settings under Privacy & Security. After seven days the app stops, and you install it again from Xcode. To give it to other people you need the paid Apple Developer Program. **TestFlight** then sends a test version to people you invite, up to 10,000 of them. Apple reviews the first version before people outside your team get it, and each version works for 90 days at most (last checked: 2026-12-30). Do this early. A friend with a real thumb finds more in five minutes than you will in a week. The store comes last, with a review by Apple, and its guidelines are worth reading before you build, since some kinds of app aren’t accepted at all.
 
 Many answers on the internet, and from AI tools, still use UIKit, the older library, with names such as `UIViewController`. It works, but it is another way of thinking. Say “SwiftUI” when you search.
 
@@ -1690,7 +1693,7 @@ Day 2 is missing, so the row began on day 3. After today’s entry it is three d
 
 ### Project: a practice log that remembers
 
-1. Add `case undo` to the enum, and the `switch` in `run` no longer compiles until you handle it. The initialiser won’t complain, because it has a `default`, so you must remember the line for `"undo"` yourself. In `PracticeLog`, a method `undo()` calls `sessions.popLast()` and saves. (`removeLast()` would stop the program on an empty log.)
+1. Add `case undo` to the enum, and the `switch` in `run` no longer compiles until you handle it. The initialiser won’t complain, because it has a `default`, so you must remember the line for `"undo"` yourself. In `PracticeLog`, a method `undo()` calls `_ = sessions.popLast()` and saves. (`removeLast()` would stop the program on an empty log.)
 2. The dictionary from `Dictionary(grouping:)` has no fixed order, and the comparison calls equal minutes equal. Give it a second question: `.sorted { ($0.1, $1.0) > ($1.1, $0.0) }` compares the minutes first, then the names, and the swapped names put a before b.
 3. The empty log should give 0. Two sessions on day 5 and nothing else should give 1. The set makes one day out of both. A version that counted sessions would say 2, and this is the test that would catch it.
 4. The minutes are the last word, and everything between is the piece: `words.dropFirst().dropLast().joined(separator: " ")`. The check becomes `words.count >= 3` with `Int(words[words.count - 1])`.
