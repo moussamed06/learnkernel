@@ -4,10 +4,10 @@ Saved on 30 December 2026. The scripts expect to run from a scratch folder, so f
 
 ## Order
 
-1. **Software architecture.** Research done, in `pending/`. Use only the list price for the Modular Monolith course ($297), then merge, build, check.
+1. **Software architecture.** Done on 30 December 2026.
 2. **Vibe coding.** First half (topic links) in `pending/`, not reviewed. The shelf (courses, books, videos, history, AI facts) is still missing.
 3. **Blockchain.** Only the topic list is ready. Teach building, never investing. Check that each tool is still maintained.
-4. **Data.** No roadmap exists. Write the curriculum below, find a link for every topic, then build `data.html` and update the homepage line "Every field except Data has its own page".
+4. **Data.** The page and curriculum exist. Topic links and the shelf are being researched.
 5. Check every page, save, update the private preview, then offer one pull request.
 
 ## Data, our own roadmap
