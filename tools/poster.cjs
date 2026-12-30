@@ -1,5 +1,5 @@
 // Makes the A3 poster: docs/poster/learnkernel-a3.pdf (for printing) and .png (for sharing). Needs Playwright.
-// Run: node tools/poster.cjs. One unit is a tenth of a millimetre.
+// Run: node tools/poster.cjs. Then the SVG, with the lettering as shapes: pdftocairo -svg learnkernel-a3.pdf learnkernel-a3.svg (set its size to 297mm x 420mm and its viewBox to 0 0 841.89 1190.55). One unit is a tenth of a millimetre.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = path.join(root, 'docs/poster'), read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const B = '#2456FF', R = '#FF4B26', Y = '#FFC300', G = '#00A56A', P = '#FF8FCB', K = '#141414', W = '#fff', PAPER = '#F5F5F2';
@@ -31,7 +31,7 @@ const half = 2 * GAP + 104;
 const html = `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: Archivo; src: url(data:font/woff2;base64,${fs.readFileSync(path.join(root, 'assets/fonts/archivo-latin.woff2')).toString('base64')}); font-weight: 100 900; font-stretch: 62% 125%; }
 @page { size: 297mm 420mm; margin: 0; } * { margin: 0; box-sizing: border-box; }
-html, body { width: 297mm; height: 420mm; } svg { display: block; width: 297mm; height: 420mm; font-family: Archivo; font-stretch: 104%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { width: 297mm; height: 420mm; background: ${Y}; } svg { display: block; width: 297mm; height: 420mm; font-family: Archivo; font-stretch: 104%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 </style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2970 4200">
 <rect width="2970" height="4200" fill="${K}"/>
 <svg x="170" y="170" width="885" height="150" viewBox="0 0 590 100">${read('assets/logo/logo-on-dark.svg').replace(/^<svg[^>]*>|<\/svg>\s*$/g, '')}</svg>
@@ -42,7 +42,7 @@ ${lines}${stops}
 <g fill="${PAPER}"><text x="1660" y="2805" font-size="78" font-weight="850" letter-spacing="-1">The core</text><text font-size="60" font-weight="500"><tspan x="1660" y="2888">Variables, loops and functions.</tspan><tspan x="1660" y="2962">Every line passes through them.</tspan></text></g>
 <clipPath id="win"><rect x="1660" y="3040" width="370" height="400" rx="34"/></clipPath>
 <g clip-path="url(#win)"><rect x="1660" y="3040" width="370" height="400" fill="${B}"/>
-<svg x="1660" y="3096" width="370" height="344" viewBox="35 22 470 437"><image width="540" height="660" href="data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'assets/img/moussa.jpg')).toString('base64')}"/></svg></g>
+<svg x="1660" y="3096" width="370" height="344" viewBox="35 22 470 437"><image width="540" height="660" href="data:image/png;base64,${fs.readFileSync(path.join(out, 'photo.png')).toString('base64')}"/></svg></g>
 ${[0, 1, 2].map(i => `<circle cx="${1700 + i * 38}" cy="3069" r="11" fill="none" stroke="${W}" stroke-width="6"/>`).join('')}
 <rect x="1660" y="3040" width="370" height="400" rx="34" fill="none" stroke="${PAPER}" stroke-width="10"/>
 <g fill="${PAPER}"><text x="2090" y="3190" font-size="60" font-weight="500">Made by</text><text font-size="78" font-weight="850" letter-spacing="-1"><tspan x="2090" y="3282">Moussa Mohamed</tspan><tspan x="2090" y="3368">Sid’Ahmed</tspan></text></g>
