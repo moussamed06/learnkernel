@@ -187,3 +187,4 @@ html:not(.js) .modes { display: none; }
 /* Language logos. The tile stays white in every look, because some logos are black. */
 .mark { display: inline-flex; gap: .2em; padding: .16em; background: #fff; border: 1.5px solid var(--edge); border-radius: var(--radius-small); font-size: 28px; line-height: 0; vertical-align: middle; flex: none; } .mark img { width: 1em; height: 1em; object-fit: contain; }
 .chips .mark { font-size: 24px; margin-left: -6px; border-color: transparent; }
+#languages .sub { margin: 70px 0 -8px; font-size: 32px; letter-spacing: -.045em; }

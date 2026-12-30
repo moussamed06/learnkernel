@@ -45,4 +45,4 @@
 @media (prefers-reduced-motion: reduce) { .lab .arm { transition: none; } }
 .bytes { width: 100%; margin-top: 40px; } .bytes ol { padding: 14px 22px 18px; } .bytes li { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 2px 20px; padding: 7px 0; } .bytes li + li { border-top: 1.5px solid var(--hair); } .bytes code { font-size: 15.5px; } .bytes mark { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 @media (max-width: 820px) { .bytes li { grid-template-columns: minmax(0, 1fr); } .bytes code { font-size: 14px; } }
-@media (max-width: 359px) { #path a { overflow-wrap: anywhere; } .hops b { font-size: 11px; letter-spacing: -.03em; } }
+@media (max-width: 359px) { #path p a { overflow-wrap: anywhere; white-space: normal; } .hops b { font-size: 11px; letter-spacing: -.03em; } }

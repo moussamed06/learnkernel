@@ -3,9 +3,7 @@
 // Run: node tools/build-field.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
-import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, TOPICS, mark, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
-// The "how it works" pages a field leans on
-const under = id => { const t = TOPICS.filter(t => t.fields.includes(id)); return t.length ? `\n    <p class="other">What happens underneath</p>\n    <ul class="chips">${t.map(t => `<li><a href="${t.id}.html">${t.name}</a></li>`).join('')}</ul>` : ''; };
+import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, TOPICS, FRAMEWORKS, chips, mark, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
 
 // A topic that is just the name of a language opens its page
 const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'html-css', CSS: 'html-css' };
@@ -149,7 +147,7 @@ ${own.job ? `  <section class="sheet yellow" id="job">
   ${dots}
   <div class="wrap">
     <p class="last">Not this one?</p>
-    <div class="next">${own.next.map(n => `<a class="win" href="${PAGES.includes(n) ? `${n}.html` : `index.html#${n}`}">${bar(by[n].name, by[n].color)}${picture(n)}</a>`).join('')}</div>${under(id)}
+    <div class="next">${own.next.map(n => `<a class="win" href="${PAGES.includes(n) ? `${n}.html` : `index.html#${n}`}">${bar(by[n].name, by[n].color)}${picture(n)}</a>`).join('')}</div>${chips('Frameworks for this', FRAMEWORKS.filter(f => f.fields.includes(id)))}${chips('What happens underneath', TOPICS.filter(t => t.fields.includes(id)))}
     <a class="btn" href="index.html#finder">Answer three questions</a>
     <div class="big">${logo}</div>
   </div>

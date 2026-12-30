@@ -25,6 +25,7 @@ The cursor you type with and the cursor you click with, side by side. Together t
 Language logos are in `assets/lang/`, from [Devicon](https://github.com/devicons/devicon) (MIT licence for the files, trademarks stay with their owners).
 
 - Always on a white tile, next to the written name, and never recolored, not even in Calm.
+- LangChain isn't in Devicon, so its chain symbol is our own.
 - SQL and Assembly have no official logo, so those two symbols are our own.
 
 ## Color

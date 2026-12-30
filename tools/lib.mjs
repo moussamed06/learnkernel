@@ -1,5 +1,5 @@
 // Shared by build-home.mjs and build-field.mjs: the research, the logo and the page frame.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 // Reading the research files
 export const plain = s => s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
@@ -73,6 +73,28 @@ export const LANGS = [
   ['c', 'C', 'blue', ['cybersecurity', 'python-science', 'red-teaming']], ['cpp', 'C++', 'red', ['games', 'data-structures', 'cybersecurity']],
   ['rust', 'Rust', 'red', ['cybersecurity', 'blockchain', 'backend']], ['assembly', 'Assembly', 'pink', ['cybersecurity', 'games', 'red-teaming']], ['gdscript', 'GDScript', 'yellow', ['games', 'frontend', 'data-structures']],
 ].map(([id, name, color, fields]) => ({ id, name, color, fields }));
+// Frameworks: id, name, colour, language, fields. Each has a page, <id>.html, from docs/research/frameworks/<id>.md.
+export const FRAMES = [
+  ['Websites people click', 'React is the one most people use. Tailwind is for the looks, and works with all of them.', [
+    ['react', 'React', 'blue', 'javascript', ['frontend', 'full-stack', 'vibe-coding']], ['nextjs', 'Next.js', 'green', 'typescript', ['full-stack', 'frontend', 'vibe-coding']],
+    ['vue', 'Vue', 'green', 'javascript', ['frontend', 'full-stack', 'vibe-coding']], ['svelte', 'Svelte', 'red', 'javascript', ['frontend', 'full-stack', 'vibe-coding']],
+    ['angular', 'Angular', 'pink', 'typescript', ['frontend', 'full-stack', 'software-architecture']], ['tailwind', 'Tailwind CSS', 'blue', 'html-css', ['frontend', 'full-stack', 'vibe-coding']]]],
+  ['Servers and APIs', 'Pick the one in the language you already know.', [
+    ['nodejs', 'Node.js', 'green', 'javascript', ['backend', 'full-stack', 'devops']], ['express', 'Express', 'yellow', 'javascript', ['backend', 'full-stack', 'software-architecture']],
+    ['django', 'Django', 'green', 'python', ['backend', 'full-stack', 'software-architecture']], ['flask', 'Flask', 'blue', 'python', ['backend', 'full-stack', 'python-science']],
+    ['fastapi', 'FastAPI', 'pink', 'python', ['backend', 'ai-engineering', 'machine-learning']], ['laravel', 'Laravel', 'red', 'php', ['backend', 'full-stack', 'software-architecture']],
+    ['spring-boot', 'Spring Boot', 'green', 'java', ['backend', 'software-architecture', 'devops']], ['aspnet-core', 'ASP.NET Core', 'pink', 'csharp', ['backend', 'full-stack', 'software-architecture']]]],
+  ['Phone apps', 'One set of code for Android and iPhone.', [
+    ['react-native', 'React Native', 'blue', 'javascript', ['frontend', 'full-stack', 'vibe-coding']], ['flutter', 'Flutter', 'yellow', 'dart', ['frontend', 'full-stack', 'games']]]],
+  ['Games', 'Godot is free and open source. Unity uses C#, and Unreal uses C++.', [
+    ['godot', 'Godot', 'blue', 'gdscript', ['games', 'software-architecture', 'data-structures']], ['unity', 'Unity', 'yellow', 'csharp', ['games', 'software-architecture', 'data-structures']],
+    ['unreal', 'Unreal Engine', 'red', 'cpp', ['games', 'software-architecture', 'data-structures']]]],
+  ['Data and AI', 'Start with NumPy and pandas. The others build on what they teach you.', [
+    ['numpy', 'NumPy', 'blue', 'python', ['python-science', 'machine-learning', 'data-structures']], ['pandas', 'pandas', 'pink', 'python', ['python-science', 'machine-learning', 'backend']],
+    ['scikit-learn', 'scikit-learn', 'yellow', 'python', ['machine-learning', 'python-science', 'ai-engineering']], ['pytorch', 'PyTorch', 'red', 'python', ['machine-learning', 'ai-engineering', 'python-science']],
+    ['langchain', 'LangChain', 'green', 'python', ['ai-agents', 'ai-engineering', 'prompt-engineering']]]],
+].map(([name, note, list]) => ({ name, note, list: list.map(([id, name, color, lang, fields]) => ({ id, name, color, lang, fields })).filter(f => existsSync(new URL(`docs/research/frameworks/${f.id}.md`, root))) }));
+export const FRAMEWORKS = FRAMES.flatMap(g => g.list);
 // How it works: id, name, colour, the fields that lean on it most, a peek. Each has a page, <id>.html, from docs/research/computer.
 const topic = ([id, name, color, fields, peek]) => ({ id, name, color, fields, peek });
 export const HOW = [
@@ -92,6 +114,18 @@ export const TOPICS = HOW.flatMap(g => g.list);
 export const mark = id => `<i class="mark">${(id === 'html-css' ? ['html', 'css'] : [id]).map(n => `<img src="assets/lang/${n}.svg" alt="" width="32" height="32">`).join('')}</i>`;
 // How wide the longest word of a title is, in letters. m, w and g count for more.
 export const wide = name => Math.max(4, ...name.split(' ').map(w => +(w.length + .5 * (w.match(/[mw]/gi) ?? []).length + .3 * (w.match(/g/g) ?? []).length).toFixed(1)));
+const raw = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// The line that decides what gets printed, so it's easy to find in every language
+const DECIDES = /<= ?3|-le 3|\.cheap \{|\], 3$/;
+export const editor = l => `<div class="win code">${bar(l.name, l.color)}<pre tabindex="0" aria-label="The program in ${l.name}">${l.code.split('\n').map(x => DECIDES.test(x) ? `<mark>${raw(x)}</mark>` : raw(x)).join('\n')}</pre><pre class="out" aria-label="What it shows">${raw(l.out)}</pre></div>`;
+// What a language and a framework page both start with
+export const intro = md => {
+  const what = section(md, 'What it is'), [, code, out, say] = section(md, 'The same small program').match(/```[a-z-]+\n([\s\S]*?)\n```\n\n```output\n([\s\S]*?)\n```\n\n(.+)/), bit = name => what.match(new RegExp(`\\*\\*${name}:\\*\\* (.+)`))?.[1];
+  return { md, line: md.split('\n')[2], what: what.split('\n')[2], good: bit('Good for'), not: bit('Not for'), before: bit('Before you start'), code, out, say };
+};
+export const chips = (title, list, at = '') => list.length ? `
+    <p class="other">${title}</p>
+    <ul class="chips">${list.map(x => `<li><a href="${x.id}.html${at}">${x.fields && (x.lang || LANGS.includes(x)) ? mark(x.id) : ''}${x.name}</a></li>`).join('')}</ul>` : '';
 export const dots = '<div class="top"><i></i><i></i><i></i></div>';
 export const modes = '<div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div>';
 export const page = ({ title, description, color = '#141414', css = '', js, body, made, id }) => `<!doctype html>
