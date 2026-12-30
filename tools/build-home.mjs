@@ -3,9 +3,9 @@
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { map } from './map.mjs';
-import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
 // Fields whose roadmap topics link to lessons
-const LINKED = PAGES.filter(id => (readFileSync(new URL(`docs/research/curriculum/${id}.md`, root), 'utf8').match(/\]\(http/g) ?? []).length > 60);
+const LINKED = PAGES.filter(id => (read(`docs/research/curriculum/${id}.md`).match(/\]\(http/g) ?? []).length > 60);
 
 // Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
 const COLS = [['frontend', 'data-structures', 'machine-learning', 'devops'], ['games', 'backend', 'python-science', 'red-teaming', 'full-stack'], ['ai-agents', 'data', 'blockchain', 'software-architecture'], ['vibe-coding', 'prompt-engineering', 'ai-engineering', 'cybersecurity']];
