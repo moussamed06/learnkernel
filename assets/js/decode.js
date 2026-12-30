@@ -11,7 +11,7 @@
       const box = document.createElement('span');
       for (const c of t.data) {
         if (!c.trim()) { box.append(c); continue; }
-        const s = document.createElement('span'); s.className = 'code'; s.textContent = c; s.dataset.c = pick();
+        const s = document.createElement('span'); s.className = 'glyph'; s.textContent = c; s.dataset.c = pick();
         box.append(s); chars.push(s);
       }
       t.replaceWith(box); return () => box.replaceWith(t);
