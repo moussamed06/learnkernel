@@ -203,7 +203,7 @@ def pdf(which, only=None):
         from pypdf import PdfReader, PdfWriter; import cover
         w = PdfWriter(clone_from=f); w.insert_page(PdfReader(cover.draw('front')).pages[0], 0); w.page_labels  # the cover has no number
         w.set_page_label(0, 0, prefix='Cover'); w.set_page_label(1, len(w.pages) - 1, style='/D', start=1); w.write(f)
-    if which in VOLS: import cover; cover.draw(which, n)
+    if which in VOLS: import cover; cover.draw(which, n); cover.draw(which, n, True)
     if not live:  # printers don't want links or bookmarks in the file
         from pypdf import PdfWriter
         w = PdfWriter(clone_from=f); w.remove_links()

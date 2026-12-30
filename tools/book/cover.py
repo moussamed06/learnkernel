@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the covers: python3 tools/book/cover.py front | vol1|vol2|vol3 PAGES. build.py calls it.
+"""Draws the covers: python3 tools/book/cover.py front | vol1|vol2|vol3 PAGES [amazon]. build.py calls it.
 Sizes from https://kdp.amazon.com/en_US/help/topic/G201953020 (read 30 December 2026): .125 in bleed, white paper .002252 in a page."""
 import html, os, sys, tempfile
 from build import AUTHOR, ROOT, OUT, TITLE, css, read
@@ -9,7 +9,7 @@ STYLE = f'''*{{box-sizing:border-box}} body{{margin:0;font-family:Archivo;color:
 .front,.back{{width:7in;padding:.7in}} .front svg{{width:2.6in;height:auto;display:block}}
 h1{{font-family:"Archivo Head";font-weight:850;font-size:53pt;line-height:.98;letter-spacing:-.02em;margin:.55in 0 .22in;border:0;padding:0}} .sub{{font-size:15.5pt;line-height:1.3;width:4.8in;margin:0}} .vol{{position:absolute;left:.7in;bottom:.42in;font-weight:700;font-size:13pt;border:0;margin:0;padding:0}}
 .spine div{{position:absolute;white-space:nowrap;font-family:"Archivo Head";font-weight:850;font-size:17pt;line-height:1;transform-origin:0 0;transform:rotate(90deg);top:.5in}} .spine em{{font:700 12pt Archivo;margin-left:.35in}}
-.back h2{{font-size:25pt;line-height:1.1;margin:0 0 .25in}} .back p{{font-size:12.5pt;line-height:1.45;width:5.4in;margin:0 0 11pt}} .by{{font-weight:700;font-size:14pt;margin:12pt 0 0}} .qr{{position:absolute;left:.7in;top:8.52in;margin:0}} .qr svg{{width:1.05in;height:1.05in;display:block;float:none;margin:0}} .qr p{{position:absolute;left:1.25in;top:.32in;width:2.4in;height:auto;padding:0;margin:0}} .who{{position:absolute;left:.7in;top:4.85in}} .who img{{width:1.9in;height:1.9in;display:block;border:2.5pt solid {TINT['ink']};border-radius:9pt;margin:0}} .who p{{position:absolute;left:2.15in;top:.62in;width:3.6in}} .map{{position:absolute;top:0;left:0}} .map text{{font:700 13.5px Archivo;fill:{TINT['ink']}}} .back .code{{position:absolute;right:.375in;bottom:.375in;width:2in;height:1.2in;background:#fff}}'''
+.back h2{{font-size:25pt;line-height:1.1;margin:0 0 .25in}} .back p{{font-size:12.5pt;line-height:1.45;width:5.4in;margin:0 0 11pt}} .by{{font-weight:700;font-size:14pt;margin:12pt 0 0}} .qr{{position:absolute;left:.7in;top:8.52in;margin:0}} .qr svg{{width:1.05in;height:1.05in;display:block;float:none;margin:0}} .qr p{{position:absolute;left:1.25in;top:.32in;width:2.4in;height:auto;padding:0;margin:0}} .who{{position:absolute;left:.7in;top:4.85in}} .who img{{width:1.9in;height:1.9in;display:block;border:2.5pt solid {TINT['ink']};border-radius:9pt;margin:0}} .who p{{position:absolute;left:2.15in;top:.62in;width:3.6in}} .map{{position:absolute;top:0;left:0}} .map text{{font:700 13.5px Archivo;fill:{TINT['ink']}}} .who svg{{position:absolute;left:2.15in;top:.7in}} .amazon .who p{{top:.06in}} .back .code{{position:absolute;right:.375in;bottom:.375in;width:2in;height:1.2in;background:#fff}}'''
 
 def road(pts, r=46):
     """A transit line: straight pieces with round corners, like the map on the homepage."""
@@ -44,12 +44,13 @@ def binary(word='LearnKernel'):
     g += ''.join(f'<text x="{(i + .5) * step:.2f}" y="112.5" font-family="Archivo Head" font-weight="850" font-size="18" fill="{TINT["ink"]}" text-anchor="middle">{ch}</text>' for i, ch in enumerate(word))
     return f'<svg viewBox="0 0 200 120" style="width:2in;height:1.2in;display:block">{g}</svg>'
 
-def draw(kind, pages=0):
+def draw(kind, pages=0, amazon=False):
+    """amazon: their barcode is printed bottom right on the back, so the binary moves next to the photo."""
     import weasyprint
     if kind == 'front': w, h, inner = 7, 10, f'<div class="wrap" style="width:7in;height:10in">{lines(0, 700, 1000)}<div style="position:absolute;top:-.125in;left:0">{front(0, "")}</div></div>'
     else:
         s = pages * .002252; w, h = 14.25 + s, 10.25; vol = f'Volume {kind[-1]}'; t, ps = BACK[kind]
-        inner = f'<div class="wrap" style="width:{w}in;height:{h}in">{lines(712.5 + s * 100, w * 100, 1025, kind)}<div class="back" style="left:.125in"><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}<div class="who"><img src="file://{ROOT}/docs/book/img/author.jpg"><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p></div><div class="qr">{read("docs/book/img/qr.svg")}<p>Read it free on the web<br><b>learnkernel.site</b></p></div><div class="code">{binary()}</div></div><div class="spine" style="left:{7.125 + s * .0}in;width:{s}in;top:0;height:{h}in"><div style="left:{s / 2 + .13}in">{TITLE}<em>{vol}</em><em>LearnKernel</em></div></div>{front(7.125 + s, vol, SUB[kind])}</div>'
-    f = f'{tempfile.gettempdir()}/cover-front.pdf' if kind == 'front' else f'{OUT}/pdf/learnkernel-{kind}-cover.pdf'; k = css(); os.makedirs(os.path.dirname(f), exist_ok=True)
+        inner = f'<div class="wrap{" amazon" if amazon else ""}" style="width:{w}in;height:{h}in">{lines(712.5 + s * 100, w * 100, 1025, kind)}<div class="back" style="left:.125in"><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}<div class="who"><img src="file://{ROOT}/docs/book/img/author.jpg"><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p>{binary() if amazon else ""}</div><div class="qr">{read("docs/book/img/qr.svg")}<p>Read it free on the web<br><b>learnkernel.site</b></p></div>{"" if amazon else f"<div class=code>{binary()}</div>"}</div><div class="spine" style="left:{7.125 + s * .0}in;width:{s}in;top:0;height:{h}in"><div style="left:{s / 2 + .13}in">{TITLE}<em>{vol}</em><em>LearnKernel</em></div></div>{front(7.125 + s, vol, SUB[kind])}</div>'
+    f = f'{tempfile.gettempdir()}/cover-front.pdf' if kind == 'front' else f'{ROOT}/print/learnkernel-{kind}-cover-amazon.pdf' if amazon else f'{OUT}/pdf/learnkernel-{kind}-cover.pdf'; k = css(); os.makedirs(os.path.dirname(f), exist_ok=True)
     weasyprint.HTML(string=f'<!doctype html><title>{TITLE}</title><body>{inner}').write_pdf(f, font_config=k['font_config'], stylesheets=k['stylesheets'] + [weasyprint.CSS(string=f'@page{{size:{w}in {h}in;margin:0;@top-left{{content:none}}@top-right{{content:none}}@bottom-left{{content:none}}@bottom-right{{content:none}}}}@page:right{{margin:0;@top-right{{content:none}}@bottom-right{{content:none}}}}@page:left{{margin:0;@top-left{{content:none}}@bottom-left{{content:none}}}}' + STYLE, font_config=k['font_config'])]); return f
-if __name__ == '__main__': print(draw(sys.argv[1], int((sys.argv + [0])[2])))
+if __name__ == '__main__': print(draw(sys.argv[1], int((sys.argv + [0])[2]), 'amazon' in sys.argv))
