@@ -5,7 +5,7 @@
   python3 tools/book/build.py full|vol1|vol2    book/pdf/*.pdf, the print editions
   python3 tools/book/build.py short             book/pdf/learnkernel-short.pdf and book/short.html
   python3 tools/book/build.py draft python      one language as a PDF in the temp folder, with its page count
-Needs: pip install weasyprint markdown-it-py pygments pypdf. Pictures of HTML examples need Playwright for Node."""
+Needs: pip install weasyprint markdown-it-py pygments pypdf pillow. Pictures of HTML examples need Playwright for Node."""
 import hashlib, html, json, os, re, subprocess, sys, tempfile
 from markdown_it import MarkdownIt
 from pygments import highlight
@@ -150,8 +150,8 @@ def shots():
     todo = {k: v for k, v in SHOTS.items() if not os.path.exists(f'{OUT}/img/{k}.png')}
     if not todo: return
     os.makedirs(f'{OUT}/img', exist_ok=True); j = tempfile.mktemp('.json'); json.dump(todo, open(j, 'w'))
-    subprocess.run(['node', '-e', '''const {chromium}=require("playwright"),fs=require("fs"),[,j,out]=process.argv;(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:560,height:120},deviceScaleFactor:2});
-for(const [k,h] of Object.entries(JSON.parse(fs.readFileSync(j)))){const p=await c.newPage();await p.setContent(h,{waitUntil:"load"});await p.waitForTimeout(150);const y=await p.evaluate(()=>Math.min(700,Math.max(60,Math.ceil(document.documentElement.getBoundingClientRect().height))));await p.setViewportSize({width:560,height:y});await p.screenshot({path:`${out}/${k}.png`});await p.close()}await b.close()})()''', j, f'{OUT}/img'], check=True)
+    subprocess.run(['node', '-e', '''const {chromium}=require("playwright"),fs=require("fs"),[,j,out]=process.argv;(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:560,height:40},deviceScaleFactor:2});
+for(const [k,h] of Object.entries(JSON.parse(fs.readFileSync(j)))){const p=await c.newPage();await p.setContent(/^\\s*<!doctype/i.test(h)?h:"<!doctype html>"+h,{waitUntil:"load"});await p.waitForTimeout(150);const y=await p.evaluate(()=>Math.min(700,Math.max(40,Math.ceil(document.documentElement.getBoundingClientRect().height))));await p.setViewportSize({width:560,height:y});await p.screenshot({path:`${out}/${k}.png`});await p.close()}await b.close()})()''', j, f'{OUT}/img'], check=True)
 
 def bold_index(ps):
     ix = {}
@@ -174,7 +174,7 @@ def pdf(which, only=None):
     ids = {u.id for _, _, us in ps for u in us}; ix = bold_index(ps); live = which in ('full', 'draft')
     vol = {'vol1': 'Volume 1: first steps, and ten languages', 'vol2': 'Volume 2: nine languages, frameworks and fields'}.get(which, 'The complete edition')
     h = [f'<section class="title"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><h1>{TITLE}</h1><p class="sub">Nineteen languages, from your first program to a finished project</p><p class="by">{AUTHOR}</p><p class="vol">{vol}</p></section>',
-         f'<section class="legal"><img class="me" src="file://{ROOT}/docs/book/img/author.jpg" alt=""><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p><p><b>{TITLE}</b><br>{vol}</p><p>Made by LearnKernel. The website is free: learnkernel.site</p><p>Links, prices, rankings and versions were last checked on the date shown in each chapter, between 29 and 30 December 2026. They change. Check the page itself before you pay for anything.</p><p>Every program marked with an output was run before printing. The lessons were written with the help of AI and checked by running the code.</p><p>Names and logos of languages, tools and courses belong to their owners. LearnKernel is not connected to them.</p><p>Type: Archivo and Geist Mono, SIL Open Font License.</p><p>Built {DATE}.</p></section>'] if not only else []
+         f'<section class="legal"><img class="me" src="file://{ROOT}/docs/book/img/author.jpg" alt=""><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p><p><b>{TITLE}</b><br>{vol}</p><div class="qr">{read("docs/book/img/qr.svg")}<p>The website is free:<br><b>learnkernel.site</b></p></div><p>Links, prices, rankings and versions were last checked on the date shown in each chapter, between 29 and 30 December 2026. They change. Check the page itself before you pay for anything.</p><p>Every program marked with an output was run before printing. The lessons were written with the help of AI and checked by running the code.</p><p>Names and logos of languages, tools and courses belong to their owners. LearnKernel is not connected to them.</p><p>Type: Archivo and Geist Mono, SIL Open Font License.</p><p>Built {DATE}.</p></section>'] if not only else []
     toc = ''
     for t, line, us in ps:
         lang = us[0].kind == 'opener'; toc += f'<li class="p"><a href="#{us[0].id if lang else "part-" + slug(t)}">{esc(t)}</a><ol>' + ''.join(f'<li><a href="#{u.id}">{esc(u.title)}</a></li>' for u in us if u.kind != 'opener') + '</ol></li>'

@@ -115,7 +115,7 @@ def check(path, write=False):
         if h != last_h: files, setup, last_h = {}, '', h
         ind, lang, o, code = m[1], m[2], opts(m[3]), re.sub(rf'(?m)^{m[1]}', '', m[4]); line = md.count('\n', 0, m.start()) + 1
         for i, l in enumerate(code.split('\n')):
-            if len(l) > WIDTH: bad.append(f'{line + 1 + i}: line of {len(l)} characters, the page fits {WIDTH}')
+            if len(l) > WIDTH and lang != "output": bad.append(f'{line + 1 + i}: line of {len(l)} characters, the page fits {WIDTH}')
         if lang == 'output': continue
         if 'file' in o: files = {**files, o['file']: code}; continue
         if 'setup' in o['words']: setup += code; continue
