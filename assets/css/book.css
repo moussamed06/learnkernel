@@ -47,3 +47,4 @@ footer { padding: 28px 20px; border-top: var(--line) solid var(--edge); text-ali
 @media (max-width: 999px) { aside details:not([open]) { border-bottom: 1px solid var(--hair); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { header, aside, footer, .pn, .skip { display: none; } body { background: #fff; color: #000; } }
+.me { display: flex; align-items: center; gap: 14px; } .me img { border: var(--line) solid var(--edge); border-radius: var(--radius-small); }

@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check import FENCE, opts
 OUT = f'{ROOT}/book'; TITLE = 'Get to the Core of Programming'; DATE = '30 December 2026'; SITE = 'https://www.learnkernel.site/'
+AUTHOR = 'Moussa Mohamed Sid’Ahmed'
 esc = lambda s: html.escape(s, quote=False)
 read = lambda p: open(f'{ROOT}/{p}', encoding='utf8').read()
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('#', 'sharp').replace('+', 'p')).strip('-')
@@ -145,6 +146,7 @@ def for_print(u, ids, live):
     return h
 
 def shots():
+    import shutil; os.makedirs(f'{OUT}/img', exist_ok=True); shutil.copy(f'{ROOT}/docs/book/img/author.jpg', f'{OUT}/img/author.jpg')
     todo = {k: v for k, v in SHOTS.items() if not os.path.exists(f'{OUT}/img/{k}.png')}
     if not todo: return
     os.makedirs(f'{OUT}/img', exist_ok=True); j = tempfile.mktemp('.json'); json.dump(todo, open(j, 'w'))
@@ -171,8 +173,8 @@ def pdf(which, only=None):
     else: ps = parts(which)
     ids = {u.id for _, _, us in ps for u in us}; ix = bold_index(ps); live = which in ('full', 'draft')
     vol = {'vol1': 'Volume 1: first steps, and ten languages', 'vol2': 'Volume 2: nine languages, frameworks and fields'}.get(which, 'The complete edition')
-    h = [f'<section class="title"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><h1>{TITLE}</h1><p class="sub">Nineteen languages, from your first program to a finished project</p><p class="vol">{vol}</p></section>',
-         f'<section class="legal"><p><b>{TITLE}</b><br>{vol}</p><p>Made by LearnKernel. The website is free: learnkernel.site</p><p>Links, prices, rankings and versions were last checked on the date shown in each chapter, between 29 and 30 December 2026. They change. Check the page itself before you pay for anything.</p><p>Every program marked with an output was run before printing. The lessons were written with the help of AI and checked by running the code.</p><p>Names and logos of languages, tools and courses belong to their owners. LearnKernel is not connected to them.</p><p>Type: Archivo and Geist Mono, SIL Open Font License.</p><p>Built {DATE}.</p></section>'] if not only else []
+    h = [f'<section class="title"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><h1>{TITLE}</h1><p class="sub">Nineteen languages, from your first program to a finished project</p><p class="by">{AUTHOR}</p><p class="vol">{vol}</p></section>',
+         f'<section class="legal"><img class="me" src="file://{ROOT}/docs/book/img/author.jpg" alt=""><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p><p><b>{TITLE}</b><br>{vol}</p><p>Made by LearnKernel. The website is free: learnkernel.site</p><p>Links, prices, rankings and versions were last checked on the date shown in each chapter, between 29 and 30 December 2026. They change. Check the page itself before you pay for anything.</p><p>Every program marked with an output was run before printing. The lessons were written with the help of AI and checked by running the code.</p><p>Names and logos of languages, tools and courses belong to their owners. LearnKernel is not connected to them.</p><p>Type: Archivo and Geist Mono, SIL Open Font License.</p><p>Built {DATE}.</p></section>'] if not only else []
     toc = ''
     for t, line, us in ps:
         lang = us[0].kind == 'opener'; toc += f'<li class="p"><a href="#{us[0].id if lang else "part-" + slug(t)}">{esc(t)}</a><ol>' + ''.join(f'<li><a href="#{u.id}">{esc(u.title)}</a></li>' for u in us if u.kind != 'opener') + '</ol></li>'
@@ -184,7 +186,12 @@ def pdf(which, only=None):
             n += u.kind == 'lesson'; num = f'<p class="num">{esc(u.group)} {n}</p>' if u.kind == 'lesson' else ''
             h.append(f'<section class="ch {u.kind}" id="{u.id}"><p class="run">{esc(u.group if u.group != u.title else TITLE)}</p>{num}<h1>{esc(u.title)}</h1>{for_print(u, ids, live)}</section>')
     if ix and not only: h.append('<section class="ch index" id="index"><p class="run">Index</p><h1>Index</h1><p>Where each word is explained.</p><ul>' + ''.join(f'<li>{esc(k)} ' + ', '.join(f'<a href="#{i}">{esc(g)}</a>' for g, i in v.items()) + '</li>' for k, v in sorted(ix.items(), key=lambda x: x[0].lower())) + '</ul></section>')
-    shots(); doc = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title><meta name="author" content="LearnKernel"></head><body class="{which}">{"".join(h)}</body></html>'
+    shots(); doc = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title><meta name="author" content="{AUTHOR}"></head><body class="{which}">{"".join(h)}</body></html>'
+    if not live:  # paper is black and white, so the pictures are too
+        from PIL import Image
+        g = f'{tempfile.gettempdir()}/lk-grey'; os.makedirs(g, exist_ok=True)
+        def grey(m): f = f'{g}/{os.path.basename(m[1])}'; Image.open(os.path.join(OUT, m[1].removeprefix("file://"))).convert('L').save(f, quality=93); return f'src="file://{f}"'
+        doc = re.sub(r'src="([^"]+[.](?:png|jpg))"', grey, doc)
     r = weasyprint.HTML(string=doc, base_url=f'{OUT}/').render(**css())
     n = len(r.pages); where = {p: i for i, pg in reversed(list(enumerate(r.pages, 1))) for p in pg.anchors}
     f = f'{tempfile.gettempdir()}/book-{only}.pdf' if only else f'{OUT}/pdf/learnkernel-{which}.pdf'; os.makedirs(os.path.dirname(f), exist_ok=True)
@@ -259,7 +266,7 @@ def web():
     pages = lambda w: sum(1 for _ in __import__('pypdf').PdfReader(f'{OUT}/pdf/learnkernel-{w}.pdf').pages) if os.path.exists(f'{OUT}/pdf/learnkernel-{w}.pdf') else 0
     dl = ''.join(f'<li><a class="btn" href="pdf/learnkernel-{w}.pdf">{n}</a><span>{pages(w):,} pages, PDF, {size(f"learnkernel-{w}.pdf")}. {d}</span></li>' for w, n, d in (('full', 'The whole book', 'Links work.'), ('short', 'The short version', 'Two pages for each language, one for everything else.'), ('vol1', 'Print, volume 1', 'Black and white, 7 × 10 inches.'), ('vol2', 'Print, volume 2', 'Black and white, 7 × 10 inches.')))
     toc = ''.join(f'<section class="tp"><h2><a href="{us[0].id}.html">{esc(t)}</a></h2>' + (f'<p>{esc(us[0].line or line)}</p>' if us[0].kind == 'opener' else f'<p>{esc(line)}</p>') + '<ol>' + ''.join(f'<li><a href="{u.id}.html">{esc(u.title)}</a></li>' for u in us if u.kind != 'opener') + '</ol></section>' for t, line, us in ps)
-    open(f'{OUT}/index.html', 'w').write(shell('index.html', TITLE, 'A free book for beginners: 19 programming languages from the first program to a finished project, 24 frameworks and 20 fields.', f'<article class="home"><p class="num">The LearnKernel book</p><h1>{TITLE}</h1><p class="lead">Nineteen languages, from your first program to a finished project. Free to read here, download or print.</p><p><a class="btn" href="start-here.html">Start reading</a> <a class="btn plain" href="short.html">Read the short version</a></p><h2 id="download">Download</h2><ul class="dl">{dl}</ul><h2>Contents</h2><div class="tps">{toc}</div></article>'))
+    open(f'{OUT}/index.html', 'w').write(shell('index.html', TITLE, 'A free book for beginners: 19 programming languages from the first program to a finished project, 24 frameworks and 20 fields.', f'<article class="home"><p class="num">The LearnKernel book</p><h1>{TITLE}</h1><p class="lead">Nineteen languages, from your first program to a finished project. Free to read here, download or print.</p><p class="me"><img src="img/author.jpg" alt="{AUTHOR}" width="72" height="72"><span>By <b>{AUTHOR}</b></span></p><p><a class="btn" href="start-here.html">Start reading</a> <a class="btn plain" href="short.html">Read the short version</a></p><h2 id="download">Download</h2><ul class="dl">{dl}</ul><h2>Contents</h2><div class="tps">{toc}</div></article>'))
     shots(); print(f'{OUT}: {len(flat) + 1} web pages')
 
 # ---------- the short edition ----------
@@ -287,7 +294,7 @@ def short():
     groups = list(dict.fromkeys(u.group for u in U)); T = 'The Short Version'; ids = set()
     toc = ''.join(f'<li class="p"><b>{g}</b><ol>' + ''.join(f'<li><a href="#{u.id}">{esc(u.title)}</a></li>' for u in U if u.group == g) + '</ol></li>' for g in groups)
     intro = 'The book, cut down to what you look up. Each language gets the parts you type every day. Everything else gets its purpose, its path and what to skip. The full book explains why.'
-    h = f'<section class="title"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><h1>{TITLE}</h1><p class="sub">{T}</p><p class="vol">{intro}</p></section><section class="toc"><h1>Contents</h1><ol>{toc}</ol></section><div class="start"></div>'
+    h = f'<section class="title"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><h1>{TITLE}</h1><p class="sub">{T}</p><p class="by">{AUTHOR}</p><p class="vol">{intro}</p></section><section class="toc"><h1>Contents</h1><ol>{toc}</ol></section><div class="start"></div>'
     h += ''.join(f'<section class="ch {u.kind}" id="{u.id}"><p class="run">{esc(u.group)}</p><h1>{esc(u.title)}</h1>{re.sub(r"<a [^>]*>(.*?)</a>", r"\1", u.html)}</section>' for u in U)
     shots(); r = weasyprint.HTML(string=f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}: {T}</title></head><body class="short">{h}</body></html>', base_url=f'{OUT}/').render(**css())
     os.makedirs(f'{OUT}/pdf', exist_ok=True); r.write_pdf(f'{OUT}/pdf/learnkernel-short.pdf')
