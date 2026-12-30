@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { parts } from './parts.mjs';
-import { root, read, CHECKED, SURVEY, by, esc, PAGES, LANGS, mark, slug, wide, bar, editor, intro, chips, FRAMEWORKS, logo, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, by, esc, PAGES, LANGS, mark, slug, wide, bar, editor, intro, chips, FRAMEWORKS, logo, dots, credits, modes, page } from './lib.mjs';
 
 const L = LANGS.map(l => { const md = read(`docs/research/languages/${l.id}.md`); return { ...l, ...intro(md), used: +md.match(/^- ([\d.]+)% of respondents/m)[1] }; });
 const nav = rest => `<nav aria-label="Main"><a class="logo" href="index.html">${logo}</a>${rest}${modes}</nav>`;
@@ -46,6 +46,7 @@ ${p.path}${p.ai}${p.courses}${p.history}</main>
     <div class="next">${l.fields.map(n => `<a class="win" href="${PAGES.includes(n) ? `${n}.html` : `index.html#${n}`}">${bar(by[n].name, by[n].color)}${picture(n)}</a>`).join('')}</div>${chips('Made with it', FRAMEWORKS.filter(f => f.lang === l.id))}${chips('The same program in', L.filter(x => x !== l).map(x => LANGS.find(y => y.id === x.id)), '#same')}
     <div class="big">${logo}</div>
   </div>
+  ${credits}
 </footer>`;
   writeFileSync(new URL(`${l.id}.html`, root), page({ file: `${l.id}.html`, title: `${l.name} for beginners: path, history and courses | LearnKernel`, description: `${esc(l.line)} What it is, a path from zero, courses, books, history and what AI gets wrong.`, css: 'field.css', js: 'field.js', made: 'build-lang.mjs', body }));
 }
@@ -85,6 +86,7 @@ ${GROUPS.map(([name, note, ids], i) => `  <section class="sheet ${['paper', 'blu
     <a class="btn" href="index.html#finder">Answer three questions</a>
     <div class="big">${logo}</div>
   </div>
+  ${credits}
 </footer>`;
 writeFileSync(new URL('languages.html', root), page({ file: 'languages.html', title: `Same program, ${L.length} languages | LearnKernel`, description: `One tiny program in ${L.length} programming languages, side by side, with a page for each: path, history, courses and books.`, css: 'field.css', js: [], made: 'build-lang.mjs', body }));
 console.log(`${L.length} language pages and languages.html`);

@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { map } from './map.mjs';
-import { root, read, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, credits, KOFI, modes, page } from './lib.mjs';
 // Fields where nearly every part of the roadmap links to a lesson
 
 // Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
@@ -148,7 +148,9 @@ const html = page({
       <div>
         <h2>Who made this?</h2>
         <p class="name">Moussa Mohamed Sid’Ahmed</p>
-        <p class="lead">LearnKernel is free. No account, no email, no score.</p>
+        <p class="lead">LearnKernel is free. No account, no email, no score. If it helps you, you can support it.</p>
+        <a class="btn plain" href="${KOFI}">Support us on Ko-fi</a>
+        <p class="also">Moussa also made <a href="https://arderica.site/">Arderica</a>, free software for petroleum engineers that opens reservoir models in 3D.</p>
       </div>
       <div class="win photo">${bar('Hello', 'yellow')}<img src="assets/img/moussa.jpg" width="540" height="660" loading="lazy" alt="Moussa Mohamed Sid’Ahmed, in a blue robe with gold embroidery over a white shirt"></div>
     </div>
@@ -157,6 +159,7 @@ const html = page({
 <footer class="sheet ink">
   ${dots}
   <div class="wrap"><p class="last">Pick one.<br>Build something small.</p><a class="btn" href="#finder">Find your path</a><div class="big">${logo}</div></div>
+  ${credits}
 </footer>` });
 writeFileSync(new URL('index.html', root), html);
 console.log(`index.html: ${F.length} fields, ${(html.length / 1024).toFixed(0)} KB`);

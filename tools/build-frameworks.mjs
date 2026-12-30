@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { parts } from './parts.mjs';
-import { root, read, CHECKED, by, esc, LANGS, FRAMES, FRAMEWORKS, mark, slug, wide, bar, editor, intro, chips, logo, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, by, esc, LANGS, FRAMES, FRAMEWORKS, mark, slug, wide, bar, editor, intro, chips, logo, dots, credits, modes, page } from './lib.mjs';
 
 const nav = rest => `<nav aria-label="Main"><a class="logo" href="index.html">${logo}</a>${rest}${modes}</nav>`;
 const W = FRAMEWORKS.map(f => { const md = read(`docs/research/frameworks/${f.id}.md`); return { ...f, ...intro(md), tested: md.match(/^Tested: (.+)$/m)[1] }; });
@@ -51,6 +51,7 @@ ${p.path}${p.ai}${p.courses}${p.history}</main>
     <div class="next">${f.fields.map(n => `<a class="win" href="${n}.html">${bar(by[n].name, by[n].color)}${picture(n)}</a>`).join('')}</div>${chips('Written in', [l])}${chips('Others like it', FRAMES.find(g => g.list.some(x => x.id === f.id)).list.filter(x => x.id !== f.id))}
     <div class="big">${logo}</div>
   </div>
+  ${credits}
 </footer>`;
   writeFileSync(new URL(`${f.id}.html`, root), page({ file: `${f.id}.html`, title: `${f.name} for beginners: path, history and courses | LearnKernel`, description: `${esc(f.line)} What it is, a path from zero, courses, books, history and what AI gets wrong.`, css: 'field.css', js: 'field.js', made: 'build-frameworks.mjs', body }));
 }
@@ -83,6 +84,7 @@ ${FRAMES.map((g, i) => `  <section class="sheet ${['paper', 'blue', 'yellow', 'p
     <a class="btn" href="index.html#finder">Find your field</a>
     <div class="big">${logo}</div>
   </div>
+  ${credits}
 </footer>`;
 writeFileSync(new URL('frameworks.html', root), page({ file: 'frameworks.html', title: `Same list, ${W.length} frameworks | LearnKernel`, description: `One small program in ${W.length} frameworks, side by side, with a page for each: path, history, courses and books.`, css: 'field.css', js: [], made: 'build-frameworks.mjs', body }));
 console.log(`${W.length} framework pages and frameworks.html`);

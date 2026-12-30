@@ -3,7 +3,7 @@
 // Run: node tools/build-field.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
-import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, TOPICS, FRAMEWORKS, chips, mark, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, TOPICS, FRAMEWORKS, chips, mark, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, credits, modes, page } from './lib.mjs';
 
 // A topic that is just the name of a language opens its page
 const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'html-css', CSS: 'html-css', ...Object.fromEntries(PAGES.map(p => [by[p].name, p])) };
@@ -155,6 +155,7 @@ ${own.job ? `  <section class="sheet yellow" id="job">
     <a class="btn" href="index.html#finder">Answer three questions</a>
     <div class="big">${logo}</div>
   </div>
+  ${credits}
 </footer>`;
   const html = page({ file: `${id}.html`, title: `${own.title} | LearnKernel`, description: `${esc(f.what)} The path, the tools, courses, videos and what AI changed.`, css: 'field.css', js: DEEP.includes(id) ? ['field.js', `lab-${id}.js`] : 'field.js', made: 'build-field.mjs', body });
   writeFileSync(new URL(`${id}.html`, root), html);
