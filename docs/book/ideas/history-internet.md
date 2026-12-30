@@ -96,7 +96,7 @@ By 1989 there were 100,000 computers on the internet, and by 1992 a million ([so
 
 ## The web is not the internet
 
-CERN, near Geneva, is a laboratory where thousands of scientists come and go. Their documents were on different computers, in different formats, and when somebody went home, nobody could find anything. In March 1989 Tim Berners-Lee wrote a proposal to fix that ([source](https://home.cern/science/computing/birth-web/short-history-web)).
+CERN, near Geneva, is a laboratory where thousands of scientists come and go. Their documents were on different computers, in different formats, and when somebody went home, nobody could find anything. In March 1989 Tim Berners-Lee wrote a proposal to fix that ([source](https://www.w3.org/History/1989/proposal.html)).
 
 His idea had three parts, and you meet all of them in the HTML lessons: a language for pages, an address for every page, and a rule for asking for one. By the end of 1990 the first web server was running on his desk. A label on it said, in red ink: “This machine is a server. DO NOT POWER IT DOWN!!”
 

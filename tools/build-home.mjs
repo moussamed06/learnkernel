@@ -142,18 +142,6 @@ const html = page({
     </div>
   </section>
 
-  <section class="sheet pink" id="book">
-    ${dots}
-    <div class="wrap maker">
-      <div>
-        <h2>Rather read a book?</h2>
-        <p class="lead">Lessons for all ${LANGS.length} languages, from the first program to a finished project, with exercises and answers. Read it here, download it or print it. It’s free.</p>
-        <a class="btn" href="book/index.html">Open the book</a>
-      </div>
-      <div class="win photo">${bar('The book', 'yellow')}<img src="assets/img/book-cover.jpg" width="721" height="1030" loading="lazy" alt="The book’s cover: Get to the Core of Programming, with five coloured lines that meet in the middle"></div>
-    </div>
-  </section>
-
   <section class="sheet blue" id="who">
     ${dots}
     <div class="wrap maker">

@@ -3,7 +3,7 @@
 Sizes from https://kdp.amazon.com/en_US/help/topic/G201953020 (read 30 December 2026): .125 in bleed, white paper .002252 in a page."""
 import html, os, sys, tempfile
 from build import AUTHOR, ROOT, OUT, TITLE, css, read
-TINT = dict(blue='#2456FF', red='#FF4B26', yellow='#FFC300', green='#00A56A', pink='#FF8FCB', ink='#141414', paper='#F5F5F2')
+TINT = dict(blue='#2456FF', red='#FF4B26', yellow='#FFC300', green='#00A56A', pink='#FF8FCB', ink='#141414', paper='#F5F5F2', label='#141414', ground='#F5F5F2')  # the hardcover swaps label and ground
 STYLE = f'''*{{box-sizing:border-box}} body{{margin:0;font-family:Archivo;color:{TINT['ink']}}}
 .wrap{{position:relative;background:{TINT['paper']};overflow:hidden}} .front,.back,.spine{{position:absolute;top:.125in;height:10in}}
 .front,.back{{width:7in;padding:.7in}} .front svg{{width:2.6in;height:auto;display:block}}
@@ -33,7 +33,7 @@ def lines(left, w, h, kind='front'):
 MARK = {'vol1': ('yellow', '1'), 'vol2': ('red', '2'), 'vol3': ('green', '3'), 'short': ('pink', 'Short')}
 W = 24
 def way(c, pts, w=W, r=46): return f'<path d="{road(pts, r)}" fill="none" stroke="{TINT[c]}" stroke-width="{w}"/>'
-def text(x, y, t, anchor='middle', size=17, turn=0, ink='ink'): return f'<text x="{x:.1f}" y="{y:.1f}" font-family="Archivo" font-weight="700" font-size="{size}" style="font-size:{size}px;fill:{TINT.get(ink, ink)}" text-anchor="{anchor}"{f" transform=\"rotate({turn} {x:.1f} {y:.1f})\"" if turn else ""}>{t}</text>'
+def text(x, y, t, anchor='middle', size=17, turn=0, ink='label'): return f'<text x="{x:.1f}" y="{y:.1f}" font-family="Archivo" font-weight="700" font-size="{size}" style="font-size:{size}px;fill:{TINT.get(ink, ink)}" text-anchor="{anchor}"{f" transform=\"rotate({turn} {x:.1f} {y:.1f})\"" if turn else ""}>{t}</text>'
 def stop(x, y, t='', dx=0, dy=-24, r=9.5):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="#fff" stroke="{TINT["ink"]}" stroke-width="5"/>' + (text(x + dx, y + dy, t, 'start' if dx > 0 else 'end' if dx < 0 else 'middle') if t else '')
 def hub(x, y, w, h): return f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="{min(w, h) / 2}" fill="#fff" stroke="{TINT["ink"]}" stroke-width="9"/>'
@@ -57,8 +57,8 @@ def map3(L, R):
     """Rings around the core. The line goes straight through to the machine."""
     cx, cy = 440, 802; ring = [('red', 'Fields', 292), ('yellow', 'Frameworks', 242), ('blue', 'C++', 192), ('pink', 'Rust', 142), ('green', 'C', 92)]
     g = ''.join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{TINT[c]}" stroke-width="36"/>' + text(cx, cy - r + 6.5, t, size=19, ink='#fff' if c == 'blue' else 'ink') for c, t, r in ring)
-    g += f'<path d="M{L} {cy}H{cx}" stroke="{TINT["paper"]}" stroke-width="{W + 14}"/><path d="M{L} {cy}H{cx}" stroke="{TINT["green"]}" stroke-width="{W}"/>' + ''.join(stop(cx - r, cy) for _, _, r in ring)
-    return g + f'<circle cx="{cx}" cy="{cy}" r="52" fill="#fff" stroke="{TINT["ink"]}" stroke-width="9"/>' + text(cx, cy + 6, 'Assembly', size=17)
+    g += f'<path d="M{L} {cy}H{cx}" stroke="{TINT["ground"]}" stroke-width="{W + 14}"/><path d="M{L} {cy}H{cx}" stroke="{TINT["green"]}" stroke-width="{W}"/>' + ''.join(stop(cx - r, cy) for _, _, r in ring)
+    return g + f'<circle cx="{cx}" cy="{cy}" r="52" fill="#fff" stroke="{TINT["ink"]}" stroke-width="9"/>' + text(cx, cy + 6, 'Assembly', size=17, ink='ink')
 def mapshort(L, R):
     """The express: no bends, and it stops only where it must."""
     ys = [717 + i * W for i in range(5)]; g = ''.join(f'<path d="M{L} {y}H{R}" stroke="{TINT[c]}" stroke-width="{W + .4}"/>' for y, c in zip(ys, ('pink', 'blue', 'red', 'yellow', 'green')))
@@ -86,7 +86,7 @@ def binary(word='LearnKernel'):
     for c, rows, ink in (('blue', 3, '#fff'), ('red', 3, TINT['ink']), ('yellow', 2, TINT['ink'])):
         g += f'<rect x="0" y="{y * row}" width="200" height="{rows * row + .3}" fill="{TINT[c]}"/>'
         g += ''.join(f'<text x="{(i + .5) * step:.2f}" y="{(r + .5) * row + 3.6:.2f}" font-family="Geist Mono" font-weight="700" font-size="10.4" fill="{ink}" style="fill:{ink}" text-anchor="middle">{ord(ch):08b}'.replace(f'{ord(ch):08b}', f'{ord(ch):08b}'[r]) + '</text>' for r in range(y, y + rows) for i, ch in enumerate(word)); y += rows
-    g += ''.join(f'<text x="{(i + .5) * step:.2f}" y="112.5" font-family="Archivo Head" font-weight="850" font-size="18" fill="{TINT["ink"]}" text-anchor="middle">{ch}</text>' for i, ch in enumerate(word))
+    g += ''.join(f'<text x="{(i + .5) * step:.2f}" y="112.5" font-family="Archivo Head" font-weight="850" font-size="18" style="fill:{TINT["label"]}" text-anchor="middle">{ch}</text>' for i, ch in enumerate(word))
     return f'<svg viewBox="0 0 200 120" style="width:2in;height:1.2in;display:block">{g}</svg>'
 
 def draw(kind, pages=0, amazon=False):
@@ -97,7 +97,22 @@ def draw(kind, pages=0, amazon=False):
         k = kind[6:]; w, h, inner = 7, 10, f'<div class="wrap" style="width:7in;height:10in">{picture(k, 0, 700, 1000) if k else lines(0, 700, 1000)}<div style="position:absolute;top:-.125in;left:0">{front(0, name(k) if k and k != "short" else "", *([SUB[k]] if k else []))}</div></div>'
     else:
         s = pages * .002252; w, h = 14.25 + s, 10.25; vol = name(kind); t, ps = BACK[kind]
-        inner = f'<div class="wrap{" amazon" if amazon else ""}" style="width:{w}in;height:{h}in">{picture(kind, 712.5 + s * 100, w * 100, 1025, s * 100)}<div class="back" style="left:.125in"><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}<div class="who"><img src="file://{ROOT}/docs/book/img/author.jpg"><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p>{binary() if amazon else ""}</div><div class="qr">{read("docs/book/img/qr.svg")}<p>Read it free on the web<br><b>learnkernel.site</b></p></div>{"" if amazon else f"<div class=code>{binary()}</div>"}</div><div class="spine" style="left:{7.125 + s * .0}in;width:{s}in;top:0;height:{h}in"><div style="left:{s / 2 + (.13 if s > .5 else .083)}in{"" if s > .5 else ";font-size:12pt"}">{TITLE}<em>{vol}</em><em>LearnKernel</em></div></div>{front(7.125 + s, vol if kind != "short" else "", SUB[kind])}</div>'
+        inner = f'<div class="wrap{" amazon" if amazon else ""}" style="width:{w}in;height:{h}in">{picture(kind, 712.5 + s * 100, w * 100, 1025, s * 100)}<div class="back" style="left:.125in"><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}<div class="who"><img src="file://{ROOT}/docs/book/img/author.jpg"><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p>{binary() if amazon else ""}</div><div class="qr">{read("docs/book/img/qr.svg")}<p>Free learning paths and courses on the web<br><b>learnkernel.site</b></p></div>{"" if amazon else f"<div class=code>{binary()}</div>"}</div><div class="spine" style="left:{7.125 + s * .0}in;width:{s}in;top:0;height:{h}in"><div style="left:{s / 2 + (.13 if s > .5 else .083)}in{"" if s > .5 else ";font-size:12pt"}">{TITLE}<em>{vol}</em><em>LearnKernel</em></div></div>{front(7.125 + s, vol if kind != "short" else "", SUB[kind])}</div>'
     f = f'{tempfile.gettempdir()}/cover-{kind}.pdf' if kind.startswith('front') else f'{ROOT}/print/learnkernel-{kind}-cover-amazon.pdf' if amazon else f'{OUT}/pdf/learnkernel-{kind}-cover.pdf'; k = css(); os.makedirs(os.path.dirname(f), exist_ok=True)
     weasyprint.HTML(string=f'<!doctype html><title>{TITLE}</title><body>{inner}').write_pdf(f, font_config=k['font_config'], stylesheets=k['stylesheets'] + [weasyprint.CSS(string=f'@page{{size:{w}in {h}in;margin:0;@top-left{{content:none}}@top-right{{content:none}}@bottom-left{{content:none}}@bottom-right{{content:none}}}}@page:right{{margin:0;@top-right{{content:none}}@bottom-right{{content:none}}}}@page:left{{margin:0;@top-left{{content:none}}@bottom-left{{content:none}}}}' + STYLE, font_config=k['font_config'])]); return f
+WRAP, HINGE, K = .5906, .3937, 1.1236  # inches; K makes the 7 x 10 design as tall as the board
+def hard(kind, pages):
+    """The hardcover: the same map at night, on Amazon's 8.25 x 11 in case. Boards 5 mm wider and 6 mm taller than the page, spine + 4.8 mm, 15 mm folded inside.
+    https://kdp.amazon.com/en_US/help/topic/GDTKFJPNQCBTMRV6 and the sizes its calculator gives (read 30 December 2026)."""
+    import weasyprint
+    TINT.update(label=TINT['paper'], ground=TINT['ink']); bw, bh, s = 8.25 + .19685, 11 + .23622, pages * .002252 + .18898; w, h = 2 * (WRAP + bw) + s, bh + 2 * WRAP
+    x0 = WRAP + bw + s + HINGE + .09; u = 100 / K; left = x0 * u; t, ps = BACK[kind]; vol = 'The short version' if kind == 'short' else f'Volume {kind[-1]}'
+    g = MAPS[kind](-left + (45 if kind == 'vol1' else -20), 800) + (sign('short', 630, 92) if kind == 'short' else sign(kind, 586, 92)) + (sign(kind, -(HINGE + .09 + s / 2) * u, 925, .85) if s > .9 else '')
+    pic = f'<svg class="map" viewBox="{-left} {-WRAP * u} {w * u} {h * u}" style="width:{w}in;height:{h}in">{g}</svg>'
+    fr = front(0, vol if kind != 'short' else '', SUB[kind]).replace(read('assets/logo/logo-on-light.svg'), read('assets/logo/logo-on-dark.svg'))
+    inner = f'<div class="wrap amazon" style="width:{w}in;height:{h}in">{pic}<div class="big" style="left:{WRAP + .09}in"><div class="back" style="left:0"><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}<div class="who"><img src="file://{ROOT}/docs/book/img/author.jpg"><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p>{binary()}</div><div class="qr"><div class="tile">{read("docs/book/img/qr.svg")}</div><p>Free learning paths and courses on the web<br><b>learnkernel.site</b></p></div></div></div><div class="spine" style="left:{WRAP + bw}in;width:{s}in;top:{WRAP}in;height:{bh}in"><div style="left:{s / 2 + (.145 if s > .5 else .09)}in;font-size:{19 if s > .5 else 13}pt">{TITLE}<em>{vol}</em><em>LearnKernel</em></div></div><div class="big" style="left:{x0}in">{fr}</div></div>'
+    night = f'.wrap{{background:{TINT["ink"]};color:{TINT["paper"]}}} .big{{position:absolute;top:{WRAP}in;width:7in;height:10in;transform:scale({K});transform-origin:0 0}} .big .front,.big .back{{top:0}} .who img{{border-color:{TINT["paper"]}}} .tile{{background:#fff;padding:.05in;width:1.05in;height:1.05in;border-radius:4pt}} .tile svg{{width:.95in!important;height:.95in!important}}'
+    k = css(); f = f'{ROOT}/print/learnkernel-{kind}-hardcover-cover.pdf'; off = lambda *p: ''.join(f'@{x}{{content:none}}' for x in p)
+    page = f'@page{{size:{w}in {h}in;margin:0;{off("top-left", "top-right", "bottom-left", "bottom-right")}}}@page:right{{margin:0;{off("top-right", "bottom-right")}}}@page:left{{margin:0;{off("top-left", "bottom-left")}}}'
+    weasyprint.HTML(string=f'<!doctype html><title>{TITLE}</title><body>{inner}').write_pdf(f, font_config=k['font_config'], stylesheets=k['stylesheets'] + [weasyprint.CSS(string=page + STYLE + night, font_config=k['font_config'])]); return f
 if __name__ == '__main__': print(draw(sys.argv[1], int((sys.argv + [0])[2]), 'amazon' in sys.argv))
