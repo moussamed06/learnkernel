@@ -1,0 +1,502 @@
+[
+[
+"The idea",
+"what is blockchain"
+],
+[
+"The idea",
+"blockchain structure"
+],
+[
+"The idea",
+"decentralization"
+],
+[
+"The idea",
+"decentralization vs trust"
+],
+[
+"The idea",
+"why it matters"
+],
+[
+"The idea",
+"basic blockchain operations"
+],
+[
+"What it's for",
+"applications and uses"
+],
+[
+"What it's for",
+"applicability"
+],
+[
+"What it's for",
+"payments"
+],
+[
+"What it's for",
+"insurance"
+],
+[
+"What it's for",
+"DeFi"
+],
+[
+"What it's for",
+"DAOs"
+],
+[
+"What it's for",
+"NFTs"
+],
+[
+"What it's for",
+"cryptocurrencies"
+],
+[
+"How it holds together",
+"cryptography"
+],
+[
+"How it holds together",
+"consensus protocols"
+],
+[
+"How it holds together",
+"mining and incentive models"
+],
+[
+"How it holds together",
+"blockchain forking"
+],
+[
+"How it holds together",
+"storage"
+],
+[
+"Wallets",
+"cryptowallets, crypto wallets"
+],
+[
+"Wallets",
+"crypto faucets"
+],
+[
+"Solidity",
+"smart contracts"
+],
+[
+"Solidity",
+"Solidity"
+],
+[
+"Solidity",
+"IDEs"
+],
+[
+"Solidity",
+"ERC tokens"
+],
+[
+"Git",
+"version control systems"
+],
+[
+"Git",
+"Git"
+],
+[
+"Git",
+"repo hosting services: GitHub, GitLab, Bitbucket"
+],
+[
+"Ethereum",
+"Ethereum"
+],
+[
+"Ethereum",
+"EVM-based blockchains"
+],
+[
+"Ethereum",
+"on-chain scaling"
+],
+[
+"Contract tools",
+"smart contract frameworks"
+],
+[
+"Contract tools",
+"Foundry"
+],
+[
+"Contract tools",
+"Hardhat"
+],
+[
+"Contract tools",
+"deployment"
+],
+[
+"Old contract tools",
+"Truffle"
+],
+[
+"Old contract tools",
+"Brownie"
+],
+[
+"Old contract tools",
+"web3.js"
+],
+[
+"Testing",
+"unit tests"
+],
+[
+"Testing",
+"integration tests"
+],
+[
+"Testing",
+"code coverage"
+],
+[
+"Testing",
+"testing practices"
+],
+[
+"Security",
+"common threat vectors"
+],
+[
+"Security",
+"source of randomness attacks"
+],
+[
+"Security",
+"fuzz testing and static analysis"
+],
+[
+"Security",
+"Slither"
+],
+[
+"Security",
+"Echidna"
+],
+[
+"Security",
+"OpenZeppelin"
+],
+[
+"Security",
+"management platforms"
+],
+[
+"Old security tools",
+"Manticore"
+],
+[
+"Old security tools",
+"MythX"
+],
+[
+"The app around the contract",
+"dApps, decentralized applications"
+],
+[
+"The app around the contract",
+"JavaScript"
+],
+[
+"The app around the contract",
+"React"
+],
+[
+"The app around the contract",
+"client libraries"
+],
+[
+"The app around the contract",
+"ethers.js"
+],
+[
+"The app around the contract",
+"architecture"
+],
+[
+"The app around the contract",
+"maintenance"
+],
+[
+"Other frontends and languages",
+"supporting languages: Python, Go"
+],
+[
+"Other frontends and languages",
+"frontend frameworks: Vue, Angular"
+],
+[
+"Talking to a node",
+"node as a service"
+],
+[
+"Talking to a node",
+"Alchemy"
+],
+[
+"Talking to a node",
+"Infura"
+],
+[
+"Talking to a node",
+"Quicknode"
+],
+[
+"Talking to a node",
+"Moralis"
+],
+[
+"Talking to a node",
+"client nodes: Geth, Besu, Nethermind"
+],
+[
+"Outside data",
+"oracles"
+],
+[
+"Outside data",
+"oracle networks"
+],
+[
+"Outside data",
+"Chainlink"
+],
+[
+"Outside data",
+"hybrid smart contracts"
+],
+[
+"Outside data",
+"decentralized storage"
+],
+[
+"Running it",
+"monitoring"
+],
+[
+"Running it",
+"upgrades"
+],
+[
+"Running it",
+"building for scale"
+],
+[
+"Layer 2",
+"L2 blockchains"
+],
+[
+"Layer 2",
+"Arbitrum"
+],
+[
+"Layer 2",
+"optimistic rollups and fraud proofs"
+],
+[
+"Layer 2",
+"zk rollups and zero knowledge proof"
+],
+[
+"Layer 2",
+"validium"
+],
+[
+"Older scaling ideas",
+"state and payment channels"
+],
+[
+"Older scaling ideas",
+"plasma"
+],
+[
+"Older scaling ideas",
+"sidechains"
+],
+[
+"Older scaling ideas",
+"Ethereum 2.0"
+],
+[
+"Other EVM chains",
+"Polygon"
+],
+[
+"Other EVM chains",
+"Binance Smart Chain"
+],
+[
+"Other EVM chains",
+"Gnosis Chain"
+],
+[
+"Other EVM chains",
+"Avalanche"
+],
+[
+"Other EVM chains",
+"Fantom"
+],
+[
+"Other EVM chains",
+"Moonbeam / Moonriver"
+],
+[
+"Chains with their own language",
+"Solana"
+],
+[
+"Chains with their own language",
+"Rust"
+],
+[
+"Chains with their own language",
+"TON"
+],
+[
+"Chains with their own language",
+"TVM-based chains"
+],
+[
+"Chains with their own language",
+"Everscale"
+],
+[
+"Chains with their own language",
+"Gosh"
+],
+[
+"Chains with their own language",
+"Venom"
+],
+[
+"Chains with their own language",
+"Vyper"
+],
+[
+"Chains with their own language",
+"Substrate"
+],
+[
+"Chains with their own language",
+"blockchain interoperability"
+],
+[
+"Huobi Eco Chain",
+"Huobi Eco Chain"
+],
+[
+"Reentrancy and access control",
+"reentrancy"
+],
+[
+"Reentrancy and access control",
+"access control"
+],
+[
+"Reentrancy and access control",
+"checks before effects"
+],
+[
+"Gas",
+"gas limits"
+],
+[
+"Gas",
+"storage costs"
+],
+[
+"Gas",
+"reading a gas report"
+],
+[
+"Safe keys",
+"hardware wallets"
+],
+[
+"Safe keys",
+"multisig"
+],
+[
+"Safe keys",
+"test keys only while learning"
+],
+[
+"viem",
+"viem"
+],
+[
+"viem",
+"wagmi"
+],
+[
+"viem",
+"typed contracts"
+],
+[
+"Smart accounts",
+"account abstraction"
+],
+[
+"Smart accounts",
+"ERC-4337"
+],
+[
+"Smart accounts",
+"EIP-7702"
+],
+[
+"Invariant tests",
+"invariants"
+],
+[
+"Invariant tests",
+"handlers"
+],
+[
+"Invariant tests",
+"fork tests"
+],
+[
+"Reading the chain",
+"events"
+],
+[
+"Reading the chain",
+"block explorers"
+],
+[
+"Reading the chain",
+"indexers"
+],
+[
+"Transaction order",
+"MEV"
+],
+[
+"Transaction order",
+"sandwich attacks"
+],
+[
+"The law",
+"token rules"
+],
+[
+"The law",
+"MiCA in the EU"
+]
+]

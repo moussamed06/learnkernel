@@ -1,0 +1,599 @@
+{
+ "id": "vibe-coding",
+ "topics": [
+  {
+   "part": "What this is",
+   "topic": "vibe coding",
+   "url": "https://cloud.google.com/discover/what-is-vibe-coding"
+  },
+  {
+   "part": "What this is",
+   "topic": "coding agents",
+   "url": "https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/"
+  },
+  {
+   "part": "What this is",
+   "topic": "the agentic loop",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop"
+  },
+  {
+   "part": "What this is",
+   "topic": "common use cases",
+   "url": "https://code.claude.com/docs/en/overview#what-you-can-do"
+  },
+  {
+   "part": "Setting up",
+   "topic": "Claude CLI",
+   "url": "https://code.claude.com/docs/en/quickstart"
+  },
+  {
+   "part": "Setting up",
+   "topic": "desktop app",
+   "url": "https://code.claude.com/docs/en/desktop-quickstart"
+  },
+  {
+   "part": "Setting up",
+   "topic": "editor extensions",
+   "url": "https://code.claude.com/docs/en/vs-code"
+  },
+  {
+   "part": "Setting up",
+   "topic": "community tools",
+   "url": "https://github.com/hesreallyhim/awesome-claude-code"
+  },
+  {
+   "part": "Setting up",
+   "topic": "subscription or API usage, and the difference",
+   "url": "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-or-max-plan"
+  },
+  {
+   "part": "Setting up",
+   "topic": "Claude pricing",
+   "url": "https://claude.com/pricing"
+  },
+  {
+   "part": "Starting it",
+   "topic": "`claude`",
+   "url": "https://code.claude.com/docs/en/quickstart"
+  },
+  {
+   "part": "Starting it",
+   "topic": "`claude \"query\"`",
+   "url": "https://code.claude.com/docs/en/cli-reference#cli-commands"
+  },
+  {
+   "part": "Starting it",
+   "topic": "`claude -p` (one answer, then exit)",
+   "url": "https://code.claude.com/docs/en/headless#basic-usage"
+  },
+  {
+   "part": "Starting it",
+   "topic": "`claude -c` (continue)",
+   "url": "https://code.claude.com/docs/en/sessions#resume-a-session"
+  },
+  {
+   "part": "Starting it",
+   "topic": "`claude -r` (resume)",
+   "url": "https://code.claude.com/docs/en/sessions#resume-a-session"
+  },
+  {
+   "part": "Starting it",
+   "topic": "`claude --add-dir`",
+   "url": "https://code.claude.com/docs/en/cli-reference#cli-flags"
+  },
+  {
+   "part": "Keys",
+   "topic": "Ctrl+C",
+   "url": "https://code.claude.com/docs/en/interactive-mode#general-controls"
+  },
+  {
+   "part": "Keys",
+   "topic": "Ctrl+R",
+   "url": "https://code.claude.com/docs/en/interactive-mode#reverse-search-with-ctrl%2Br"
+  },
+  {
+   "part": "Keys",
+   "topic": "Esc",
+   "url": "https://code.claude.com/docs/en/interactive-mode#general-controls"
+  },
+  {
+   "part": "Keys",
+   "topic": "Esc + Esc",
+   "url": "https://code.claude.com/docs/en/checkpointing"
+  },
+  {
+   "part": "Keys",
+   "topic": "Shift+Tab",
+   "url": "https://code.claude.com/docs/en/permission-modes#switch-permission-modes"
+  },
+  {
+   "part": "Keys",
+   "topic": "shortcuts and prefixes: `/`, `!`, `@`, `\\`",
+   "url": "https://code.claude.com/docs/en/interactive-mode#quick-commands"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/help`",
+   "url": "https://code.claude.com/docs/en/commands"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/usage`",
+   "url": "https://code.claude.com/docs/en/costs#using-the-%2Fusage-command"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/cost`",
+   "url": "https://code.claude.com/docs/en/commands#all-commands"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/clear`",
+   "url": "https://code.claude.com/docs/en/commands#all-commands"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/exit`",
+   "url": "https://code.claude.com/docs/en/commands#all-commands"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/export`",
+   "url": "https://code.claude.com/docs/en/sessions#export-and-locate-session-data"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/status`",
+   "url": "https://code.claude.com/docs/en/commands#all-commands"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/doctor`",
+   "url": "https://code.claude.com/docs/en/skills#check-your-setup-with-%2Fdoctor"
+  },
+  {
+   "part": "Everyday commands",
+   "topic": "`/init`",
+   "url": "https://code.claude.com/docs/en/memory#set-up-a-project-claude-md"
+  },
+  {
+   "part": "Plan first",
+   "topic": "plan mode",
+   "url": "https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode"
+  },
+  {
+   "part": "Plan first",
+   "topic": "`/plan`",
+   "url": "https://code.claude.com/docs/en/permission-modes#analyze-before-you-edit-with-plan-mode"
+  },
+  {
+   "part": "Plan first",
+   "topic": "the Claude workflow",
+   "url": "https://www.cs.umd.edu/class/fall2026/cmsc389A/ClaudeCode.html"
+  },
+  {
+   "part": "Plan first",
+   "topic": "permission modes",
+   "url": "https://code.claude.com/docs/en/permission-modes#available-modes"
+  },
+  {
+   "part": "Plan first",
+   "topic": "`/permissions`",
+   "url": "https://code.claude.com/docs/en/permissions#manage-permissions"
+  },
+  {
+   "part": "Sessions",
+   "topic": "manage sessions",
+   "url": "https://code.claude.com/docs/en/sessions"
+  },
+  {
+   "part": "Sessions",
+   "topic": "resume",
+   "url": "https://code.claude.com/docs/en/sessions#resume-a-session"
+  },
+  {
+   "part": "Sessions",
+   "topic": "rewind",
+   "url": "https://code.claude.com/docs/en/checkpointing"
+  },
+  {
+   "part": "Sessions",
+   "topic": "`/rewind`",
+   "url": "https://code.claude.com/docs/en/checkpointing#rewind-and-summarize"
+  },
+  {
+   "part": "Context",
+   "topic": "context",
+   "url": "https://code.claude.com/docs/en/context-window"
+  },
+  {
+   "part": "Context",
+   "topic": "`/context`",
+   "url": "https://code.claude.com/docs/en/context-window#check-your-own-session"
+  },
+  {
+   "part": "Context",
+   "topic": "`/compact`",
+   "url": "https://code.claude.com/docs/en/context-window#what-survives-compaction"
+  },
+  {
+   "part": "Context",
+   "topic": "`/clear`",
+   "url": "https://code.claude.com/docs/en/sessions#manage-context-within-a-session"
+  },
+  {
+   "part": "Context",
+   "topic": "`/memory`",
+   "url": "https://code.claude.com/docs/en/memory#view-and-edit-with-%2Fmemory"
+  },
+  {
+   "part": "Context",
+   "topic": "careful with extensions",
+   "url": "https://code.claude.com/docs/en/features-overview#understand-context-costs"
+  },
+  {
+   "part": "Context",
+   "topic": "subagents and hooks to keep it small",
+   "url": "https://code.claude.com/docs/en/costs#reduce-token-usage"
+  },
+  {
+   "part": "CLAUDE.md",
+   "topic": "how to structure it",
+   "url": "https://code.claude.com/docs/en/memory#write-effective-instructions"
+  },
+  {
+   "part": "CLAUDE.md",
+   "topic": "locations",
+   "url": "https://code.claude.com/docs/en/memory#choose-where-to-put-claude-md-files"
+  },
+  {
+   "part": "Models",
+   "topic": "when to use Opus, Sonnet or Haiku",
+   "url": "https://code.claude.com/docs/en/costs#choose-the-right-model"
+  },
+  {
+   "part": "Models",
+   "topic": "`/model`",
+   "url": "https://code.claude.com/docs/en/model-config#setting-your-model"
+  },
+  {
+   "part": "Models",
+   "topic": "model configuration",
+   "url": "https://code.claude.com/docs/en/model-config"
+  },
+  {
+   "part": "Models",
+   "topic": "Opusplan",
+   "url": "https://code.claude.com/docs/en/model-config#opusplan-model-setting"
+  },
+  {
+   "part": "Models",
+   "topic": "thinking modes and effort",
+   "url": "https://code.claude.com/docs/en/model-config#effort-and-thinking"
+  },
+  {
+   "part": "Models",
+   "topic": "`/config`",
+   "url": "https://code.claude.com/docs/en/settings#use-the-%2Fconfig-menu"
+  },
+  {
+   "part": "Skills",
+   "topic": "creating skills",
+   "url": "https://code.claude.com/docs/en/skills#getting-started"
+  },
+  {
+   "part": "Skills",
+   "topic": "skill best practices",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
+  },
+  {
+   "part": "Subagents",
+   "topic": "creating subagents",
+   "url": "https://code.claude.com/docs/en/sub-agents#quickstart-create-your-first-subagent"
+  },
+  {
+   "part": "Subagents",
+   "topic": "`/agents`",
+   "url": "https://code.claude.com/docs/en/sub-agents"
+  },
+  {
+   "part": "Hooks",
+   "topic": "hook events and matchers",
+   "url": "https://code.claude.com/docs/en/hooks#matcher-patterns"
+  },
+  {
+   "part": "Hooks",
+   "topic": "hook types",
+   "url": "https://code.claude.com/docs/en/hooks#hook-handler-fields"
+  },
+  {
+   "part": "Hooks",
+   "topic": "inputs and outputs",
+   "url": "https://code.claude.com/docs/en/hooks#hook-input-and-output"
+  },
+  {
+   "part": "Hooks",
+   "topic": "`/hooks`",
+   "url": "https://code.claude.com/docs/en/hooks#the-%2Fhooks-menu"
+  },
+  {
+   "part": "Hooks",
+   "topic": "SessionStart",
+   "url": "https://code.claude.com/docs/en/hooks#sessionstart"
+  },
+  {
+   "part": "Hooks",
+   "topic": "SessionEnd",
+   "url": "https://code.claude.com/docs/en/hooks#sessionend"
+  },
+  {
+   "part": "Hooks",
+   "topic": "PreToolUse",
+   "url": "https://code.claude.com/docs/en/hooks#pretooluse"
+  },
+  {
+   "part": "Hooks",
+   "topic": "PostToolUse",
+   "url": "https://code.claude.com/docs/en/hooks#posttooluse"
+  },
+  {
+   "part": "Hooks",
+   "topic": "UserPromptSubmit",
+   "url": "https://code.claude.com/docs/en/hooks#userpromptsubmit"
+  },
+  {
+   "part": "Hooks",
+   "topic": "Stop",
+   "url": "https://code.claude.com/docs/en/hooks#stop"
+  },
+  {
+   "part": "MCP",
+   "topic": "tools",
+   "url": "https://code.claude.com/docs/en/how-claude-code-works#tools"
+  },
+  {
+   "part": "MCP",
+   "topic": "connecting tools with MCP",
+   "url": "https://code.claude.com/docs/en/mcp-quickstart"
+  },
+  {
+   "part": "MCP",
+   "topic": "`/mcp`",
+   "url": "https://code.claude.com/docs/en/mcp#managing-your-servers"
+  },
+  {
+   "part": "Plugins",
+   "topic": "using plugins",
+   "url": "https://code.claude.com/docs/en/plugins/install"
+  },
+  {
+   "part": "Plugins",
+   "topic": "code intelligence",
+   "url": "https://code.claude.com/docs/en/plugins/code-intelligence"
+  },
+  {
+   "part": "Make it yours",
+   "topic": "status line",
+   "url": "https://code.claude.com/docs/en/statusline"
+  },
+  {
+   "part": "Make it yours",
+   "topic": "output styles",
+   "url": "https://code.claude.com/docs/en/output-styles"
+  },
+  {
+   "part": "Make it yours",
+   "topic": "usage best practices",
+   "url": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+   "part": "Automate",
+   "topic": "headless mode",
+   "url": "https://code.claude.com/docs/en/headless"
+  },
+  {
+   "part": "Automate",
+   "topic": "prompt caching",
+   "url": "https://code.claude.com/docs/en/prompt-caching"
+  },
+  {
+   "part": "Many at once",
+   "topic": "git worktrees",
+   "url": "https://code.claude.com/docs/en/worktrees"
+  },
+  {
+   "part": "Many at once",
+   "topic": "agent teams",
+   "url": "https://code.claude.com/docs/en/agent-teams"
+  },
+  {
+   "part": "Many at once",
+   "topic": "scaling Claude",
+   "url": "https://code.claude.com/docs/en/agents"
+  },
+  {
+   "part": "Security",
+   "topic": "security best practices",
+   "url": "https://code.claude.com/docs/en/security#security-best-practices"
+  },
+  {
+   "part": "Tests as the check",
+   "topic": "tests",
+   "url": "https://code.claude.com/docs/en/common-workflows#work-with-tests"
+  },
+  {
+   "part": "Tests as the check",
+   "topic": "screenshots",
+   "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run"
+  },
+  {
+   "part": "Tests as the check",
+   "topic": "a command to run",
+   "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run"
+  },
+  {
+   "part": "Reading the diff",
+   "topic": "diffs",
+   "url": "https://code.claude.com/docs/en/interactive-mode#review-changes-with-%2Fdiff"
+  },
+  {
+   "part": "Reading the diff",
+   "topic": "`/code-review`",
+   "url": "https://code.claude.com/docs/en/code-review-local"
+  },
+  {
+   "part": "Reading the diff",
+   "topic": "small commits",
+   "url": "https://google.github.io/eng-practices/review/developer/small-cls.html"
+  },
+  {
+   "part": "Sandboxing",
+   "topic": "sandboxed Bash",
+   "url": "https://code.claude.com/docs/en/sandboxing"
+  },
+  {
+   "part": "Sandboxing",
+   "topic": "dev containers",
+   "url": "https://code.claude.com/docs/en/devcontainer"
+  },
+  {
+   "part": "Auto mode",
+   "topic": "auto mode",
+   "url": "https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode"
+  },
+  {
+   "part": "Auto mode",
+   "topic": "permission rules",
+   "url": "https://code.claude.com/docs/en/permissions#permission-rule-syntax"
+  },
+  {
+   "part": "Beyond the terminal",
+   "topic": "cloud sessions",
+   "url": "https://code.claude.com/docs/en/web-quickstart"
+  },
+  {
+   "part": "Beyond the terminal",
+   "topic": "mobile",
+   "url": "https://code.claude.com/docs/en/mobile"
+  },
+  {
+   "part": "Beyond the terminal",
+   "topic": "scheduled tasks",
+   "url": "https://code.claude.com/docs/en/scheduled-tasks#compare-scheduling-options"
+  },
+  {
+   "part": "Beyond the terminal",
+   "topic": "`/goal`",
+   "url": "https://code.claude.com/docs/en/goal"
+  },
+  {
+   "part": "Beyond the terminal",
+   "topic": "`/loop`",
+   "url": "https://code.claude.com/docs/en/scheduled-tasks#run-a-prompt-repeatedly-with-%2Floop"
+  },
+  {
+   "part": "GitHub Actions",
+   "topic": "pull request help",
+   "url": "https://code.claude.com/docs/en/github-actions"
+  },
+  {
+   "part": "GitHub Actions",
+   "topic": "issues to pull requests",
+   "url": "https://code.claude.com/docs/en/github-actions#respond-to-%40claude-mentions"
+  },
+  {
+   "part": "AGENTS.md",
+   "topic": "AGENTS.md",
+   "url": "https://code.claude.com/docs/en/memory#agents-md"
+  },
+  {
+   "part": "AGENTS.md",
+   "topic": "memory files",
+   "url": "https://code.claude.com/docs/en/memory#claude-md-vs-auto-memory"
+  },
+  {
+   "part": "Plugin trust",
+   "topic": "who made it",
+   "url": "https://code.claude.com/docs/en/plugins/security#review-a-plugin-before-you-install"
+  },
+  {
+   "part": "Plugin trust",
+   "topic": "what it can do",
+   "url": "https://code.claude.com/docs/en/plugins/security#understand-what-a-plugin-can-do"
+  }
+ ],
+ "missing": [
+  {
+   "part": "Terminal first steps",
+   "ring": 3,
+   "verdict": "Learn",
+   "why": "Open a terminal and run your first command",
+   "topics": "opening a terminal; pasting a command; moving between folders",
+   "url": "https://code.claude.com/docs/en/terminal-guide",
+   "evidence": "Terminal guide for new users"
+  },
+  {
+   "part": "Asking clearly",
+   "ring": 3,
+   "verdict": "Learn",
+   "why": "Vague requests get the wrong thing built",
+   "topics": "a specific prompt; saying what done means; asking questions first",
+   "url": "https://code.claude.com/docs/en/best-practices#write-a-specific-prompt",
+   "evidence": "Write a specific prompt"
+  },
+  {
+   "part": "Git basics",
+   "ring": 2,
+   "verdict": "Learn",
+   "why": "Rewind does not catch everything, Git does",
+   "topics": "commit; branch; undo; GitHub",
+   "url": "https://code.claude.com/docs/en/checkpointing",
+   "evidence": "Not a replacement for version control"
+  },
+  {
+   "part": "Fixing errors",
+   "ring": 2,
+   "verdict": "Learn",
+   "why": "Something will break, so learn to report it",
+   "topics": "paste the error; steps to repeat it; root cause",
+   "url": "https://code.claude.com/docs/en/common-workflows#fix-bugs-efficiently",
+   "evidence": "Share the error with Claude"
+  },
+  {
+   "part": "Putting it online",
+   "ring": 1,
+   "verdict": "Learn",
+   "why": "Others can only use it once it is published",
+   "topics": "hosting; deploy; public address",
+   "url": "https://docs.github.com/en/pages/quickstart",
+   "evidence": "GitHub Pages"
+  },
+  {
+   "part": "Prompt injection",
+   "ring": 1,
+   "verdict": "Learn",
+   "why": "Text the agent reads can try to steer it",
+   "topics": "untrusted files and pages; checking commands before approval",
+   "url": "https://code.claude.com/docs/en/security#protect-against-prompt-injection",
+   "evidence": "attempts to override or manipulate an AI"
+  },
+  {
+   "part": "Secrets and logins",
+   "ring": 0,
+   "verdict": "Learn",
+   "why": "Leaked keys cost money and expose people",
+   "topics": "API keys; environment variables; keeping secrets out of Git",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+   "evidence": "Secrets Management"
+  },
+  {
+   "part": "Dynamic workflows",
+   "ring": 0,
+   "verdict": "Later",
+   "why": "Many agents run from one script, at higher cost",
+   "topics": "workflows; ultracode",
+   "url": "https://code.claude.com/docs/en/workflows",
+   "evidence": "orchestrate many subagents from a script"
+  }
+ ]
+}

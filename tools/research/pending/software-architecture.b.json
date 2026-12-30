@@ -1,0 +1,399 @@
+{
+ "id": "software-architecture",
+ "libs": [
+  {
+   "repo": "mermaid-js/mermaid",
+   "why": "Diagrams written as text"
+  },
+  {
+   "repo": "plantuml/plantuml",
+   "why": "Older text diagram tool, strong at UML"
+  },
+  {
+   "repo": "structurizr/structurizr",
+   "why": "C4 diagrams from one model, by C4's author"
+  },
+  {
+   "repo": "excalidraw/excalidraw",
+   "why": "Quick hand-drawn style whiteboard sketches"
+  },
+  {
+   "repo": "TNG/ArchUnit",
+   "why": "Tests that enforce design rules in Java"
+  },
+  {
+   "repo": "sverweij/dependency-cruiser",
+   "why": "Checks which JavaScript modules may import which"
+  },
+  {
+   "repo": "import-linter/import-linter",
+   "why": "The same kind of import rules for Python"
+  },
+  {
+   "repo": "spring-projects/spring-boot",
+   "why": "A widely used Java framework"
+  },
+  {
+   "repo": "nestjs/nest",
+   "why": "Structured backend framework in TypeScript"
+  },
+  {
+   "repo": "redis/redis",
+   "why": "The usual cache"
+  },
+  {
+   "repo": "apache/kafka",
+   "why": "Event streaming between services"
+  },
+  {
+   "repo": "open-telemetry/opentelemetry-collector",
+   "why": "Collects logs, metrics and traces"
+  },
+  {
+   "repo": "grafana/k6",
+   "why": "Load tests written as scripts"
+  }
+ ],
+ "repos": [
+  {
+   "repo": "donnemartin/system-design-primer",
+   "why": "Broad free syllabus for system design"
+  },
+  {
+   "repo": "karanpratapsingh/system-design",
+   "why": "A full written course"
+  },
+  {
+   "repo": "mehdihadeli/awesome-software-architecture",
+   "why": "Sorted list of articles and talks"
+  },
+  {
+   "repo": "DovAmir/awesome-design-patterns",
+   "why": "Directory of patterns by topic"
+  },
+  {
+   "repo": "iluwatar/java-design-patterns",
+   "why": "Runnable examples of many patterns"
+  },
+  {
+   "repo": "kgrzybek/modular-monolith-with-ddd",
+   "why": "A worked modular monolith, last push 2024"
+  },
+  {
+   "repo": "ardalis/CleanArchitecture",
+   "why": "Starter showing dependencies pointing inward, in .NET"
+  },
+  {
+   "repo": "dotnet/eShop",
+   "why": "Microsoft sample shop split into services"
+  },
+  {
+   "repo": "GoogleCloudPlatform/microservices-demo",
+   "why": "Sample microservices shop you can deploy"
+  },
+  {
+   "repo": "ddd-crew/ddd-starter-modelling-process",
+   "why": "Step by step way to find boundaries"
+  }
+ ],
+ "free": [
+  {
+   "name": "Software Architecture (CSSE6400), University of Queensland",
+   "url": "https://csse6400.uqcloud.net/",
+   "why": "University course for people who can already code"
+  },
+  {
+   "name": "Software Construction (6.102), MIT",
+   "url": "https://web.mit.edu/6.102/www/sp26/",
+   "why": "Design good code before designing big systems"
+  },
+  {
+   "name": "Software Architecture Monday, Mark Richards",
+   "url": "https://www.developertoarchitect.com/lessons/",
+   "why": "Short free video lessons on one idea each"
+  },
+  {
+   "name": "Design Patterns, Refactoring.Guru",
+   "url": "https://refactoring.guru/design-patterns",
+   "why": "Pictures and examples of common patterns"
+  },
+  {
+   "name": "Azure Well-Architected learning path, Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/training/paths/azure-well-architected-framework/",
+   "why": "Quality goals taught with Azure examples"
+  },
+  {
+   "name": "Threat Modeling Security Fundamentals, Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/training/paths/tm-threat-modeling-fundamentals/",
+   "why": "Find security holes while still drawing"
+  },
+  {
+   "name": "System Design in a Hurry, Hello Interview",
+   "url": "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction",
+   "why": "Short overview aimed at interviews"
+  },
+  {
+   "name": "Distributed Systems (6.5840), MIT",
+   "url": "https://pdos.csail.mit.edu/6.824/schedule.html",
+   "why": "Hard course for later, with labs"
+  }
+ ],
+ "paid": [
+  {
+   "name": "Software Architecture: Principles and Practices eLearning, CMU SEI",
+   "url": "https://www.sei.cmu.edu/training/software-architecture-principles-practices-elearning",
+   "why": "Formal course from a long standing research institute",
+   "price": "$500",
+   "price_url": "https://www.sei.cmu.edu/training/software-architecture-principles-practices-elearning",
+   "price_evidence": "eLearning $500"
+  },
+  {
+   "name": "Software Design and Architecture Specialization, University of Alberta",
+   "url": "https://www.coursera.org/specializations/software-design-architecture",
+   "why": "Structured path from object design to architecture",
+   "price": "Coursera Plus, $199/year sale price seen",
+   "price_url": "https://www.coursera.org/specializations/software-design-architecture",
+   "price_evidence": "Coursera Plus for $199 USD/year"
+  },
+  {
+   "name": "Modular Monolith Architecture, Milan Jovanovic",
+   "url": "https://www.milanjovanovic.tech/modular-monolith-architecture",
+   "why": "Hands-on build for .NET developers",
+   "price": "$297 list, $148.50 holiday sale to December 31",
+   "price_url": "https://www.milanjovanovic.tech/modular-monolith-architecture",
+   "price_evidence": "$148.50 $297"
+  },
+  {
+   "name": "Hello Interview Premium",
+   "url": "https://www.hellointerview.com/pricing",
+   "why": "System design interview practice",
+   "price": "$47 for 1 month, shown reduced from $59",
+   "price_url": "https://www.hellointerview.com/pricing",
+   "price_evidence": "1 Month Access $ 47 $ 59"
+  }
+ ],
+ "books": [
+  {
+   "name": "Architecture Patterns with Python, Harry Percival and Bob Gregory",
+   "url": "https://www.cosmicpython.com/book/preface.html",
+   "why": "Grows one small app into clean layers",
+   "free": true
+  },
+  {
+   "name": "Fundamentals of Software Architecture 2nd Edition, Mark Richards and Neal Ford",
+   "url": "https://developertoarchitect.com/books.html",
+   "why": "The usual first full book on the job",
+   "free": false
+  },
+  {
+   "name": "Software Architecture for Developers, Simon Brown",
+   "url": "https://leanpub.com/software-architecture-for-developers",
+   "why": "Short and practical, from the C4 author",
+   "free": false
+  },
+  {
+   "name": "Software Engineering at Google, Winters, Manshreck and Wright",
+   "url": "https://abseil.io/resources/swe-book",
+   "why": "How one large company keeps code maintainable",
+   "free": true
+  },
+  {
+   "name": "Designing Data-Intensive Applications, Martin Kleppmann",
+   "url": "https://dataintensive.net/",
+   "why": "The deep book on data, read it later",
+   "free": false
+  }
+ ],
+ "videos": [
+  {
+   "id": "9Az0q2XHtH8",
+   "why": "Start here: what architecture means for developers"
+  },
+  {
+   "id": "x2-rSnhpw0g",
+   "why": "Draw your app with the C4 model"
+  },
+  {
+   "id": "6H6zfCNeqek",
+   "why": "Write down why you decided"
+  },
+  {
+   "id": "5OjqD-ow8GE",
+   "why": "Tidy boundaries inside one application"
+  },
+  {
+   "id": "C842vFY5kRo",
+   "why": "From one server to many"
+  },
+  {
+   "id": "STKCRSUsyP0",
+   "why": "Four different things people call event driven"
+  },
+  {
+   "id": "W7Krz__jJUg",
+   "why": "Weighing trade-offs like an architect"
+  },
+  {
+   "id": "xtxfrxf0mfE",
+   "why": "How an architect thinks and explains"
+  }
+ ],
+ "history": [
+  {
+   "year": "1968",
+   "what": "Edsger Dijkstra did research that is counted as an origin of software architecture.",
+   "url": "https://en.wikipedia.org/wiki/Software_architecture",
+   "evidence": "origins in the research of Edsger Dijkstra in 1968"
+  },
+  {
+   "year": "1972",
+   "what": "David Parnas published his paper on how to split systems into modules.",
+   "url": "https://en.wikipedia.org/wiki/David_Parnas",
+   "evidence": "Criteria to Be Used in Decomposing Systems into Modules"
+  },
+  {
+   "year": "1994",
+   "what": "The book Design Patterns was published.",
+   "url": "https://en.wikipedia.org/wiki/Design_Patterns",
+   "evidence": "1994 software engineering book"
+  },
+  {
+   "year": "1995",
+   "what": "Philippe Kruchten published the 4+1 view model of architecture.",
+   "url": "https://en.wikipedia.org/wiki/4%2B1_architectural_view_model",
+   "evidence": "Kruchten, Philippe (1995, November)"
+  },
+  {
+   "year": "1996",
+   "what": "Mary Shaw and David Garlan wrote a book on software architecture as a discipline.",
+   "url": "https://en.wikipedia.org/wiki/Software_architecture",
+   "evidence": "Perspectives on an Emerging Discipline in 1996"
+  },
+  {
+   "year": "2000",
+   "what": "Roy Fielding defined REST in his PhD dissertation.",
+   "url": "https://en.wikipedia.org/wiki/REST",
+   "evidence": "Fielding defined REST in his 2000 PhD dissertation"
+  },
+  {
+   "year": "2001",
+   "what": "Seventeen people met at Snowbird and produced the Agile Manifesto.",
+   "url": "https://agilemanifesto.org/history.html",
+   "evidence": "seventeen people met to talk"
+  },
+  {
+   "year": "2011",
+   "what": "Michael Nygard described recording architecture decisions.",
+   "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+   "evidence": "Michael Nygard - November 15, 2011"
+  },
+  {
+   "year": "2014",
+   "what": "James Lewis and Martin Fowler published their article on microservices.",
+   "url": "https://martinfowler.com/articles/microservices.html",
+   "evidence": "25 March 2014"
+  },
+  {
+   "year": "2014",
+   "what": "Amazon introduced AWS Lambda, which runs code in response to events.",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2014/11/13/introducing-aws-lambda/",
+   "evidence": "AWS Lambda is a compute service that runs your code"
+  },
+  {
+   "year": "2024",
+   "what": "Anthropic open-sourced the Model Context Protocol for connecting AI assistants to data.",
+   "url": "https://www.anthropic.com/news/model-context-protocol",
+   "evidence": "open-sourcing the Model Context Protocol"
+  },
+  {
+   "year": "2025",
+   "what": "The Linux Foundation announced the Agentic AI Foundation, including MCP and AGENTS.md.",
+   "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+   "evidence": "announced the formation of the Agentic AI Foundation"
+  }
+ ],
+ "ai": [
+  {
+   "claim": "By September 2026, more than 40% of pull requests on GitHub started with an agent, up from 17% in March.",
+   "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+   "evidence": "more than 40% of pull requests on GitHub started"
+  },
+  {
+   "claim": "In the 2025 DORA research, 90% of software professionals surveyed had adopted AI.",
+   "url": "https://blog.google/technology/developers/dora-report-2025/",
+   "evidence": "adoption among software development professionals has surged to 90%"
+  },
+  {
+   "claim": "In the same DORA research, 30% of respondents trusted AI output a little or not at all.",
+   "url": "https://blog.google/technology/developers/dora-report-2025/",
+   "evidence": "30% trust it"
+  },
+  {
+   "claim": "Sonar's 2026 survey of over 1,100 developers found 96% do not fully trust AI-generated code.",
+   "url": "https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/",
+   "evidence": "96% of developers do not fully trust AI-generated code"
+  },
+  {
+   "claim": "In the 2026 Stack Overflow survey, 48% said they trust AI when they can easily check the answers.",
+   "url": "https://survey.stackoverflow.co/2026/ai",
+   "evidence": "48% indicate they trust AI when they can easily validate"
+  },
+  {
+   "claim": "By December 2025 there were more than 10,000 published MCP servers, the Linux Foundation said.",
+   "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation",
+   "evidence": "more than 10,000 published MCP servers"
+  }
+ ],
+ "sources": [
+  {
+   "name": "C4 model",
+   "url": "https://c4model.com/",
+   "why": "A simple way to draw systems"
+  },
+  {
+   "name": "Architectural Decision Records",
+   "url": "https://adr.github.io/",
+   "why": "Templates for writing decisions down"
+  },
+  {
+   "name": "arc42",
+   "url": "https://arc42.org/overview",
+   "why": "A ready outline for architecture documents"
+  },
+  {
+   "name": "Azure Architecture Center",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/",
+   "why": "Patterns useful on any cloud"
+  },
+  {
+   "name": "AWS Well-Architected",
+   "url": "https://aws.amazon.com/architecture/well-architected/",
+   "why": "Questions to ask of a design"
+  },
+  {
+   "name": "ISO/IEC/IEEE 42010 website",
+   "url": "http://www.iso-architecture.org/42010/",
+   "why": "The standard for describing an architecture"
+  },
+  {
+   "name": "UML specification, Object Management Group",
+   "url": "https://www.omg.org/spec/UML/",
+   "why": "The official definition of UML"
+  },
+  {
+   "name": "Threat Modeling, OWASP",
+   "url": "https://owasp.org/www-community/Threat_Modeling",
+   "why": "How to look for security problems early"
+  },
+  {
+   "name": "Amazon Builders' Library",
+   "url": "https://aws.amazon.com/builders-library/",
+   "why": "How Amazon engineers handle failure and load"
+  },
+  {
+   "name": "Software Architecture Guide, Martin Fowler",
+   "url": "https://martinfowler.com/architecture/",
+   "why": "The best starting page for further reading"
+  }
+ ]
+}
