@@ -136,9 +136,9 @@ export const page = ({ title, description, color = '#141414', css = '', js, body
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="${color}">
-<link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/logo/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="assets/logo/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
 <script src="assets/js/theme.js"></script>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
