@@ -52,7 +52,7 @@ ${p.path}${p.ai}${p.courses}${p.history}</main>
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-  writeFileSync(new URL(`${f.id}.html`, root), page({ title: `${f.name} for beginners: path, history and courses | LearnKernel`, description: `${esc(f.line)} What it is, a path from zero, courses, books, history and what AI gets wrong.`, css: 'field.css', js: 'field.js', made: 'build-frameworks.mjs', body }));
+  writeFileSync(new URL(`${f.id}.html`, root), page({ file: `${f.id}.html`, title: `${f.name} for beginners: path, history and courses | LearnKernel`, description: `${esc(f.line)} What it is, a path from zero, courses, books, history and what AI gets wrong.`, css: 'field.css', js: 'field.js', made: 'build-frameworks.mjs', body }));
 }
 
 const body = `<header class="fhero green lhero">
@@ -84,5 +84,5 @@ ${FRAMES.map((g, i) => `  <section class="sheet ${['paper', 'blue', 'yellow', 'p
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-writeFileSync(new URL('frameworks.html', root), page({ title: `Same list, ${W.length} frameworks | LearnKernel`, description: `One small program in ${W.length} frameworks, side by side, with a page for each: path, history, courses and books.`, css: 'field.css', js: [], made: 'build-frameworks.mjs', body }));
+writeFileSync(new URL('frameworks.html', root), page({ file: 'frameworks.html', title: `Same list, ${W.length} frameworks | LearnKernel`, description: `One small program in ${W.length} frameworks, side by side, with a page for each: path, history, courses and books.`, css: 'field.css', js: [], made: 'build-frameworks.mjs', body }));
 console.log(`${W.length} framework pages and frameworks.html`);
