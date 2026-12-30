@@ -129,8 +129,15 @@ export const chips = (title, list, at = '') => list.length ? `
 export const dots = '<div class="top"><i></i><i></i><i></i></div>';
 export const modes = '<div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div>';
 export const KOFI = 'https://ko-fi.com/moussamed';
-// The last line of every page
-export const credits = `<div class="wrap credits"><a href="${KOFI}">Support us on Ko-fi</a><a href="https://www.learnkernel.site/">learnkernel.site</a><a href="https://arderica.site/">arderica.site</a></div>`;
+// The end of every page. Both logos come from the sites' own icons
+export const credits = `<div class="wrap credits">
+    <p class="same">By the same creator</p>
+    <div class="sites">
+      <a href="https://arderica.site/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 0L16 0L16 4.25L11 5.5L11 3L5 3L5 7L0 8.25ZM0 10.25L16 6.25L16 16L11 16L11 10.5L5 12L5 16L0 16Z"/></svg><span><b>Arderica</b>Open and study reservoir models in your browser</span></a>
+      <a href="https://www.kerogenix.site/"><img src="assets/img/kerogenix.svg" width="48" height="48" loading="lazy" alt=""><span><b>Kerogenix</b>A free guide for petroleum engineering students</span></a>
+    </div>
+    <p class="give">LearnKernel is free. If it helps you, you can <a href="${KOFI}">support us on Ko-fi</a>.</p>
+  </div>`;
 export const SITE = 'https://www.learnkernel.site/';
 // inline: put the styles in the page itself, so it draws without waiting for more files
 export const page = ({ file = '', title, description, color = '#141414', inline, css = '', js, body, made, id }) => `<!doctype html>

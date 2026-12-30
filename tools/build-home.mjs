@@ -150,7 +150,6 @@ const html = page({
         <p class="name">Moussa Mohamed Sid’Ahmed</p>
         <p class="lead">LearnKernel is free. No account, no email, no score. If it helps you, you can support it.</p>
         <a class="btn plain" href="${KOFI}">Support us on Ko-fi</a>
-        <p class="also">Moussa also made <a href="https://arderica.site/">Arderica</a>, free software for petroleum engineers that opens reservoir models in 3D.</p>
       </div>
       <div class="win photo">${bar('Hello', 'yellow')}<img src="assets/img/moussa.jpg" width="540" height="660" loading="lazy" alt="Moussa Mohamed Sid’Ahmed, in a blue robe with gold embroidery over a white shirt"></div>
     </div>
