@@ -20,6 +20,13 @@ The cursor you type with and the cursor you click with, side by side. Together t
 - The text cursor may blink on hover. Nothing else about the logo moves.
 - No gradients, glows, outlines, stretching or tilting.
 
+## Other people's logos
+
+Language logos are in `assets/lang/`, from [Devicon](https://github.com/devicons/devicon) (MIT licence for the files, trademarks stay with their owners).
+
+- Always on a white tile, next to the written name, and never recolored, not even in Calm.
+- SQL has no official logo, so its database symbol is our own.
+
 ## Color
 
 Values are in `assets/css/tokens.css`. Paper and ink, plus five flat colors used in large blocks: blue, red, yellow, green and pink.

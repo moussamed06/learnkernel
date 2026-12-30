@@ -144,3 +144,5 @@ blockquote { font-size: clamp(23px, 2.5vw, 33px); font-weight: 650; letter-spaci
 .langs h3 { font-size: 40px; letter-spacing: -.05em; line-height: 1.1; } .langs h3 + p { margin: 6px 0 20px; } .langs .use { margin-top: 18px; font-weight: 700; } .langs .meter { max-width: 260px; }
 .other { font-size: 26px; font-weight: 800; letter-spacing: -.03em; margin-top: 60px; }
 @media (max-width: 820px) { .parts.short > li:nth-child(n) { margin-top: 0; padding-bottom: 8px; } .code pre { font-size: 14.5px; padding: 16px; } }
+
+.fcols .mark { font-size: clamp(56px, 6vw, 84px); border-width: var(--line); border-radius: var(--radius); margin-bottom: 22px; } .langs h3 .mark { font-size: 38px; margin-right: 14px; } .shelf .mark { font-size: 24px; margin-right: 10px; }

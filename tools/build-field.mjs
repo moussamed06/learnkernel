@@ -3,7 +3,7 @@
 // Run: node tools/build-field.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
-import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, mark, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
 
 // A topic that is just the name of a language opens its page
 const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'html-css', CSS: 'html-css' };
@@ -58,7 +58,7 @@ const build = async id => {
   const paid = table(section(md, 'Paid courses')).map(([c, why, price, src]) => `<li>${a(link(c))}<span>${esc(why)}</span><small>${esc(price)}, from <a href="${link(src).url}">${link(src).name}</a></small></li>`).join('');
   const videos = links(section(md, 'YouTube')).map(l => { const [who, ...note] = l.rest.split('. '); return `<li>${a(l)}<span>${esc(note.join('. '))}</span><small>${esc(who)}, on YouTube</small></li>`; }).join('');
   const langs = section(md, 'Languages').split('\n').filter(l => l.startsWith('- ')).map(l => l.match(/^- \[(.+?)\]\(\.\.\/languages\/(.+?)\.md\)\. (.+)$/)).map(([, name, file, note]) => {
-    return `<li><a href="${file}.html">${esc(name)}</a><span>${esc(note)}</span><small>Our page: history, path, courses</small></li>`;
+    return `<li><a href="${file}.html">${mark(file)}${esc(name)}</a><span>${esc(note)}</span><small>Our page: history, path, courses</small></li>`;
   }).join('');
   const books = md.includes('\n## Books\n') ? list('Books') : '';
 

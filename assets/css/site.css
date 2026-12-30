@@ -182,4 +182,8 @@ html:not(.js) .modes { display: none; }
 @media (max-width: 520px) { nav a:not(.logo):last-of-type { display: none; } }
 @media (max-width: 359px) { .logo { margin-right: 8px; } .logo svg { height: 28px; } }
 
-.chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 34px 0; } .chips a { display: grid; place-items: center; min-height: 48px; min-width: 48px; padding: 0 16px; font-weight: 700; text-decoration: none; color: var(--text); background: var(--surface); border: var(--line) solid var(--edge); border-radius: var(--radius-small); } .chips a:hover { background: var(--text); color: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 34px 0; } .chips a { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; min-width: 48px; padding: 0 16px; font-weight: 700; text-decoration: none; color: var(--text); background: var(--surface); border: var(--line) solid var(--edge); border-radius: var(--radius-small); } .chips a:hover { background: var(--text); color: var(--bg); }
+
+/* Language logos. The tile stays white in every look, because some logos are black. */
+.mark { display: inline-flex; gap: .2em; padding: .16em; background: #fff; border: 1.5px solid var(--edge); border-radius: var(--radius-small); font-size: 28px; line-height: 0; vertical-align: middle; flex: none; } .mark img { width: 1em; height: 1em; object-fit: contain; }
+.chips .mark { font-size: 24px; margin-left: -6px; border-color: transparent; }

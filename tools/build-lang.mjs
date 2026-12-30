@@ -2,7 +2,7 @@
 // Everything comes from docs/research/languages/<id>.md. Run: node tools/build-lang.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
-import { root, read, CHECKED, SURVEY, by, esc, RINGS, VC, PAGES, LANGS, section, table, link, links, a, host, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, by, esc, RINGS, VC, PAGES, LANGS, mark, section, table, link, links, a, host, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
 
 const raw = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 // The line that decides what gets printed, so it's easy to find in every language
@@ -37,6 +37,7 @@ for (const l of L) {
     ${nav('<a href="#path">Path</a><a href="#ai">AI</a><a href="#courses">Courses</a><a href="#history">History</a>')}
     <div class="fcols" id="main" tabindex="-1">
       <div>
+        ${mark(l.id)}
         <h1 style="--w:${Math.max(4, ...l.name.split(' ').map(w => w.length))}">${l.name}</h1>
         <p class="fwhat">${esc(l.line)}</p>
         <div class="acts"><a class="btn" href="#path">Start the path</a><a class="btn plain" href="#courses">Find a course</a></div>
@@ -113,7 +114,7 @@ for (const l of L) {
     <p class="last">Where you’d use it</p>
     <div class="next">${l.fields.map(n => `<a class="win" href="${PAGES.includes(n) ? `${n}.html` : `index.html#${n}`}">${bar(by[n].name, by[n].color)}${picture(n)}</a>`).join('')}</div>
     <p class="other">The same program in</p>
-    <ul class="chips">${L.filter(x => x !== l).map(x => `<li><a href="${x.id}.html#same">${x.name}</a></li>`).join('')}</ul>
+    <ul class="chips">${L.filter(x => x !== l).map(x => `<li><a href="${x.id}.html#same">${mark(x.id)}${x.name}</a></li>`).join('')}</ul>
     <div class="big">${logo}</div>
   </div>
 </footer>`;
@@ -142,7 +143,7 @@ ${GROUPS.map(([name, note, ids], i) => `  <section class="sheet ${['paper', 'blu
     <div class="wrap">
       <h2>${name}.</h2>
       <p class="lead">${note}</p>
-      <div class="langs">${ids.map(id => L.find(l => l.id === id)).map(l => `<article><h3><a href="${l.id}.html">${l.name}</a></h3><p>${esc(l.line)}</p>${editor(l)}<p class="use"><span class="meter ${l.color}" style="--v:${l.used}%"></span>${l.used}% use it</p></article>`).join('')}</div>
+      <div class="langs">${ids.map(id => L.find(l => l.id === id)).map(l => `<article><h3>${mark(l.id)}<a href="${l.id}.html">${l.name}</a></h3><p>${esc(l.line)}</p>${editor(l)}<p class="use"><span class="meter ${l.color}" style="--v:${l.used}%"></span>${l.used}% use it</p></article>`).join('')}</div>
     </div>
   </section>`).join('\n')}
 </main>
@@ -151,6 +152,7 @@ ${GROUPS.map(([name, note, ids], i) => `  <section class="sheet ${['paper', 'blu
   <div class="wrap">
     <p class="last">Pick a field first.</p>
     <p class="note">The language usually follows from what you want to build. Percentages are from the <a href="${SURVEY}/technology/data/languages">Stack Overflow 2026 survey</a>. HTML and CSS count as one there, and Bash counts together with other shells. Last checked ${CHECKED}.</p>
+    <p class="note">The logos belong to their owners, who don’t endorse this site. SQL has no logo, so that symbol is ours. GDScript shows the logo of Godot, the engine it belongs to.</p>
     <a class="btn" href="index.html#finder">Answer three questions</a>
     <div class="big">${logo}</div>
   </div>

@@ -73,6 +73,8 @@ export const LANGS = [
   ['c', 'C', 'blue', ['cybersecurity', 'python-science', 'red-teaming']], ['cpp', 'C++', 'red', ['games', 'data-structures', 'cybersecurity']],
   ['rust', 'Rust', 'red', ['cybersecurity', 'blockchain', 'backend']], ['gdscript', 'GDScript', 'yellow', ['games', 'frontend', 'data-structures']],
 ].map(([id, name, color, fields]) => ({ id, name, color, fields }));
+// The language's own logo on a white tile. The name is always written next to it, so it needs no alt text.
+export const mark = id => `<i class="mark">${(id === 'html-css' ? ['html', 'css'] : [id]).map(n => `<img src="assets/lang/${n}.svg" alt="" width="32" height="32">`).join('')}</i>`;
 export const dots = '<div class="top"><i></i><i></i><i></i></div>';
 export const modes = '<div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div>';
 export const page = ({ title, description, color = '#141414', css = '', js, body, made }) => `<!doctype html>
