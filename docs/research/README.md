@@ -6,7 +6,7 @@ Last checked: 2026-12-29
 
 ## Fields
 
-Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources. Every one except Data also links to a curriculum: every topic, in order.
+Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources. Every one also links to a curriculum: every topic, in order.
 
 Web development:
 
@@ -65,8 +65,7 @@ Every topic on the 15 roadmaps the owner supplied, in our own order.
 | [Blockchain](curriculum/blockchain.md) | 100 | 9 |
 | [Data structures and algorithms](curriculum/data-structures.md) | 87 | 9 |
 | [Python for science](curriculum/python-science.md) | No roadmap | 123 topics, all ours |
-
-Data has no curriculum yet, because no roadmap was supplied for it.
+| [Data](curriculum/data.md) | No roadmap | 133 topics, all ours |
 
 ## Languages
 

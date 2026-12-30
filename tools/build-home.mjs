@@ -116,7 +116,7 @@ const html = page({
     ${dots}
     <div class="wrap">
       <h2>Go on, open one.</h2>
-      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Every field except Data has its own page with the whole roadmap, courses, videos and code. In ${LINKED.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')}, nearly every stop opens a free lesson. ${LINKED.length < PAGES.length ? 'The rest are coming.' : ''}</p>
+      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Every field has its own page with the whole roadmap, courses, videos and code. In ${LINKED.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')}, nearly every stop opens a free lesson. ${LINKED.length < PAGES.length ? 'The rest are coming.' : ''}</p>
       <div class="grid">${F.map(field).join('')}
       </div>
       <p class="note">Verdicts are our opinion. Last checked ${CHECKED}.</p>

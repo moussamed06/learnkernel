@@ -2,7 +2,9 @@
 
 You turn raw data into answers people can use.
 
-Last checked: 2026-12-29
+Last checked: 2026-12-30
+
+Everything to learn, topic by topic: [curriculum](../curriculum/data.md)
 
 ## Goals
 
