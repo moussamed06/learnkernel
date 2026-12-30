@@ -116,15 +116,15 @@ Verdicts are LearnKernel opinions. "Used by" is the share in the [Stack Overflow
 | 1962 | Spacewar!, one of the first video games, is made | [wikipedia.org](https://en.wikipedia.org/wiki/Spacewar!) |
 | 1972 | Atari releases Pong | [wikipedia.org](https://en.wikipedia.org/wiki/Pong) |
 | 1985 | Nintendo releases Super Mario Bros | [wikipedia.org](https://en.wikipedia.org/wiki/Super_Mario_Bros.) |
-| 1993 | Doom is released | [wikipedia.org](https://en.wikipedia.org/wiki/Doom_(1993_video_game)) |
+| 1993 | Doom is released | [wikipedia.org](https://en.wikipedia.org/wiki/Doom_%281993_video_game%29) |
 | 1998 | Unreal shows the first Unreal Engine | [wikipedia.org](https://en.wikipedia.org/wiki/Unreal_Engine) |
-| 2003 | Valve launches Steam | [wikipedia.org](https://en.wikipedia.org/wiki/Steam_(service)) |
-| 2005 | Unity 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Unity_(game_engine)) |
+| 2003 | Valve launches Steam | [wikipedia.org](https://en.wikipedia.org/wiki/Steam_%28service%29) |
+| 2005 | Unity 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Unity_%28game_engine%29) |
 | 2011 | Minecraft has its full release | [wikipedia.org](https://en.wikipedia.org/wiki/Minecraft) |
-| 2014 | Godot becomes open source | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_(game_engine)) |
+| 2014 | Godot becomes open source | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_%28game_engine%29) |
 | 2024 | Steam starts requiring developers to disclose some AI use | [dexerto.com](https://www.dexerto.com/gaming/almost-half-of-all-new-steam-games-use-ai-now-3423933/) |
-| 2024 | Unity cancels its Runtime Fee after developer anger | [wikipedia.org](https://en.wikipedia.org/wiki/Unity_(game_engine)) |
-| 2026 | Godot 4.8 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_(game_engine)) |
+| 2024 | Unity cancels its Runtime Fee after developer anger | [wikipedia.org](https://en.wikipedia.org/wiki/Unity_%28game_engine%29) |
+| 2026 | Godot 4.8 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_%28game_engine%29) |
 
 ## How it is adapting to AI
 

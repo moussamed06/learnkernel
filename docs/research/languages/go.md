@@ -146,7 +146,7 @@ Ask today: Here is my Go function. For every goroutine, ask me how it ends. Donâ
 | 2007 | Three Google engineers start sketching it | [go.dev](https://go.dev/doc/faq) |
 | 2009 | Go becomes open source | [go.dev](https://go.dev/doc/faq) |
 | 2012 | Go 1 promises that old programs keep working | [go.dev](https://go.dev/blog/go1) |
-| 2013 | Docker, written in Go, is released | [wikipedia.org](https://en.wikipedia.org/wiki/Docker_(software)) |
+| 2013 | Docker, written in Go, is released | [wikipedia.org](https://en.wikipedia.org/wiki/Docker_%28software%29) |
 | 2022 | Go 1.18 adds generics, the most requested feature | [go.dev](https://go.dev/blog/go1.18) |
 
 ## Official sources

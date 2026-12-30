@@ -88,8 +88,8 @@ Verdicts are LearnKernel opinions. "Used by" is the share in the [Stack Overflow
 | Year | What happened | Source |
 | --- | --- | --- |
 | 2009 | The first DevOpsDays conference, in Ghent | [wikipedia.org](https://en.wikipedia.org/wiki/DevOps) |
-| 2011 | Jenkins is released | [wikipedia.org](https://en.wikipedia.org/wiki/Jenkins_(software)) |
-| 2013 | Docker is released | [wikipedia.org](https://en.wikipedia.org/wiki/Docker_(software)) |
+| 2011 | Jenkins is released | [wikipedia.org](https://en.wikipedia.org/wiki/Jenkins_%28software%29) |
+| 2013 | Docker is released | [wikipedia.org](https://en.wikipedia.org/wiki/Docker_%28software%29) |
 | 2014 | Kubernetes and Terraform have their first releases | [wikipedia.org](https://en.wikipedia.org/wiki/Kubernetes) |
 
 ## How it is adapting to AI

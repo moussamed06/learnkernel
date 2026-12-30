@@ -131,9 +131,9 @@ Ask today: Here is my SwiftUI view. Where could a value be missing? Point at the
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 2010 | Chris Lattner starts it at Apple | [wikipedia.org](https://en.wikipedia.org/wiki/Swift_(programming_language)) |
-| 2014 | Apple surprises everyone by announcing it | [wikipedia.org](https://en.wikipedia.org/wiki/Swift_(programming_language)) |
-| 2015 | Swift becomes open source | [wikipedia.org](https://en.wikipedia.org/wiki/Swift_(programming_language)) |
+| 2010 | Chris Lattner starts it at Apple | [wikipedia.org](https://en.wikipedia.org/wiki/Swift_%28programming_language%29) |
+| 2014 | Apple surprises everyone by announcing it | [wikipedia.org](https://en.wikipedia.org/wiki/Swift_%28programming_language%29) |
+| 2015 | Swift becomes open source | [wikipedia.org](https://en.wikipedia.org/wiki/Swift_%28programming_language%29) |
 | 2019 | SwiftUI changes how screens are made | [wikipedia.org](https://en.wikipedia.org/wiki/SwiftUI) |
 | 2024 | Swift 6 catches more bugs in code that does many things at once | [swift.org](https://www.swift.org/blog/announcing-swift-6/) |
 

@@ -134,10 +134,10 @@ Ask today: Here is my Flutter screen. Which widget really changes when I tap? Le
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 2011 | Google presents Dart | [wikipedia.org](https://en.wikipedia.org/wiki/Dart_(programming_language)) |
-| 2013 | Dart 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Dart_(programming_language)) |
-| 2018 | Flutter 1.0 gives Dart its reason to exist | [wikipedia.org](https://en.wikipedia.org/wiki/Flutter_(software)) |
-| 2023 | Dart 3 makes null safety the only way | [wikipedia.org](https://en.wikipedia.org/wiki/Dart_(programming_language)) |
+| 2011 | Google presents Dart | [wikipedia.org](https://en.wikipedia.org/wiki/Dart_%28programming_language%29) |
+| 2013 | Dart 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Dart_%28programming_language%29) |
+| 2018 | Flutter 1.0 gives Dart its reason to exist | [wikipedia.org](https://en.wikipedia.org/wiki/Flutter_%28software%29) |
+| 2023 | Dart 3 makes null safety the only way | [wikipedia.org](https://en.wikipedia.org/wiki/Dart_%28programming_language%29) |
 
 ## Official sources
 

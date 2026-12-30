@@ -137,8 +137,8 @@ Ask today: Explain this command one piece at a time. After each piece, wait for 
 | --- | --- | --- |
 | 1971 | Unix gets its first shell, by Ken Thompson | [wikipedia.org](https://en.wikipedia.org/wiki/Thompson_shell) |
 | 1979 | The Bourne shell ships with Unix version 7 | [wikipedia.org](https://en.wikipedia.org/wiki/Bourne_shell) |
-| 1989 | Brian Fox releases Bash for the GNU project | [wikipedia.org](https://en.wikipedia.org/wiki/Bash_(Unix_shell)) |
-| 2014 | Shellshock, a serious hole in Bash, is found | [wikipedia.org](https://en.wikipedia.org/wiki/Shellshock_(software_bug)) |
+| 1989 | Brian Fox releases Bash for the GNU project | [wikipedia.org](https://en.wikipedia.org/wiki/Bash_%28Unix_shell%29) |
+| 2014 | Shellshock, a serious hole in Bash, is found | [wikipedia.org](https://en.wikipedia.org/wiki/Shellshock_%28software_bug%29) |
 | 2016 | Microsoft brings Bash to Windows 10 | [wikipedia.org](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) |
 | 2019 | Apple makes zsh the default on the Mac | [wikipedia.org](https://en.wikipedia.org/wiki/Z_shell) |
 
