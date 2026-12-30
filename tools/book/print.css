@@ -1,0 +1,50 @@
+/* The print edition: 7 x 10 in, black and white inside. Fonts and shapes from docs/brand.md. */
+@page { size: 7in 10in; margin: .8in .65in .8in .65in; }
+@page :right { margin-left: .92in; margin-right: .6in;
+  @top-right { content: string(chapter); font: 7.5pt Archivo; } @bottom-right { content: counter(page); font: 600 8.5pt Archivo; } }
+@page :left { margin-right: .92in; margin-left: .6in;
+  @top-left { content: string(book); font: 7.5pt Archivo; } @bottom-left { content: counter(page); font: 600 8.5pt Archivo; } }
+@page :blank { @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page bare { @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+@page toc { @top-left { content: none } @top-right { content: none } }
+body { margin: 0; font: 9.8pt/1.47 Archivo, sans-serif; color: #000; hyphens: manual; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { font-family: "Archivo Head", Archivo; line-height: 1.14; font-weight: 850; letter-spacing: -.01em; break-after: avoid; string-set: none; }
+h1 { font-size: 25pt; margin: 0 0 14pt; }
+h2 { font-size: 15pt; margin: 20pt 0 7pt; }
+h3 { font-size: 12pt; margin: 16pt 0 5pt; }
+h4 { font-size: 10pt; margin: 12pt 0 4pt; }
+.title { page: bare; padding-top: 1.7in; } .title h1 { font-size: 41pt; line-height: 1; margin: .55in 0 14pt; }
+.title .logo svg { width: 2.5in; height: auto; } .sub { font-size: 14pt; line-height: 1.35; } .vol { margin-top: .4in; padding-top: 10pt; border-top: 2pt solid; font-weight: 700; }
+.legal { page: bare; break-before: page; font-size: 8.5pt; padding-top: 4.4in; }
+.toc { page: toc; break-before: right; } .toc ol { list-style: none; margin: 0; padding: 0; }
+.toc .p { margin: 0 0 9pt; font-weight: 700; } .toc .p > ol { font-weight: 400; font-size: 8.7pt; margin-top: 2pt; }
+.toc .p > ol > li { padding-left: 12pt; } .toc a { display: block; } .toc a::after { content: leader(dotted) " " target-counter(attr(href), page); }
+.start { break-before: right; height: 0; }
+.part { page: bare; break-before: right; break-after: page; padding-top: 2.6in; } .start + .part { break-before: auto; }
+.part h1 { font-size: 42pt; line-height: 1; } .part p { font-size: 14pt; }
+.ch { break-before: page; } .opener { break-before: right; } .start + .ch { break-before: auto; }
+.run { string-set: book content(); display: block; height: 0; margin: 0; overflow: hidden; font-size: .1pt; line-height: 0; color: #fff; }
+.ch > h1 { string-set: chapter content(); padding-bottom: 8pt; border-bottom: 2pt solid; bookmark-level: 2; }
+.part > h1, .opener > h1, .index > h1 { bookmark-level: 1; } .ch h2 { bookmark-level: none; } .ch h3, .ch h4, .title h1, .toc h1 { bookmark-level: none; }
+.opener > h1 { font-size: 48pt; line-height: 1; padding: 1.1in 0 12pt; }
+.num { font-weight: 700; font-size: 9.5pt; margin: 0 0 4pt; }
+.lead { font-size: 13.5pt; line-height: 1.35; font-weight: 500; margin-bottom: 12pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 16pt; } li { margin-bottom: 3pt; } .ch li > p { margin-bottom: 4pt; }
+.rings { list-style: none; padding: 0; } .rings li { border: 1.5pt solid; border-radius: 6pt; padding: 6pt 9pt; margin-bottom: 5pt; } .rings b { display: block; }
+code, kbd { font-family: "Geist Mono", "DejaVu Sans Mono", monospace; font-size: .87em; overflow-wrap: anywhere; }
+kbd { border: .7pt solid; border-radius: 3pt; padding: 0 3pt; }
+pre { font: 7.75pt/1.48 "Geist Mono", "DejaVu Sans Mono", monospace; margin: 7pt 0 9pt; padding: 7pt 8pt; border: 1.2pt solid; border-radius: 6pt; white-space: pre-wrap; overflow-wrap: anywhere; orphans: 4; widows: 4; box-decoration-break: clone; }
+pre.out { border-style: dashed; border-width: .8pt; margin-top: -4pt; } pre.src { break-after: auto; }
+pre .k, pre .kd, pre .kn, pre .kr, pre .kt, pre .kc, pre .ow, pre .nt { font-weight: 700; } pre .c, pre .c1, pre .cm, pre .ch, pre .cp, pre .cs { color: #555; }
+.cap { font: 600 7.6pt "Geist Mono"; margin: 8pt 0 -4pt; break-after: avoid; } .cap.in { font: 8.5pt Archivo; margin: -3pt 0 7pt; }
+.shot { margin: -2pt 0 10pt; border: 1.2pt solid; border-radius: 6pt; padding: 5pt; break-inside: avoid; } .shot img { width: 100%; display: block; filter: grayscale(1); }
+table { width: 100%; border-collapse: collapse; font-size: 8.2pt; line-height: 1.36; margin: 6pt 0 11pt; } th { text-align: left; border-bottom: 1.5pt solid; } td { border-bottom: .5pt solid #777; }
+th, td { padding: 3.5pt 7pt 3.5pt 0; vertical-align: top; overflow-wrap: anywhere; } tr { break-inside: avoid; } table.c5, table.c6 { font-size: 7.5pt; }
+.v { font-weight: 700; } .ref { font-size: 5.6pt; line-height: 0; vertical-align: super; }
+.refs { margin-top: 16pt; border-top: 1.5pt solid; } .refs h3 { margin-top: 7pt; font-size: 9pt; } .refs ol { columns: 2; column-gap: 14pt; font-size: 7pt; line-height: 1.32; padding-left: 15pt; } .refs li { overflow-wrap: anywhere; margin: 0 0 1.5pt; }
+dt { font-weight: 700; } dd { margin: 0 0 6pt; } blockquote { margin: 8pt 0; padding-left: 10pt; border-left: 2.5pt solid; }
+.ask { border: 1.5pt solid; border-radius: 6pt; padding: 7pt 9pt; }
+.index ul { columns: 2; column-gap: 16pt; list-style: none; padding: 0; font-size: 8pt; } .index li { margin: 0 0 2pt; break-inside: avoid; } .index li a::after { content: " " target-counter(attr(href), page); }
+.short .ch > h1 { font-size: 22pt; } .short .lead { font-size: 11.5pt; } .short .ch { font-size: 9.2pt; } .short h3 { margin-top: 10pt; }
