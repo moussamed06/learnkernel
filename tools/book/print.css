@@ -35,7 +35,7 @@ ul, ol { margin: 0 0 8pt; padding-left: 16pt; } li { margin-bottom: 3pt; } .ch l
 .rings { list-style: none; padding: 0; } .rings li { border: 1.5pt solid; border-radius: 6pt; padding: 6pt 9pt; margin-bottom: 5pt; } .rings b { display: block; }
 code, kbd { font-family: "Geist Mono", "DejaVu Sans Mono", monospace; font-size: .87em; overflow-wrap: anywhere; }
 kbd { border: .7pt solid; border-radius: 3pt; padding: 0 3pt; }
-pre { font: 7.75pt/1.48 "Geist Mono", "DejaVu Sans Mono", monospace; margin: 7pt 0 9pt; padding: 7pt 8pt; border: 1.2pt solid; border-radius: 6pt; white-space: pre-wrap; overflow-wrap: anywhere; orphans: 4; widows: 4; box-decoration-break: clone; }
+pre { font: 7.75pt/1.48 "Geist Mono", "DejaVu Sans Mono", monospace; margin: 7pt 0 9pt; padding: 7pt 8pt; border: 1.2pt solid; border-radius: 6pt; white-space: pre-wrap; tab-size: 4; overflow-wrap: anywhere; orphans: 4; widows: 4; box-decoration-break: clone; }
 pre.out { border-style: dashed; border-width: .8pt; margin-top: -4pt; } pre.out, .cap.in { break-before: avoid; } .one { break-inside: avoid; }
 pre .k, pre .kd, pre .kn, pre .kr, pre .kt, pre .kc, pre .ow, pre .nt { font-weight: 700; } pre .c, pre .c1, pre .cm, pre .ch, pre .cp, pre .cs { color: #555; }
 .cap { font: 600 7.6pt "Geist Mono"; margin: 8pt 0 -4pt; break-after: avoid; } .cap.in { break-before: avoid; break-after: auto; font: 8.5pt Archivo; margin: -3pt 0 7pt; }

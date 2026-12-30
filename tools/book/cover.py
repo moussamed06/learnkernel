@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the covers: python3 tools/book/cover.py front | vol1 PAGES | vol2 PAGES. build.py calls it.
+"""Draws the covers: python3 tools/book/cover.py front | vol1|vol2|vol3 PAGES. build.py calls it.
 Sizes from https://kdp.amazon.com/en_US/help/topic/G201953020 (read 30 December 2026): .125 in bleed, white paper .002252 in a page."""
 import html, os, sys, tempfile
 from build import AUTHOR, ROOT, OUT, TITLE, css, read
@@ -22,7 +22,7 @@ def lines(left, w, h, kind='front'):
     """The homepage's map, redrawn for a tall page. 100 units are an inch; left is where the front cover starts."""
     L, R = -left - 20, 740
     way = [('green', [(369, 1040), (369, 590), (455, 504), (R, 504)]), ('pink', [(391, 700), (391, 800), (489, 898), (R, 898)]), ('blue', [(L, 780), (212, 780), (320, 672), (450, 672), (532, 590), (R, 590)]), ('red', [(L, 802), (212, 802), (320, 694), (R, 694)]), ('yellow', [(L, 824), (212, 824), (320, 716), (450, 716), (535, 801), (R, 801)])]
-    names = dict(front='Go Bash HTML JavaScript Python SQL C# GDScript Rust Swift C Assembly', vol1='Go Java HTML JavaScript Python SQL PHP TypeScript R Bash Git Debugging', vol2='Kotlin Dart Swift C# Rust C++ Unity GDScript React Django C Assembly')[kind].split()
+    names = dict(front='Go Bash HTML JavaScript Python SQL C# GDScript Rust Swift C Assembly', vol1='Binary Internet HTML JavaScript Python SQL PHP TypeScript Networks Compilers Git Debugging', vol2='Go Java Swift Kotlin R Data C# GDScript Dart Flutter Bash Servers', vol3='Rust Unity React Next.js C++ Unreal Django Laravel PyTorch NumPy C Assembly')[kind].split()
     spot = [(520, 504, 0, -20), (620, 504, 0, -20), (562, 590, 0, 32), (638, 590, 0, 32), (510, 694, 0, -20), (610, 694, 0, -20), (562, 801, 0, 32), (638, 801, 0, 32), (530, 898, 0, 32), (630, 898, 0, 32), (369, 850, -24, 5), (369, 925, -24, 5)]
     stop = [(x, y, t, dx, dy) for (x, y, dx, dy), t in zip(spot, names)]
     g = ''.join(f'<path d="{road(p)}" fill="none" stroke="{TINT[c]}" stroke-width="22.5"/>' for c, p in way)
@@ -30,8 +30,10 @@ def lines(left, w, h, kind='front'):
     g += ''.join(f'<circle cx="{x}" cy="{y}" r="8.5" fill="#fff" stroke="{TINT["ink"]}" stroke-width="4.5"/><text x="{x + dx}" y="{y + dy}" font-family="Archivo" font-weight="700" font-size="14.5" text-anchor="{"end" if dx else "middle"}">{t}</text>' for x, y, t, dx, dy in stop)
     return f'<svg class="map" viewBox="{-left} {-(h - 1000) / 2} {w} {h}" style="width:{w / 100}in;height:{h / 100}in">{g}</svg>'
 def front(x, vol, sub='Nineteen languages, from your first program to a finished project'): return f'<div class="front" style="left:{x}in">{read("assets/logo/logo-on-light.svg")}<h1>{"<br>".join(["Get to the", "Core of", "Programming"])}</h1><p class="sub">{sub}</p><p class="by">{AUTHOR}</p><p class="vol">{vol}</p></div>'
-BACK = {'vol1': ('Start with one line. End with something that works.', ['This volume begins at zero: what a computer does, how to keep your work safe, and how to choose a first language.', 'Then ten languages, each with its own lessons, exercises and full answers: Python, JavaScript, HTML and CSS, TypeScript, SQL, Bash, PHP, R, Go and Java.', 'Every output in the lessons came from running the program beside it.']),
-        'vol2': ('Closer to the machine. Closer to the job.', ['Nine more languages, each from the first program: Rust, C, C++, C#, Swift, Kotlin, Dart, Assembly and GDScript.', 'Then 24 frameworks and 20 fields, with what to learn now, what can wait, and what to skip.', 'Every output in the lessons came from running the program beside it.'])}
+BACK = {'vol1': ('Start with one line. End with something that works.', ['This volume begins at zero: what a computer does, how to keep your work safe, and how to choose a first language.', 'Then six languages, each with lessons, exercises and full answers: Python, JavaScript, HTML and CSS, TypeScript, SQL and PHP.', 'Every output in the lessons came from running the program beside it.']),
+        'vol2': ('Something that runs. On your phone, too.', ['Nine languages, each from the first program to a finished project.', 'Bash for the terminal and R for data. Go, Java and C# for servers. Swift, Kotlin and Dart for apps. GDScript for games.', 'Every output in the lessons came from running the program beside it.']),
+        'vol3': ('Closer to the machine. Closer to the job.', ['Rust, C, C++ and Assembly, each from the first program to a finished project.', 'Then 24 frameworks and 20 fields, with what to learn now, what can wait, and what to skip.', 'Every output in the lessons came from running the program beside it.'])}
+SUB = {'vol1': 'First steps, Python, the web and SQL', 'vol2': 'Tools, data, servers, apps and games', 'vol3': 'Close to the machine, frameworks and fields'}
 
 def binary(word='LearnKernel'):
     """Each letter as its eight binary digits, top to bottom, ending in the letter itself. Bands as wide and coloured as the lines above."""
@@ -46,8 +48,8 @@ def draw(kind, pages=0):
     import weasyprint
     if kind == 'front': w, h, inner = 7, 10, f'<div class="wrap" style="width:7in;height:10in">{lines(0, 700, 1000)}<div style="position:absolute;top:-.125in;left:0">{front(0, "")}</div></div>'
     else:
-        s = pages * .002252; w, h = 14.25 + s, 10.25; vol = 'Volume 1' if kind == 'vol1' else 'Volume 2'; t, ps = BACK[kind]
-        inner = f'<div class="wrap" style="width:{w}in;height:{h}in">{lines(712.5 + s * 100, w * 100, 1025, kind)}<div class="back" style="left:.125in"><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}<div class="who"><img src="file://{ROOT}/docs/book/img/author.jpg"><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p></div><div class="qr">{read("docs/book/img/qr.svg")}<p>Read it free on the web<br><b>learnkernel.site</b></p></div><div class="code">{binary()}</div></div><div class="spine" style="left:{7.125 + s * .0}in;width:{s}in;top:0;height:{h}in"><div style="left:{s / 2 + .13}in">{TITLE}<em>{vol}</em><em>LearnKernel</em></div></div>{front(7.125 + s, vol, 'First steps, and ten languages' if kind == 'vol1' else 'Nine languages, 24 frameworks and 20 fields')}</div>'
+        s = pages * .002252; w, h = 14.25 + s, 10.25; vol = f'Volume {kind[-1]}'; t, ps = BACK[kind]
+        inner = f'<div class="wrap" style="width:{w}in;height:{h}in">{lines(712.5 + s * 100, w * 100, 1025, kind)}<div class="back" style="left:.125in"><h2>{t}</h2>{"".join(f"<p>{p}</p>" for p in ps)}<div class="who"><img src="file://{ROOT}/docs/book/img/author.jpg"><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p></div><div class="qr">{read("docs/book/img/qr.svg")}<p>Read it free on the web<br><b>learnkernel.site</b></p></div><div class="code">{binary()}</div></div><div class="spine" style="left:{7.125 + s * .0}in;width:{s}in;top:0;height:{h}in"><div style="left:{s / 2 + .13}in">{TITLE}<em>{vol}</em><em>LearnKernel</em></div></div>{front(7.125 + s, vol, SUB[kind])}</div>'
     f = f'{tempfile.gettempdir()}/cover-front.pdf' if kind == 'front' else f'{OUT}/pdf/learnkernel-{kind}-cover.pdf'; k = css(); os.makedirs(os.path.dirname(f), exist_ok=True)
     weasyprint.HTML(string=f'<!doctype html><title>{TITLE}</title><body>{inner}').write_pdf(f, font_config=k['font_config'], stylesheets=k['stylesheets'] + [weasyprint.CSS(string=f'@page{{size:{w}in {h}in;margin:0;@top-left{{content:none}}@top-right{{content:none}}@bottom-left{{content:none}}@bottom-right{{content:none}}}}@page:right{{margin:0;@top-right{{content:none}}@bottom-right{{content:none}}}}@page:left{{margin:0;@top-left{{content:none}}@bottom-left{{content:none}}}}' + STYLE, font_config=k['font_config'])]); return f
 if __name__ == '__main__': print(draw(sys.argv[1], int((sys.argv + [0])[2])))

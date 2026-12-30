@@ -2,7 +2,7 @@
 """Builds the book from docs/book (lessons) and docs/research (everything else).
 
   python3 tools/book/build.py html              book/*.html, the web edition
-  python3 tools/book/build.py full|vol1|vol2    book/pdf/*.pdf, the print editions
+  python3 tools/book/build.py full|vol1|vol2|vol3  book/pdf/*.pdf, the print editions
   python3 tools/book/build.py short             book/pdf/learnkernel-short.pdf and book/short.html
   python3 tools/book/build.py draft python      one language as a PDF in the temp folder, with its page count
 Needs: pip install weasyprint markdown-it-py pygments pypdf pillow. Pictures of HTML examples need Playwright for Node."""
@@ -24,8 +24,11 @@ import * as L from "./tools/lib.mjs"; import T from "./tools/fields/talk.mjs"; c
 for (const id of L.DEEP) { const { job, rules, ask } = (await import(`./tools/fields/${id}.mjs`)).default; t[id] = { job, rules, ask }; }
 console.log(JSON.stringify({ fields: L.FIELDS, langs: L.LANGS, frames: L.FRAMES, how: L.HOW, talk: t, logo: L.logo, modes: L.modes }));'''], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 LANG = {l['id']: l for l in META['langs']}
-VOL1 = ['python', 'javascript', 'html-css', 'typescript', 'sql', 'bash', 'php', 'r', 'go', 'java']
-VOL2 = ['rust', 'c', 'cpp', 'csharp', 'swift', 'kotlin', 'dart', 'assembly', 'gdscript']
+VOLS = {'vol1': ['python', 'javascript', 'html-css', 'typescript', 'sql', 'php'],
+        'vol2': ['bash', 'r', 'go', 'java', 'kotlin', 'csharp', 'swift', 'dart', 'gdscript'],
+        'vol3': ['rust', 'c', 'cpp', 'assembly']}
+ORDER = sum(VOLS.values(), [])
+ABOUT = {'vol1': 'Volume 1: first steps, Python, the web and SQL', 'vol2': 'Volume 2: tools, data, servers, apps and games', 'vol3': 'Volume 3: close to the machine, then frameworks and fields'}
 LEX = {'asm': 'nasm', 'typescript': 'ts', 'html-css': 'html', 'sh': 'bash', 'console': 'text', 'output': 'text'}
 SHOTS = {}
 
@@ -110,7 +113,7 @@ def parts(which='full'):
     last = [('Frameworks', 'Tools built on top of a language. Learn the language first.', [one(f'docs/research/frameworks/{f["id"]}.md', f['id'], 'Frameworks', 'framework') for g in META['frames'] for f in g['list']]),
             ('Fields', 'Twenty kinds of programming work, and everything each one asks for.', fields),
             ('How people learn to program', 'The research behind the lessons.', [one('docs/research/on-site-learning/findings.md', 'learning-research', 'How people learn', 'research'), one('docs/research/on-site-learning/sample-lesson.md', 'sample-lesson', 'How people learn', 'research')])]
-    return first + L(VOL1) if which == 'vol1' else L(VOL2) + last if which == 'vol2' else first + L(VOL1 + VOL2) + last
+    return (first if which in ('full', 'vol1') else []) + L(VOLS.get(which, ORDER)) + (last if which in ('full', 'vol3') else [])
 
 # ---------- links ----------
 def target(href, ids):
@@ -172,7 +175,7 @@ def pdf(which, only=None):
     if only: ps = [(LANG[only]['name'], '', lang_units(only))]
     else: ps = parts(which)
     ids = {u.id for _, _, us in ps for u in us}; ix = bold_index(ps); live = which in ('full', 'draft')
-    vol = {'vol1': 'Volume 1: first steps, and ten languages', 'vol2': 'Volume 2: nine languages, frameworks and fields'}.get(which, 'The complete edition')
+    vol = ABOUT.get(which, 'The complete edition')
     h = [f'<section class="title"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><h1>{TITLE}</h1><p class="sub">Nineteen languages, from your first program to a finished project</p><p class="by">{AUTHOR}</p><p class="vol">{vol}</p></section>',
          f'<section class="legal"><img class="me" src="file://{ROOT}/docs/book/img/author.jpg" alt=""><p><b>{AUTHOR}</b><br>Maker of LearnKernel</p><p><b>{TITLE}</b><br>{vol}</p><div class="qr">{read("docs/book/img/qr.svg")}<p>The website is free:<br><b>learnkernel.site</b></p></div><p>Links, prices, rankings and versions were last checked on the date shown in each chapter, between 29 and 30 December 2026. They change. Check the page itself before you pay for anything.</p><p>Every program marked with an output was run before printing. The lessons were written with the help of AI and checked by running the code.</p><p>Names and logos of languages, tools and courses belong to their owners. LearnKernel is not connected to them.</p><p>The ones and zeros on the back cover are real. Read each column from top to bottom: eight digits make the letter under them.</p><p>Type: Archivo and Geist Mono, SIL Open Font License.</p><p>Built {DATE}.</p></section>'] if not only else []
     toc = ''
@@ -200,7 +203,7 @@ def pdf(which, only=None):
         from pypdf import PdfReader, PdfWriter; import cover
         w = PdfWriter(clone_from=f); w.insert_page(PdfReader(cover.draw('front')).pages[0], 0); w.page_labels  # the cover has no number
         w.set_page_label(0, 0, prefix='Cover'); w.set_page_label(1, len(w.pages) - 1, style='/D', start=1); w.write(f)
-    if which in ('vol1', 'vol2'): import cover; cover.draw(which, n)
+    if which in VOLS: import cover; cover.draw(which, n)
     if not live:  # printers don't want links or bookmarks in the file
         from pypdf import PdfWriter
         w = PdfWriter(clone_from=f); w.remove_links()
@@ -264,7 +267,7 @@ def web():
             open(f'{OUT}/{u.id}.html', 'w').write(shell(f'{u.id}.html', u.title if u.group in u.title else f'{u.title}, {u.group}', desc, m, flat[i - 1] if i else None, flat[i + 1] if i + 1 < len(flat) else None, side))
     size = lambda f: f'{os.path.getsize(f"{OUT}/pdf/{f}") / 1e6:.0f} MB' if os.path.exists(f'{OUT}/pdf/{f}') else ''
     pages = lambda w: sum(1 for _ in __import__('pypdf').PdfReader(f'{OUT}/pdf/learnkernel-{w}.pdf').pages) if os.path.exists(f'{OUT}/pdf/learnkernel-{w}.pdf') else 0
-    dl = ''.join(f'<li><a class="btn" href="pdf/learnkernel-{w}.pdf">{n}</a><span>{pages(w):,} pages, PDF, {size(f"learnkernel-{w}.pdf")}. {d}</span></li>' for w, n, d in (('full', 'The whole book', 'Links work.'), ('short', 'The short version', 'Two pages for each language, one for everything else.'), ('vol1', 'Print, volume 1', 'Black and white, 7 × 10 inches.'), ('vol2', 'Print, volume 2', 'Black and white, 7 × 10 inches.')))
+    dl = ''.join(f'<li><a class="btn" href="pdf/learnkernel-{w}.pdf">{n}</a><span>{pages(w):,} pages, PDF, {size(f"learnkernel-{w}.pdf")}. {d}</span></li>' for w, n, d in (('full', 'The whole book', 'Links work.'), ('short', 'The short version', 'Two pages for each language, one for everything else.'), ('vol1', 'Print, volume 1', 'Black and white, 7 × 10 inches.'), ('vol2', 'Print, volume 2', 'Black and white, 7 × 10 inches.'), ('vol3', 'Print, volume 3', 'Black and white, 7 × 10 inches.')))
     toc = ''.join(f'<section class="tp"><h2><a href="{us[0].id}.html">{esc(t)}</a></h2>' + (f'<p>{esc(us[0].line or line)}</p>' if us[0].kind == 'opener' else f'<p>{esc(line)}</p>') + '<ol>' + ''.join(f'<li><a href="{u.id}.html">{esc(u.title)}</a></li>' for u in us if u.kind != 'opener') + '</ol></section>' for t, line, us in ps)
     open(f'{OUT}/index.html', 'w').write(shell('index.html', TITLE, 'A free book for beginners: 19 programming languages from the first program to a finished project, 24 frameworks and 20 fields.', f'<article class="home hero"><p class="num">The LearnKernel book</p><h1>{TITLE}</h1><script src="../assets/js/decode.js"></script><p class="lead">Nineteen languages, from your first program to a finished project. Free to read here, download or print.</p><p class="me"><img src="img/author.jpg" alt="{AUTHOR}" width="72" height="72"><span>By <b>{AUTHOR}</b></span></p><p><a class="btn" href="start-here.html">Start reading</a> <a class="btn plain" href="short.html">Read the short version</a></p><h2 id="download">Download</h2><ul class="dl">{dl}</ul><h2>Contents</h2><div class="tps">{toc}</div></article>'))
     shots(); print(f'{OUT}: {len(flat) + 1} web pages')
@@ -273,7 +276,7 @@ def web():
 def short():
     import weasyprint
     U = []
-    for id in VOL1 + VOL2:
+    for id in ORDER:
         p = f'docs/book/short/{id}.md'
         if os.path.exists(f'{ROOT}/{p}'): r = read(p); U.append(Unit(f's-{id}', LANG[id]['name'], f'<p class="lead">{esc(read(f"docs/research/languages/{id}.md").split(chr(10))[2])}</p>' + body(after_title(r), f's-{id}'), 'Languages', 's2'))
     def brief(path, id, name, group):
