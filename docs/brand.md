@@ -12,7 +12,7 @@ The cursor you type with and the cursor you click with, side by side. Together t
 |---|---|
 | `logo-on-light`, `logo-on-dark`, `logo-on-blue`, `logo-on-color` (SVG) | Symbol and name together. `on-color` is for red, yellow, green and pink |
 | `symbol-on-…` (SVG) | Symbol alone, below 120 px wide |
-| `icon.svg`, `icon-32.png`, `icon-512.png` | Browser and app icon |
+| `icon.svg`, `icon-32.png`, `icon-512.png` | Browser and app icon, always on a white tile |
 | `icon-square.svg`, `apple-touch-icon.png` | Social avatars, iPhone home screen |
 
 - The name is converted to outlines, so the files need no font.
