@@ -1,0 +1,1107 @@
+{
+ "id": "software-architecture",
+ "topics": [
+  {
+   "part": "The role",
+   "topic": "what software architecture is",
+   "url": "https://martinfowler.com/architecture/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "The role",
+   "topic": "what a software architect is",
+   "url": "https://martinfowler.com/ieeeSoftware/whoNeedsArchitect.pdf",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "The role",
+   "topic": "levels: application, solution, enterprise",
+   "url": "https://avolutionsoftware.com/our-resources/enterprise-architecture-roles",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Programming languages",
+   "topic": "Java, Kotlin, Scala, Swift",
+   "url": "https://dev.java/learn/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Programming languages",
+   "topic": "Python",
+   "url": "https://docs.python.org/3/tutorial/index.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Programming languages",
+   "topic": "Ruby",
+   "url": "https://www.ruby-lang.org/en/documentation/quickstart/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Programming languages",
+   "topic": "Go",
+   "url": "https://go.dev/doc/tutorial/getting-started",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Programming languages",
+   "topic": "JavaScript / TypeScript",
+   "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Programming languages",
+   "topic": ".NET based",
+   "url": "https://learn.microsoft.com/en-us/dotnet/core/introduction",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Tools",
+   "topic": "Git",
+   "url": "https://swcarpentry.github.io/git-novice/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Tools",
+   "topic": "GitHub",
+   "url": "https://docs.github.com/en/get-started/start-your-journey/hello-world",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Tools",
+   "topic": "Slack",
+   "url": "https://slack.com/help/articles/360059928654-How-to-use-Slack--your-quick-start-guide",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Tools",
+   "topic": "Trello",
+   "url": "https://trello.com/guide/trello-101",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Tools",
+   "topic": "Atlassian tools",
+   "url": "https://www.atlassian.com/software/jira/guides/getting-started/introduction",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "OOP",
+   "url": "https://docs.oracle.com/javase/tutorial/java/concepts/index.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "SOLID",
+   "url": "https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "TDD",
+   "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "DDD",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "MVC, MVP, MVVM",
+   "url": "https://dev.to/lovestaco/mvc-vs-mvp-vs-mvvm-whos-the-real-mvp-1368",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "functional programming",
+   "url": "https://docs.python.org/3/howto/functional.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "reactive programming",
+   "url": "https://gist.github.com/staltz/868e7e9bc2a7b8c1f754",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Design principles",
+   "topic": "actors",
+   "url": "https://www.brianstorti.com/the-actor-model/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Data",
+   "topic": "SQL databases",
+   "url": "https://sqlbolt.com/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Data",
+   "topic": "NoSQL databases",
+   "url": "https://www.mongodb.com/resources/basics/databases/nosql-explained",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Data",
+   "topic": "ACID",
+   "url": "https://www.databricks.com/glossary/acid-transactions",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Data",
+   "topic": "CAP theorem",
+   "url": "https://www.ibm.com/think/topics/cap-theorem",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "APIs",
+   "topic": "REST",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "APIs",
+   "topic": "GraphQL",
+   "url": "https://graphql.org/learn/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "APIs",
+   "topic": "gRPC",
+   "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "APIs",
+   "topic": "SOAP and ESB in older companies",
+   "url": "https://www.ibm.com/think/topics/esb",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "APIs",
+   "topic": "BPM and BPEL",
+   "url": "https://en.wikipedia.org/wiki/Business_Process_Execution_Language",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "APIs",
+   "topic": "messaging queues",
+   "url": "https://www.rabbitmq.com/tutorials",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "APIs",
+   "topic": "integrations",
+   "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/Introduction.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Web and mobile",
+   "topic": "React, Vue, Angular",
+   "url": "https://react.dev/learn",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Web and mobile",
+   "topic": "SPA, SSR, SSG",
+   "url": "https://web.dev/articles/rendering-on-the-web",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Web and mobile",
+   "topic": "microfrontends",
+   "url": "https://martinfowler.com/articles/micro-frontends.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Web and mobile",
+   "topic": "W3C and WHATWG standards",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Security",
+   "topic": "hashing algorithms",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Security",
+   "topic": "PKI",
+   "url": "https://smallstep.com/blog/everything-pki/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Security",
+   "topic": "OWASP",
+   "url": "https://owasp.org/www-project-top-ten/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Security",
+   "topic": "auth strategies",
+   "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "client / server",
+   "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "layered",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "service oriented",
+   "url": "https://aws.amazon.com/what-is/service-oriented-architecture/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "microservices",
+   "url": "https://martinfowler.com/articles/microservices.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "serverless",
+   "url": "https://martinfowler.com/articles/serverless.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "CQRS",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "eventual consistency",
+   "url": "https://www.allthingsdistributed.com/2008/12/eventually_consistent.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Architecture styles",
+   "topic": "distributed systems",
+   "url": "https://martinfowler.com/articles/patterns-of-distributed-systems/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Networks",
+   "topic": "OSI",
+   "url": "https://aws.amazon.com/what-is/osi-model/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Networks",
+   "topic": "TCP/IP model",
+   "url": "https://aws.amazon.com/what-is/tcp-ip/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Networks",
+   "topic": "HTTP, HTTPS",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Networks",
+   "topic": "proxies",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Proxy_servers_and_tunneling",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Networks",
+   "topic": "firewalls",
+   "url": "https://www.fortinet.com/resources/cyberglossary/firewall",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "Linux / Unix",
+   "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "containers",
+   "url": "https://docs.docker.com/get-started/docker-overview/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "CI / CD",
+   "url": "https://www.redhat.com/en/topics/devops/what-is-ci-cd",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "Infrastructure as Code",
+   "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "cloud providers",
+   "url": "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "serverless concepts",
+   "url": "https://aws.amazon.com/what-is/serverless-computing/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "service mesh",
+   "url": "https://linkerd.io/what-is-a-service-mesh/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Operations",
+   "topic": "cloud design patterns",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Analytics",
+   "topic": "Hadoop, Spark, MapReduce",
+   "url": "https://www.databricks.com/glossary/mapreduce",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Analytics",
+   "topic": "ETL",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Analytics",
+   "topic": "datawarehouses and their principles",
+   "url": "https://www.ibm.com/think/topics/data-warehouse",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Responsibilities",
+   "topic": "technology decisions",
+   "url": "https://www.thoughtworks.com/radar/how-to-byor",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Responsibilities",
+   "topic": "design and architecture decisions",
+   "url": "https://martinfowler.com/articles/scaling-architecture-conversationally.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Responsibilities",
+   "topic": "requirements elicitation",
+   "url": "https://www.jamasoftware.com/requirements-management-guide/requirements-gathering-and-management-processes/a-guide-to-requirements-elicitation-for-product-teams/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Responsibilities",
+   "topic": "documentation",
+   "url": "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Responsibilities",
+   "topic": "enforcing standards",
+   "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Responsibilities",
+   "topic": "working with others",
+   "url": "https://google.github.io/eng-practices/review/reviewer/comments.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Responsibilities",
+   "topic": "consulting and coaching developers",
+   "url": "https://martinfowler.com/articles/scaling-architecture-conversationally.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Skills that matter",
+   "topic": "decision making",
+   "url": "https://architectelevator.com/architecture/architecture-options/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Skills that matter",
+   "topic": "simplifying things",
+   "url": "https://grugbrain.dev/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Skills that matter",
+   "topic": "how to code",
+   "url": "https://exercism.org/tracks",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Skills that matter",
+   "topic": "communication",
+   "url": "https://developers.google.com/tech-writing/one",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Skills that matter",
+   "topic": "estimating and evaluating",
+   "url": "https://www.mountaingoatsoftware.com/agile/planning-poker",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Skills that matter",
+   "topic": "balance",
+   "url": "https://martinfowler.com/bliki/DesignStaminaHypothesis.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Skills that matter",
+   "topic": "marketing your ideas",
+   "url": "https://www.redhat.com/en/blog/sell-big-architect-ideas",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "agile model",
+   "url": "https://agilemanifesto.org/principles.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "Scrum",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "Kanban",
+   "url": "https://kanban.university/kanban-guide/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "XP",
+   "url": "https://www.agilealliance.org/glossary/xp/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "LeSS",
+   "url": "https://less.works/less/framework",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "SaFE",
+   "url": "https://www.atlassian.com/agile/agile-at-scale/what-is-safe",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "PMI",
+   "url": "https://en.wikipedia.org/wiki/Project_Management_Institute",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "ITIL",
+   "url": "https://www.ibm.com/think/topics/it-infrastructure-library",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "Prince2",
+   "url": "https://www.prince2.com/uk/what-is-prince2",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "RUP",
+   "url": "https://en.wikipedia.org/wiki/Rational_unified_process",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Ways of working",
+   "topic": "management",
+   "url": "https://www.atlassian.com/work-management/project-management",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Frameworks and certificates",
+   "topic": "TOGAF",
+   "url": "https://www.visual-paradigm.com/guide/togaf/what-is-togaf/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Frameworks and certificates",
+   "topic": "UML",
+   "url": "https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-uml/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Frameworks and certificates",
+   "topic": "BABOK",
+   "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Frameworks and certificates",
+   "topic": "IAF",
+   "url": "https://en.wikipedia.org/wiki/Integrated_Architecture_Framework",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Frameworks and certificates",
+   "topic": "certifications",
+   "url": "https://www.isaqb.org/certifications/cpsa-certifications/cpsa-foundation-level/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Enterprise software",
+   "topic": "MS Dynamics",
+   "url": "https://learn.microsoft.com/en-us/training/modules/digitally-transform-with-dynamics-365",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Enterprise software",
+   "topic": "SAP ERP, HANA, Business Objects",
+   "url": "https://learning.sap.com/courses/getting-started-with-sap/understanding-sap-enterprise-resource-planning-erp-and-its-evolution_d0af1cda-ce8e-4e65-9216-6a2a1a4bc249",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Enterprise software",
+   "topic": "EMC DMS",
+   "url": "https://en.wikipedia.org/wiki/OpenText",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Enterprise software",
+   "topic": "IBM BPM",
+   "url": "https://www.ibm.com/products/business-automation-workflow",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Enterprise software",
+   "topic": "Salesforce",
+   "url": "https://trailhead.salesforce.com/content/learn/modules/starting_force_com",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Writing decisions down",
+   "topic": "architecture decision records (ADRs)",
+   "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Diagrams people understand",
+   "topic": "C4 model",
+   "url": "https://c4model.com/introduction",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Quality goals",
+   "topic": "performance",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/principles",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Quality goals",
+   "topic": "availability",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/principles",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Quality goals",
+   "topic": "security",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/security/principles",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Quality goals",
+   "topic": "cost",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/principles",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Quality goals",
+   "topic": "trade-offs",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/tradeoffs",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Modular monolith",
+   "topic": "modules",
+   "url": "https://www.kamilgrzybek.com/blog/posts/modular-monolith-primer",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Modular monolith",
+   "topic": "boundaries",
+   "url": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Modular monolith",
+   "topic": "splitting later",
+   "url": "https://martinfowler.com/articles/break-monolith-into-microservices.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Event-driven systems",
+   "topic": "events",
+   "url": "https://martinfowler.com/articles/201701-event-driven.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Event-driven systems",
+   "topic": "outbox",
+   "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Event-driven systems",
+   "topic": "sagas",
+   "url": "https://microservices.io/patterns/data/saga.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Seeing it run",
+   "topic": "logs, metrics and traces",
+   "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Seeing it run",
+   "topic": "SLOs",
+   "url": "https://sre.google/sre-book/service-level-objectives/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Seeing it run",
+   "topic": "failure planning",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/reliability/failure-mode-analysis",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Teams and systems",
+   "topic": "Conway's law",
+   "url": "https://martinfowler.com/bliki/ConwaysLaw.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Teams and systems",
+   "topic": "team boundaries",
+   "url": "https://teamtopologies.com/key-concepts",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Checks that run by themselves",
+   "topic": "fitness functions",
+   "url": "https://www.thoughtworks.com/insights/articles/fitness-function-driven-development",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Checks that run by themselves",
+   "topic": "architecture tests",
+   "url": "https://www.archunit.org/userguide/html/000_Index.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "AI in the design",
+   "topic": "where a model fits",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "AI in the design",
+   "topic": "cost",
+   "url": "https://developers.openai.com/api/docs/guides/cost-optimization",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "AI in the design",
+   "topic": "fallbacks",
+   "url": "https://docs.litellm.ai/docs/proxy/reliability",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "AI in the design",
+   "topic": "what agents may touch",
+   "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Threat modeling",
+   "topic": "trust boundaries",
+   "url": "https://martinfowler.com/articles/agile-threat-modelling.html",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Threat modeling",
+   "topic": "data flows",
+   "url": "https://learn.microsoft.com/en-us/training/modules/tm-create-a-threat-model-using-foundational-data-flow-diagram-elements/",
+   "check": {
+    "topics": "ok"
+   }
+  },
+  {
+   "part": "Threat modeling",
+   "topic": "STRIDE",
+   "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats",
+   "check": {
+    "topics": "ok"
+   }
+  }
+ ],
+ "missing": [
+  {
+   "part": "Keeping the core clean",
+   "ring": 2,
+   "verdict": "Learn",
+   "why": "Swap the database without rewriting your rules",
+   "topics": "ports and adapters; dependency direction; testing without a database",
+   "url": "https://alistair.cockburn.us/hexagonal-architecture",
+   "evidence": "Hexagonal (Ports & Adapters) Architecture",
+   "check": {
+    "missing": "ok"
+   }
+  },
+  {
+   "part": "Handling more load",
+   "ring": 1,
+   "verdict": "Learn",
+   "why": "Know what gives way first when users arrive",
+   "topics": "load balancing; caching; copies and sharding; back-of-envelope numbers",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching",
+   "evidence": "aims to improve the performance and scalability",
+   "check": {
+    "missing": "ok"
+   }
+  },
+  {
+   "part": "Calls that fail",
+   "ring": 1,
+   "verdict": "Learn",
+   "why": "Networks fail, so plan every remote call",
+   "topics": "timeouts; retries with backoff; circuit breakers; safe to repeat requests",
+   "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+   "evidence": "Retries are “selfish.”",
+   "check": {
+    "missing": "ok"
+   }
+  },
+  {
+   "part": "Changing a live system",
+   "ring": 0,
+   "verdict": "Learn",
+   "why": "Most architects change old systems, not new ones",
+   "topics": "strangler fig; expand and contract; database migrations; API versioning",
+   "url": "https://martinfowler.com/bliki/ParallelChange.html",
+   "evidence": "also known as expand and contract",
+   "check": {
+    "missing": "ok"
+   }
+  },
+  {
+   "part": "Guiding coding agents",
+   "ring": 1,
+   "verdict": "Learn",
+   "why": "Agents need your design rules written down",
+   "topics": "AGENTS.md files; specs before code; automated design checks; reviewing agent changes",
+   "url": "https://agents.md/",
+   "evidence": "A simple, open format for guiding coding agents",
+   "check": {
+    "missing": "ok"
+   }
+  },
+  {
+   "part": "Rules set by law",
+   "ring": 0,
+   "verdict": "Later",
+   "why": "Some duties shape the design from day one",
+   "topics": "data protection by design; where data lives; vulnerability reporting",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act",
+   "evidence": "reporting obligations to apply as of 11 September 2026",
+   "check": {
+    "missing": "ok"
+   }
+  },
+  {
+   "part": "Many customers, one system",
+   "ring": 0,
+   "verdict": "Later",
+   "why": "Shared software must keep customers apart",
+   "topics": "multitenancy; tenant isolation; noisy neighbours; cost per customer",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview",
+   "evidence": "solution used by multiple customers, or tenants",
+   "check": {
+    "missing": "ok"
+   }
+  }
+ ]
+}
