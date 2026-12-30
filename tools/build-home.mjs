@@ -5,10 +5,6 @@ import { picture } from './windows.mjs';
 import { map } from './map.mjs';
 import { root, read, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
 // Fields where nearly every part of the roadmap links to a lesson
-const LINKED = PAGES.filter(id => {
-  const parts = read(`docs/research/curriculum/${id}.md`).split('\n').filter(l => /^\| .+ \| (Learn|Later|Skip) \|/.test(l));
-  return parts.filter(l => l.includes('](http')).length > parts.length * .9;
-});
 
 // Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
 const COLS = [['frontend', 'data-structures', 'machine-learning', 'devops'], ['games', 'backend', 'python-science', 'red-teaming', 'full-stack'], ['ai-agents', 'data', 'blockchain', 'software-architecture'], ['vibe-coding', 'prompt-engineering', 'ai-engineering', 'cybersecurity']];
@@ -116,7 +112,7 @@ const html = page({
     ${dots}
     <div class="wrap">
       <h2>Go on, open one.</h2>
-      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Every field has its own page with the whole roadmap, courses, videos and code. In ${LINKED.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')}, nearly every stop opens a free lesson. ${LINKED.length < PAGES.length ? 'The rest are coming.' : ''}</p>
+      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Every field has its own page with the whole roadmap, courses, videos and code. Most topics open a free lesson.</p>
       <div class="grid">${F.map(field).join('')}
       </div>
       <p class="note">Verdicts are our opinion. Last checked ${CHECKED}.</p>
