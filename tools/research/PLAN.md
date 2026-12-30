@@ -6,7 +6,7 @@ Saved on 30 December 2026. The scripts expect to run from a scratch folder, so f
 
 1. **Software architecture.** Done on 30 December 2026.
 2. **Vibe coding.** Done on 30 December 2026.
-3. **Blockchain.** Only the topic list is ready. Teach building, never investing. Check that each tool is still maintained.
+3. **Blockchain.** Done on 30 December 2026.
 4. **Data.** The page and curriculum exist. Topic links and the shelf are being researched.
 5. Check every page, save, update the private preview, then offer one pull request.
 

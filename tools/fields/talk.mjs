@@ -166,7 +166,7 @@ export default {
     'Around that there’s normal web work: a page, a wallet button, a server that watches what happened. There’s also a lot of noise. Prices, promises and scams sit right next to the real engineering.',
     'You’ll like it if careful work with high stakes sounds good. You may not if you want to ship today and fix it tomorrow. And ask of every idea if an ordinary database would do. Often it would.',
   ], [
-    ['Use play money only', 'Practise on a test network. Never type a real wallet’s secret words into anything, AI included.'],
+    ['Use play money only', 'Practise on a test network. If a site wants real coins first, use another. Never type a real wallet’s secret words into anything, AI included.'],
     ['Learn the old mistakes', 'Read about contracts that were robbed. Ask AI to walk you through one, step by step.'],
     ['Reuse checked code', 'For tokens and permissions, start from a well-known library. Don’t let AI invent its own.'],
     ['Let people attack it', 'AI can find some bugs. Before real money goes in, you need skilled people who look for the rest.'],
