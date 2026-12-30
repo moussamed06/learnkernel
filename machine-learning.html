@@ -33,6 +33,10 @@
   </div>
 </header>
 <main>
+  <section class="sheet yellow" id="job">
+    <div class="top"><i></i><i></i><i></i></div>
+    <div class="wrap job"><h2>The job, in 100 seconds.</h2><div><p>You have ten thousand photos of leaves, and someone has written “sick” or “healthy” on each one. Nobody can write down the rule. So you write a program that finds one.</p><p>Training it is a small part of the week. Most of the time goes into the data: labels that are wrong, photos that appear twice, a column that quietly gives the answer away. If a result looks too good, it usually is.</p><p>Then you test it on photos it has never seen, and explain what it gets wrong to someone who has to use it. “Right nine times out of ten” is only useful when you know what happens the tenth time.</p><p>You’ll like it if you enjoy being wrong in ways you can measure. You may not if you need code that either works or doesn’t. Some maths is needed, and you can learn it on the way.</p></div></div>
+  </section>
   <section class="sheet paper" id="path">
     <div class="top"><i></i><i></i><i></i></div>
     <div class="wrap">
@@ -71,7 +75,9 @@
         <div class="win"><span class="bar green"><i></i><i></i><i></i><span>AI helps with</span></span><p>Plotting, cleaning code, explaining an error, writing the boring half of a notebook.</p></div>
         <div class="win"><span class="bar ink"><i></i><i></i><i></i><span>Still your job</span></span><p>Asking whether the test is fair. A model that has seen the answers scores very well and knows nothing.</p></div>
       </div>
-      
+      <h3 class="sub">How to use it and still learn</h3>
+      <ol class="rules"><li><span class="ring red" aria-label="Ring 3">3</span><div><h4>Draw it before you train it</h4><p>Look at the data yourself first. Then ask AI what else it would check.</p></div></li><li><span class="ring blue" aria-label="Ring 2">2</span><div><h4>Ask where the answer leaks</h4><p>AI often prepares all the data before splitting it. Split first, then prepare.</p></div></li><li><span class="ring pink" aria-label="Ring 1">1</span><div><h4>Beat a silly guess</h4><p>Always compare with the simplest rule you can think of. A long model that ties with it isn’t worth keeping.</p></div></li><li><span class="ring green" aria-label="Ring 0">0</span><div><h4>Own the mistakes</h4><p>You decide which errors are acceptable and who they hurt. A model can’t do that for you.</p></div></li></ol>
+      <div class="ask"><p><b>Something to ask today</b></p><blockquote>Here is how I split and prepared my data. Don’t fix it yet. Where could the test set have leaked into training, and how would I notice?</blockquote><button type="button" class="btn plain copy-ask" hidden>Copy</button></div>
       <h3 class="sub">What the numbers say</h3>
       <ul class="facts"><li>48% of developers trust AI when the answer is easy to check. A model score is not easy to check. <a href="https://survey.stackoverflow.co/2026/ai">survey.stackoverflow.co</a></li></ul>
       <p class="note">Numbers last checked 29 December 2026. The advice is our own.</p>

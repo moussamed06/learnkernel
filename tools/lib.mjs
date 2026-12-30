@@ -58,7 +58,7 @@ export const logo = `<svg viewBox="0 0 ${vw} 100" role="img" aria-label="LearnKe
 
 export const VC = { Learn: 'blue', Later: 'yellow', Skip: 'red' };
 // Fields with a full page: <id>.html
-// Fields with a page. DEEP ones also have their own demo, advice and a free lesson for every topic.
+// Fields with a page. DEEP ones also have their own demo and a free lesson for every topic.
 export const PAGES = FIELDS.map(f => f[0]).filter(id => id !== 'data');
 export const DEEP = ['frontend', 'backend', 'full-stack'];
 // Languages: id, name, colour, the fields that use it most. Each has a page, <id>.html, from docs/research/languages.

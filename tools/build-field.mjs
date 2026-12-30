@@ -12,6 +12,7 @@ const topics = s => s.split(/;\s*(?![^()]*\)(?!\())/).map(x => x.trim()).filter(
   const m = x.match(/^\[(.+?)\]\((https?:[^)]*(?:\([^)]*\)[^)]*)*)\)(.*)$/);
   return `<li>${m ? a({ name: m[1], url: m[2] }) + code(m[3]) : LANG[x] ? `<a href="${LANG[x]}.html">${esc(x)}</a>` : code(x)}</li>`;
 }).join('');
+import TALK from './fields/talk.mjs';
 const ORDER = ['Learn', 'Later', 'Skip'];
 
 // Where to go next, for pages without a file in tools/fields
@@ -25,7 +26,7 @@ const NEXT = {
 };
 const build = async id => {
   const f = by[id], own = DEEP.includes(id) ? (await import(`./fields/${id}.mjs`)).default : {
-    title: `${f.name} for beginners: what to learn, in what order`, next: NEXT[id],
+    title: `${f.name} for beginners: what to learn, in what order`, next: NEXT[id], ...TALK[id],
     hero: `\n      <div class="lab"><div class="win pic">${bar('Something you could build', f.color)}${picture(id)}</div></div>`,
   };
   const md = read(`docs/research/fields/${id}.md`), cur = read(`docs/research/curriculum/${id}.md`);

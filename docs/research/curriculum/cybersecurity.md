@@ -71,7 +71,7 @@ We searched for these ourselves. None of them is on the roadmap we were given.
 | Writing detections | Later | Turning a log into an alert | detection engineering; Sigma rules | [sigmahq.io](https://sigmahq.io/docs/guide/about.html) | 0 |
 | Containers and Kubernetes | Later | Where many apps now run | image scanning; container isolation | [cheatsheetseries.owasp.org](https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html) | 0 |
 | Post-quantum cryptography | Later | NIST has published the first standards. Know that it is coming | FIPS 203, 204 and 205 | [nist.gov](https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards) | 0 |
-| Low-level languages | Later | You asked for these, and the roadmap only names C++ | C; assembly; Rust; memory safety; Ghidra | [cisa.gov](https://www.cisa.gov/resources-tools/resources/memory-safe-languages-reducing-vulnerabilities-modern-software-development) | 0 |
+| Low-level languages | Later | The roadmap only names C++ | C; assembly; Rust; memory safety; Ghidra | [cisa.gov](https://www.cisa.gov/resources-tools/resources/memory-safe-languages-reducing-vulnerabilities-modern-software-development) | 0 |
 
 ## Where the topics come from
 

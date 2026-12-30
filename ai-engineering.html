@@ -33,6 +33,10 @@
   </div>
 </header>
 <main>
+  <section class="sheet yellow" id="job">
+    <div class="top"><i></i><i></i><i></i></div>
+    <div class="wrap job"><h2>The job, in 100 seconds.</h2><div><p>Somebody else trained the model. You make it useful. A person asks “when does my lease end?”, and your app finds the right page, hands it to the model, and shows the answer with the page number next to it.</p><p>The first version takes an afternoon and looks finished. Then it answers a question nobody asked, makes up a page number, costs more than it should and takes eight seconds. Closing that gap is the job.</p><p>So you collect real questions and good answers, and run them every time you change something. You read what the model actually got, word by word. Often the model was fine and it was given the wrong page.</p><p>You’ll like it if you enjoy normal programming plus a part that never behaves the same way twice. You may not if that second part sounds like a nightmare.</p></div></div>
+  </section>
   <section class="sheet paper" id="path">
     <div class="top"><i></i><i></i><i></i></div>
     <div class="wrap">
@@ -71,7 +75,9 @@
         <div class="win"><span class="bar green"><i></i><i></i><i></i><span>AI helps with</span></span><p>Writing the glue code, making test cases, trying prompt variations.</p></div>
         <div class="win"><span class="bar ink"><i></i><i></i><i></i><span>Still your job</span></span><p>Deciding what “good enough” means and proving it. Tools here change every few months; testing, data and security skills last longer.</p></div>
       </div>
-      
+      <h3 class="sub">How to use it and still learn</h3>
+      <ol class="rules"><li><span class="ring red" aria-label="Ring 3">3</span><div><h4>Call a model by hand once</h4><p>Send one request without a framework. See exactly what goes out and what comes back.</p></div></li><li><span class="ring blue" aria-label="Ring 2">2</span><div><h4>Read what the model read</h4><p>When an answer is wrong, print everything that was sent. Look there before you touch the prompt.</p></div></li><li><span class="ring pink" aria-label="Ring 1">1</span><div><h4>Keep a list of questions</h4><p>Twenty real ones with good answers. Run them after every change, and trust them over your feeling.</p></div></li><li><span class="ring green" aria-label="Ring 0">0</span><div><h4>Plan for the bad day</h4><p>It will be wrong, slow or down. Decide now what people see then, and what it must never do alone.</p></div></li></ol>
+      <div class="ask"><p><b>Something to ask today</b></p><blockquote>Here is a question my app got wrong, and everything the model was sent. Was the answer in there? Tell me which step failed, not how to fix it.</blockquote><button type="button" class="btn plain copy-ask" hidden>Copy</button></div>
       <h3 class="sub">What the numbers say</h3>
       <ul class="facts"><li>Among agent-building tools, 30% use LangChain and 24% the OpenAI Agents SDK. <a href="https://survey.stackoverflow.co/2026/ai">survey.stackoverflow.co</a></li><li>48% of developers trust AI when the answer is easy to check. <a href="https://survey.stackoverflow.co/2026/ai">survey.stackoverflow.co</a></li><li>Prompt injection is number one on the OWASP risk list for LLM apps, 2026. <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">genai.owasp.org</a></li></ul>
       <p class="note">Numbers last checked 29 December 2026. The advice is our own.</p>
