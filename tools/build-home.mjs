@@ -141,7 +141,7 @@ const html = page({
     </div>
   </section>
 
-  <section class="sheet pink" id="who">
+  <section class="sheet blue" id="who">
     ${dots}
     <div class="wrap maker">
       <div>
@@ -149,7 +149,7 @@ const html = page({
         <p class="name">Moussa Mohamed Sid’Ahmed</p>
         <p class="lead">LearnKernel is free. No account, no email, no score.</p>
       </div>
-      <div class="win photo">${bar('Hello', 'blue')}<img src="assets/img/moussa.jpg" width="540" height="660" loading="lazy" alt="Moussa Mohamed Sid’Ahmed, in a blue robe with gold embroidery over a white shirt"></div>
+      <div class="win photo">${bar('Hello', 'yellow')}<img src="assets/img/moussa.jpg" width="540" height="660" loading="lazy" alt="Moussa Mohamed Sid’Ahmed, in a blue robe with gold embroidery over a white shirt"></div>
     </div>
   </section>
 </main>
