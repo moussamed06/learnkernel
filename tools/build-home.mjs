@@ -3,7 +3,9 @@
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { map } from './map.mjs';
-import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, DEEP, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
+import { root, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
+// Fields whose roadmap topics link to lessons
+const LINKED = PAGES.filter(id => (readFileSync(new URL(`docs/research/curriculum/${id}.md`, root), 'utf8').match(/\]\(http/g) ?? []).length > 60);
 
 // Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
 const COLS = [['frontend', 'data-structures', 'machine-learning', 'devops'], ['games', 'backend', 'python-science', 'red-teaming', 'full-stack'], ['ai-agents', 'data', 'blockchain', 'software-architecture'], ['vibe-coding', 'prompt-engineering', 'ai-engineering', 'cybersecurity']];
@@ -111,7 +113,7 @@ const html = page({
     ${dots}
     <div class="wrap">
       <h2>Go on, open one.</h2>
-      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Every field except Data has its own page with the whole roadmap, courses, videos and code. In ${DEEP.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')}, nearly every stop opens a free lesson. The rest are coming.</p>
+      <p class="lead">${F.length} fields. Each window holds the projects, what to learn, what to skip and where AI fits. Every field except Data has its own page with the whole roadmap, courses, videos and code. In ${LINKED.map(id => by[id].name).join(', ').replace(/, ([^,]+)$/, ' and $1')}, nearly every stop opens a free lesson. ${LINKED.length < PAGES.length ? 'The rest are coming.' : ''}</p>
       <div class="grid">${F.map(field).join('')}
       </div>
       <p class="note">Verdicts are our opinion. Last checked ${CHECKED}.</p>

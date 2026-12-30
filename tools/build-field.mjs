@@ -6,7 +6,7 @@ import { picture } from './windows.mjs';
 import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, TOPICS, FRAMEWORKS, chips, mark, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
 
 // A topic that is just the name of a language opens its page
-const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'html-css', CSS: 'html-css' };
+const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'html-css', CSS: 'html-css', ...Object.fromEntries(PAGES.map(p => [by[p].name, p])) };
 // Topics are separated by ";" outside brackets, and may be links
 const topics = s => s.split(/;\s*(?![^()]*\)(?!\())/).map(x => x.trim()).filter(Boolean).map(x => {
   const m = x.match(/^\[(.+?)\]\((https?:[^)]*(?:\([^)]*\)[^)]*)*)\)(.*)$/);
