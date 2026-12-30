@@ -18,7 +18,7 @@ for (const l of L) {
         ${mark(l.id)}
         <h1 style="--w:${wide(l.name)}">${l.name}</h1>
         <p class="fwhat">${esc(l.line)}</p>
-        <div class="acts"><a class="btn" href="#path">Start the path</a><a class="btn plain" href="#courses">Find a course</a><a class="btn plain" href="book/${l.id}.html">Read the lessons</a></div>
+        <div class="acts"><a class="btn" href="#path">Start the path</a><a class="btn plain" href="#courses">Find a course</a></div>
       </div>
       <div class="lab" id="same">
         ${editor(l)}

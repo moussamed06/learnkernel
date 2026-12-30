@@ -14,7 +14,7 @@ from pygments.lexers import get_lexer_by_name
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check import FENCE, opts
-OUT = f'{ROOT}/book'; TITLE = 'Get to the Core of Programming'; DATE = '30 December 2026'; SITE = 'https://www.learnkernel.site/'
+OUT = f'{ROOT}/print/book'; TITLE = 'Get to the Core of Programming'; DATE = '30 December 2026'; SITE = 'https://www.learnkernel.site/'
 AUTHOR = 'Moussa Mohamed Sid’Ahmed'
 esc = lambda s: html.escape(s, quote=False)
 read = lambda p: open(f'{ROOT}/{p}', encoding='utf8').read()
@@ -179,7 +179,19 @@ def bold_index(ps):
             u.html = re.sub(r'<strong>(.*?)</strong>', mark, u.html)
     return ix
 
+HARD = '''@page{size:8.25in 11in;margin:.64in .62in .66in .9in} @page:right{margin:.64in .62in .66in .9in} @page:left{margin:.64in .9in .66in .62in}
+.plate{page:bare;padding-top:3.1in;text-align:center} .plate .logo svg{width:2.4in;height:auto} .plate p{font-size:15pt;margin:.7in 0 0} .plate .rule{border-bottom:1.5pt solid;width:4.4in;margin:.55in auto 0} .plate .small{font-size:10.5pt;margin-top:.45in}
+body{font-size:9.4pt;line-height:1.41} .ch p,.ch li{max-width:6.35in} p{margin-bottom:6pt} h1{font-size:23pt;margin-bottom:11pt} h2{margin-top:16pt} h3{margin-top:12pt} .lead{font-size:12.5pt;margin-bottom:9pt}
+pre{font-size:7.5pt;line-height:1.4;margin:6pt 0 7pt;padding:6pt 8pt} table{line-height:1.3;margin-bottom:8pt} th,td{padding-top:2.8pt;padding-bottom:2.8pt} .refs{margin-top:11pt} .refs ol{columns:3;font-size:6.6pt;line-height:1.25} .refs h3{margin-top:5pt} .toc ol ol{columns:2;column-gap:18pt} .index ul{columns:3}
+.title{break-before:right} .ticks h2{font-size:11pt;margin:9pt 0 3pt} .ticks p{margin:0;line-height:2;font-size:8.6pt} .ticks span{white-space:nowrap;margin-right:7pt} .ticks i{display:inline-block;width:8pt;height:8pt;border:1pt solid;border-radius:2pt;margin-right:3pt;vertical-align:-1.5pt}'''
+PLATE = lambda: f'<section class="plate"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><p>This book belongs to</p><div class="rule"></div><p class="small">I wrote my first program on</p><div class="rule"></div></section>'
+def ticks(ps):
+    """One box for each lesson. Only the hardcover has it."""
+    row = lambda t, us: f'<h2>{esc(t)}</h2><p>' + ' '.join(f'<span><i></i>{esc(u.title)}</span>' for u in us) + '</p>'
+    return '<section class="ch ticks" id="progress"><p class="run">Progress</p><h1>What I have done</h1><p>Tick a box when the program ran on your own computer, or when you could explain the page to somebody else.</p>' + ''.join(row(t, [u for u in us if u.kind not in ('opener', 'answers', 'research')]) for t, _, us in ps) + '</section>'
+
 def pdf(which, only=None):
+    hard = which.startswith('hard-'); which = which.removeprefix('hard-')
     import weasyprint
     if only: ps = [(LANG[only]['name'], '', lang_units(only))]
     else: ps = parts(which)
@@ -198,21 +210,25 @@ def pdf(which, only=None):
             n += u.kind == 'lesson'; num = f'<p class="num">{esc(u.group)} {n}</p>' if u.kind == 'lesson' else ''
             h.append(f'<section class="ch {u.kind}" id="{u.id}"><p class="run">{esc(u.group if u.group != u.title else TITLE)}</p>{num}<h1>{esc(u.title)}</h1>{for_print(u, ids, live)}</section>')
     if ix and not only: h.append('<section class="ch index" id="index"><p class="run">Index</p><h1>Index</h1><p>Where each word is explained.</p><ul>' + ''.join(f'<li>{esc(k)} ' + ', '.join(f'<a href="#{i}">{esc(g)}</a>' for g, i in v.items()) + '</li>' for k, v in sorted(ix.items(), key=lambda x: x[0].lower())) + '</ul></section>')
+    if hard: h.insert(0, PLATE()); h.append(ticks(ps))
     shots(); doc = f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}</title><meta name="author" content="{AUTHOR}"></head><body class="{which}">{"".join(h)}</body></html>'
     if not live:  # paper is black and white, so the pictures are too
         from PIL import Image
         g = f'{tempfile.gettempdir()}/lk-grey'; os.makedirs(g, exist_ok=True)
         def grey(m): f = f'{g}/{os.path.basename(m[1])}'; Image.open(os.path.join(OUT, m[1].removeprefix("file://"))).convert('L').save(f, quality=93); return f'src="file://{f}"'
         doc = re.sub(r'src="([^"]+[.](?:png|jpg))"', grey, doc)
-    r = weasyprint.HTML(string=doc, base_url=f'{OUT}/').render(**css())
+    k = css()
+    if hard: k['stylesheets'].append(weasyprint.CSS(string=HARD, font_config=k['font_config']))
+    r = weasyprint.HTML(string=doc, base_url=f'{OUT}/').render(**k)
     n = len(r.pages); where = {p: i for i, pg in reversed(list(enumerate(r.pages, 1))) for p in pg.anchors}
-    f = f'{tempfile.gettempdir()}/book-{only}.pdf' if only else f'{OUT}/pdf/learnkernel-{which}.pdf'; os.makedirs(os.path.dirname(f), exist_ok=True)
+    f = f'{tempfile.gettempdir()}/book-{only}.pdf' if only else f'{OUT}/pdf/learnkernel-{which}{"-hardcover" * hard}.pdf'; os.makedirs(os.path.dirname(f), exist_ok=True)
     r.write_pdf(f, **({} if live else {'metadata': r.metadata}))
     if which == 'full':
         from pypdf import PdfReader, PdfWriter; import cover
         w = PdfWriter(clone_from=f); w.insert_page(PdfReader(cover.draw('front')).pages[0], 0); w.page_labels  # the cover has no number
         w.set_page_label(0, 0, prefix='Cover'); w.set_page_label(1, len(w.pages) - 1, style='/D', start=1); w.write(f)
-    if which in VOLS: import cover; cover.draw(which, n); cover.draw(which, n, True)
+    if hard: import cover; assert n <= 550, f'{n} pages: Amazon prints hardcovers up to 550'; cover.hard(which, n + n % 2)
+    elif which in VOLS: import cover; cover.draw(which, n); cover.draw(which, n, True)
     if not live:  # printers don't want links or bookmarks in the file
         from pypdf import PdfWriter
         w = PdfWriter(clone_from=f); w.remove_links()
