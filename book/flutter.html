@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter, Frameworks | The LearnKernel book</title>
+<meta name="description" content="Build phone, web and desktop apps from one set of code.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/flutter.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Frameworks: chapters</summary><ol><li><a href="react.html">React</a></li><li><a href="nextjs.html">Next.js</a></li><li><a href="vue.html">Vue</a></li><li><a href="svelte.html">Svelte</a></li><li><a href="angular.html">Angular</a></li><li><a href="tailwind.html">Tailwind CSS</a></li><li><a href="nodejs.html">Node.js</a></li><li><a href="express.html">Express</a></li><li><a href="django.html">Django</a></li><li><a href="flask.html">Flask</a></li><li><a href="fastapi.html">FastAPI</a></li><li><a href="laravel.html">Laravel</a></li><li><a href="spring-boot.html">Spring Boot</a></li><li><a href="aspnet-core.html">ASP.NET Core</a></li><li><a href="react-native.html">React Native</a></li><li><a href="flutter.html" aria-current=page>Flutter</a></li><li><a href="godot.html">Godot</a></li><li><a href="unity.html">Unity</a></li><li><a href="unreal.html">Unreal Engine</a></li><li><a href="numpy.html">NumPy</a></li><li><a href="pandas.html">pandas</a></li><li><a href="scikit-learn.html">scikit-learn</a></li><li><a href="pytorch.html">PyTorch</a></li><li><a href="langchain.html">LangChain</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="framework"><p class="num">Frameworks</p><i class="mark"><img src="../assets/lang/flutter.svg" alt="" width="44" height="44"></i><h1>Flutter</h1><p class="lead">Build phone, web and desktop apps from one set of code.</p><p>Last checked: 2026-12-29</p>
+<h2 id="flutter--what-it-is">What it is</h2>
+<p>Flutter is Google's toolkit for building app screens, using a language called Dart. You build a screen by putting small pieces called widgets inside each other. When your data changes, you tell Flutter and it redraws what needs to change. The same code can run on phones, the web and computers.</p>
+<p><strong>Good for:</strong> Apps that should look and behave much the same on Android and iPhone, made by one small team. It also suits apps with custom looking screens.</p>
+<p><strong>Not for:</strong> For a website that is mostly text and should be found by search engines, use HTML or a web framework. For an app that lives on one platform and leans on its newest features, use Kotlin for Android or Swift for iPhone.</p>
+<p><strong>Before you start:</strong> Know basic programming, such as variables, functions, lists and classes, which you can also learn through Dart.</p>
+<h2 id="flutter--the-same-small-program">The same small program</h2>
+<pre class="src" tabindex="0"><span class="k">import</span><span class="w"> </span><span class="s1">'package:material_ui/material_ui.dart'</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">prices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s1">'tea'</span><span class="o">:</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'cake'</span><span class="o">:</span><span class="w"> </span><span class="m">4</span><span class="p">,</span><span class="w"> </span><span class="s1">'bread'</span><span class="o">:</span><span class="w"> </span><span class="m">3</span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">cheap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prices</span><span class="p">.</span><span class="n">entries</span><span class="p">.</span><span class="n">where</span><span class="p">((</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">3</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">runApp</span><span class="p">(</span>
+<span class="w">    </span><span class="n">MaterialApp</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">home:</span><span class="w"> </span><span class="n">Scaffold</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">body:</span><span class="w"> </span><span class="n">Center</span><span class="p">(</span>
+<span class="w">          </span><span class="nl">child:</span><span class="w"> </span><span class="n">Column</span><span class="p">(</span>
+<span class="w">            </span><span class="nl">mainAxisSize:</span><span class="w"> </span><span class="n">MainAxisSize</span><span class="p">.</span><span class="n">min</span><span class="p">,</span>
+<span class="w">            </span><span class="nl">children:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">              </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">cheap</span><span class="p">)</span><span class="w"> </span><span class="n">Text</span><span class="p">(</span><span class="s1">'</span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="n">key</span><span class="si">}</span><span class="s1"> </span><span class="si">${</span><span class="n">e</span><span class="p">.</span><span class="n">value</span><span class="si">}</span><span class="s1">'</span><span class="p">),</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">          </span><span class="p">),</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">      </span><span class="p">),</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">  </span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">tea 2
+bread 3</pre>
+<p>The screen is widgets inside widgets, and a plain for loop chooses which lines to add.</p>
+<p>Tested: yes: Flutter 3.50.4 (Dart 3.14.4) with material_ui; flutter analyze found no issues and a widget test read tea 2 and bread 3. Not run on a phone or emulator</p>
+<h2 id="flutter--path">Path</h2>
+<h3 id="flutter--ring-3-first-screen">Ring 3: First screen</h3>
+<p>Project: A card with your name, a line about you and an icon</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.flutter.dev/get-started/quick">Install and first app</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Get something running before reading theory</td>
+</tr>
+<tr>
+<td><a href="https://dart.dev/language">Dart basics</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>The language every Flutter screen is written in</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/ui/widgets-intro">Widgets</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Everything you see is built from these</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/ui/layout">Layouts</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Put things in rows, columns and boxes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flutter--ring-2-make-it-respond">Ring 2: Make it respond</h3>
+<p>Project: A to-do list where you add, tick and remove items</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.flutter.dev/ui/interactivity">Taps and state</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Make the screen change when someone taps</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/cookbook/lists/long-lists">Lists</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Show many items and scroll through them</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/cookbook/forms/validation">Forms</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Read and check what people type</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/cookbook/navigation/navigation-basics">Moving between screens</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Open a new screen and come back</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/cookbook/design/themes">Themes</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Set colours and fonts in one place</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flutter--ring-1-build-a-real-app">Ring 1: Build a real app</h3>
+<p>Project: A weather app that fetches data and remembers your city</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://dart.dev/libraries/async/async-await">Async and await</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Wait for slow things without freezing the app</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/cookbook/networking/fetch-data">Fetching data</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Get information from the internet</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/data-and-backend/serialization/json">JSON</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Turn server answers into Dart objects</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/intro">Managing state</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Share data between screens without a mess</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/cookbook/persistence/key-value">Saving on the device</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Keep settings after the app closes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flutter--ring-0-ready-for-work">Ring 0: Ready for work</h3>
+<p>Project: Add tests to the weather app and build a release version</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.flutter.dev/cookbook/testing/widget/introduction">Widget tests</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Check screens still work after changes</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/app-architecture/guide">App architecture</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Keep a growing app easy to change</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/tools/devtools">DevTools</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Find slow or broken parts of your app</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/deployment/android">Releasing on Android</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Turn your project into an app people install</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="flutter--what-ai-gets-wrong">What AI gets wrong</h2>
+<ul>
+<li>AI may import package:flutter/material.dart, which is now deprecated. Ask for the material_ui package and Flutter 3.50 code (<a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui">source</a>).</li>
+<li>AI may write withOpacity() for see-through colours. Ask for withValues(alpha: ...) instead (<a href="https://docs.flutter.dev/release/breaking-changes/wide-gamut-framework">source</a>).</li>
+<li>AI may use WillPopScope to handle the back button. Ask for PopScope (<a href="https://docs.flutter.dev/release/breaking-changes/android-predictive-back">source</a>).</li>
+</ul>
+<p>Ask today: Explain this widget tree line by line, then let me change one thing myself and check my answer.</p>
+<h2 id="flutter--how-much-it-is-used">How much it is used</h2>
+<ul>
+<li>The Flutter team reports over one million Flutter apps published on Google Play. (<a href="https://flutter.dev/blog/whats-new-in-flutter-3-50">source</a>)</li>
+</ul>
+<h2 id="flutter--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://docs.flutter.dev/learn/pathway">Flutter learning pathway, Flutter team</a>. Official path with Dart and Flutter tutorials in order</li>
+<li><a href="https://docs.flutter.dev/">Flutter documentation</a>. Guides and recipes for almost every task</li>
+<li><a href="https://dart.dev/language">Dart language tour, Dart team</a>. Learn the language with short examples</li>
+<li><a href="https://codelabs.developers.google.com/codelabs/flutter-codelab-first">Your first Flutter app, Google Codelabs</a>. Build a small app step by step</li>
+</ul>
+<h2 id="flutter--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://codewithandrea.com/courses/flutter-foundations">Flutter Foundations, Code with Andrea</a></td>
+<td>Builds one larger app, updated April 2025, before material_ui</td>
+<td>$59 for the shorter pack, $99 complete</td>
+<td><a href="https://codewithandrea.com/courses/flutter-foundations">codewithandrea.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="flutter--books">Books</h2>
+<ul>
+<li><a href="https://www.packtpub.com/en-us/product/flutter-for-beginners-9781805803645">Flutter for Beginners (4th edition), Thomas Bailey and Alessandro Biessek</a>. A 2026 book that starts from zero. Paid</li>
+<li><a href="https://www.kodeco.com/books/flutter-apprentice/v2.0">Flutter Apprentice, Kodeco</a>. Project based book, check its Flutter version first. Paid</li>
+</ul>
+<h2 id="flutter--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=2kjp9yAKpT4">Welcome to the Dart and Flutter tutorial!</a>, Flutter. The official short welcome to Dart and Flutter</li>
+<li><a href="https://www.youtube.com/watch?v=sE1M2EayFes">First steps with Flutter</a>, Flutter. Official first steps, from setup to first app</li>
+<li><a href="https://www.youtube.com/watch?v=3kaGC_DrUnw">The Ultimate Flutter Tutorial for Beginners - 2025 Full Course</a>, Flutter Mapp. Long beginner course from 2025, imports differ slightly now</li>
+<li><a href="https://www.youtube.com/watch?v=96SavUZS-48">Flutter Beginner Tutorial 2026: Build Your First App (Setup + Modern Best Practices) 🚀</a>, Tech With Sam. Short 2026 setup and first app walkthrough</li>
+</ul>
+<h2 id="flutter--repositories">Repositories</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/flutter/samples">flutter/samples</a></td>
+<td>Official example apps to read and run</td>
+<td>19k</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td><a href="https://github.com/flutter/codelabs">flutter/codelabs</a></td>
+<td>Code behind the official step by step lessons</td>
+<td>2.1k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/brianegan/flutter_architecture_samples">brianegan/flutter_architecture_samples</a></td>
+<td>One to-do app built in several styles</td>
+<td>8.9k</td>
+<td>2025-11-06</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Solido/awesome-flutter">Solido/awesome-flutter</a></td>
+<td>A long list of packages and guides</td>
+<td>62k</td>
+<td>2026-09-03</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="flutter--frameworks-and-libraries">Frameworks and libraries</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/flutter/flutter">flutter/flutter</a></td>
+<td>The framework itself</td>
+<td>182k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/flutter/packages">flutter/packages</a></td>
+<td>Official add-ons, including routing with go_router</td>
+<td>5.4k</td>
+<td>2026-12-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rrousselGit/riverpod">rrousselGit/riverpod</a></td>
+<td>A popular way to manage shared data</td>
+<td>7.5k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/felangel/bloc">felangel/bloc</a></td>
+<td>Another common way to manage state</td>
+<td>12k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cfug/dio">cfug/dio</a></td>
+<td>Talk to servers with more features</td>
+<td>13k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/simolus3/drift">simolus3/drift</a></td>
+<td>Store data in a local database</td>
+<td>3.3k</td>
+<td>2026-12-28</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="flutter--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap">2015</td>
+<td>An early version called Sky was shown at the Dart developer summit</td>
+<td><a href="https://en.wikipedia.org/wiki/Flutter_%28software%29">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2017</td>
+<td>The first alpha release came out</td>
+<td><a href="https://en.wikipedia.org/wiki/Flutter_%28software%29">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2018</td>
+<td>Flutter 1.0, the first stable release, arrived</td>
+<td><a href="https://developers.googleblog.com/2018/12/flutter-10-googles-portable-ui-toolkit.html">developers.googleblog.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2021</td>
+<td>Flutter 2 added the web and desktop to the plan</td>
+<td><a href="https://developers.googleblog.com/2021/03/announcing-flutter-2.html">developers.googleblog.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2022</td>
+<td>Flutter 3 made macOS and Linux apps stable</td>
+<td><a href="https://flutter.dev/blog/introducing-flutter-3">flutter.dev</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2023</td>
+<td>Dart 3 made null safety apply to all code</td>
+<td><a href="https://dart.dev/blog/announcing-dart-3">dart.dev</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>Flutter 3.50 moved Material and Cupertino designs into separate packages</td>
+<td><a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui">docs.flutter.dev</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="flutter--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://docs.flutter.dev/">Flutter documentation</a>. The official guides</li>
+<li><a href="https://docs.flutter.dev/release/release-notes">Flutter release notes</a>. See what each version changed</li>
+<li><a href="https://docs.flutter.dev/release/breaking-changes">Breaking changes</a>. Check when old code stops working</li>
+<li><a href="https://dart.dev/language">Dart documentation</a>. The official language guide</li>
+</ul>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="react-native.html"><small>Before</small>React Native</a><a class="next" href="godot.html"><small>Next</small>Godot</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

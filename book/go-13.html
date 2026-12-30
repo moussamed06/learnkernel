@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers, Go | The LearnKernel book</title>
+<meta name="description" content="Answers. A free chapter on Go for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/go-13.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Go: chapters</summary><ol><li><a href="go.html">About Go</a></li><li><a href="go-01.html">Your first program</a></li><li><a href="go-02.html">Values and names</a></li><li><a href="go-03.html">Choosing and repeating</a></li><li><a href="go-04.html">Slices and maps</a></li><li><a href="go-05.html">Functions and errors</a></li><li><a href="go-06.html">Structs, methods and interfaces</a></li><li><a href="go-07.html">Text, files and JSON</a></li><li><a href="go-08.html">Many things at once</a></li><li><a href="go-09.html">A web server</a></li><li><a href="go-10.html">Tests, modules and generics</a></li><li><a href="go-11.html">Project: a thousand lamps</a></li><li><a href="go-12.html">Quick reference</a></li><li><a href="go-13.html" aria-current=page>Answers</a></li><li><a href="go-more.html">Go: path, courses and books</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="answers"><p class="num">Go</p><h1>Answers</h1><h3 id="go-13--your-first-program">Your first program</h3>
+<ol>
+<li><code>9 - 7 = 2</code>. The first part is in quotes and is printed as it stands. <code>Println</code> puts the space before the 2.</li>
+<li>The <code>{</code> stands on its own line, <code>println</code> needs a capital <code>P</code>, and the text has no closing quote. Go reports only some of them at a time, because the missing quote confuses it about everything after.</li>
+<li><code>Print</code> adds no new line, and between two texts it adds no space either, so you get both words stuck together. <code>Println</code> gives two lines.</li>
+<li>Yours will have other names in it. The sum goes outside the quotes: <code>fmt.Println(&quot;Steps:&quot;, 11*18)</code> prints <code>Steps: 198</code>.</li>
+</ol>
+<h3 id="go-13--values-and-names">Values and names</h3>
+<ol>
+<li>
+<p><code>8 5</code>. <code>b := a</code> copies the value that <code>a</code> has at that moment. Later changes to <code>a</code> don’t reach it.</p>
+</li>
+<li>
+<p><code>1000 / 36</code> is 27, and <code>1000 % 36</code> is 28. Both are whole numbers, so <code>/</code> gives full crates without any rounding.</p>
+</li>
+<li>
+<p>Convert first, since <code>7 / 9</code> alone would be 0. <code>fmt.Printf(&quot;%.1f%%\n&quot;, float64(7)/float64(9)*100)</code> prints <code>77.8%</code>.</p>
+</li>
+<li>
+<p><code>:=</code> makes a new variable, and <code>burning</code> exists already. Write <code>burning = 8</code>, or give the second one another name and print that one too, since Go refuses an unused variable.</p>
+</li>
+<li>
+<p>Floats can’t hold 1.64 exactly, and in a long bill the tiny errors add up. Whole cents are exact.</p>
+<pre class="src one" tabindex="0"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="s">"fmt"</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">cents</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">35</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">164</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Printf</span><span class="p">(</span><span class="s">"%d.%02d euros\n"</span><span class="p">,</span><span class="w"> </span><span class="nx">cents</span><span class="o">/</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="nx">cents</span><span class="o">%</span><span class="mi">100</span><span class="p">)</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">57.40 euros</pre>
+<p><code>%02d</code> fills up with a zero, so that 5 cents become <code>05</code>.</p>
+</li>
+</ol>
+<h3 id="go-13--choosing-and-repeating">Choosing and repeating</h3>
+<ol>
+<li><code>10 7 4 1</code>. After 1 comes -2, which is not greater than 0.</li>
+<li>Move the <code>tries++</code>. Take it out of the <code>for</code> line, which becomes <code>for in.Scan() {</code>, set <code>tries := 0</code> before it, and write <code>tries++</code> after the check for errors. <code>continue</code> then jumps over it.</li>
+<li>A <code>switch</code> without a value does it, with <code>case n%15 == 0:</code> at the top, then 3, then 5, and <code>default:</code> for the plain number. The case for both has to come first. If “every third” came first, 15 would stop there and never sound the horn.</li>
+<li>The wind starts at 70 and only grows, so it is always above 60. The step has to move towards the end of the loop, here with <code>wind--</code>.</li>
+</ol>
+<h3 id="go-13--slices-and-maps">Slices and maps</h3>
+<ol>
+<li>
+<p><code>[6 7 8]</code>, <code>[5]</code> and <code>[]</code>. The last one starts at 1 and stops before 1.</p>
+</li>
+<li>
+<p>A missing count is 0, so <code>++</code> works for a name it has never seen.</p>
+<pre class="src one" tabindex="0"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
+<span class="w">	</span><span class="s">"fmt"</span>
+<span class="w">	</span><span class="s">"strings"</span>
+<span class="p">)</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">log</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="s">"Hest Gannet Hest Lamb Hest Gannet"</span>
+<span class="w">	</span><span class="nx">faults</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kt">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">int</span><span class="p">{}</span>
+<span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">strings</span><span class="p">.</span><span class="nx">Fields</span><span class="p">(</span><span class="nx">log</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">faults</span><span class="p">[</span><span class="nx">name</span><span class="p">]</span><span class="o">++</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">faults</span><span class="p">)</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">map[Gannet:2 Hest:3 Lamb:1]</pre>
+<p><code>Println</code> shows a map with its keys sorted, although a loop wouldn’t.</p>
+</li>
+<li>
+<p>The zero value of a map is <code>nil</code>. You can read from it but not write to it. Make a real one: <code>oil := map[string]int{}</code>.</p>
+</li>
+<li>
+<p>The average is 61.4, from <code>float64(sum) / float64(len(week))</code>. Convert before dividing, or you get 61.0. The boat stayed in on one day, the one with 95. The day with exactly 90 doesn’t count, and limits like that deserve a second look in every program.</p>
+</li>
+</ol>
+<h3 id="go-13--functions-and-errors">Functions and errors</h3>
+<ol>
+<li>
+<p>The function is <code>return c*9/5 + 32</code>, and because <code>c</code> is a float, no whole-number division sneaks in. The results are 32, 65.3 and 212.</p>
+</li>
+<li>
+<p><code>three</code>, <code>two</code>, <code>one</code>. Deferred calls run last in, first out, like plates from a pile. That is what you want when the second thing depends on the first.</p>
+</li>
+<li>
+<p><code>n[0]</code> on an empty slice would panic, so that check comes first.</p>
+<pre class="src" tabindex="0"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="p">(</span>
+<span class="w">	</span><span class="s">"errors"</span>
+<span class="w">	</span><span class="s">"fmt"</span>
+<span class="p">)</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">minMax</span><span class="p">(</span><span class="nx">n</span><span class="w"> </span><span class="p">[]</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nx">errors</span><span class="p">.</span><span class="nx">New</span><span class="p">(</span><span class="s">"no numbers"</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="nx">low</span><span class="p">,</span><span class="w"> </span><span class="nx">high</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">n</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nx">n</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">low</span><span class="p">,</span><span class="w"> </span><span class="nx">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="nx">low</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">),</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nx">high</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="nx">low</span><span class="p">,</span><span class="w"> </span><span class="nx">high</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span>
+<span class="p">}</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">minMax</span><span class="p">([]</span><span class="kt">int</span><span class="p">{</span><span class="mi">34</span><span class="p">,</span><span class="w"> </span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">}))</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">minMax</span><span class="p">(</span><span class="kc">nil</span><span class="p">))</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">20 95 &lt;nil&gt;
+0 0 no numbers</pre>
+<p><code>min</code> and <code>max</code> are built in. Starting with <code>low := 0</code> is the usual mistake: then the lowest wind of the week is always 0.</p>
+</li>
+<li>
+<p>If <code>err</code> is <code>nil</code>, calling <code>Error()</code> on it panics. And any change to the text, or another lighthouse, makes the comparison false. <code>errors.Is(err, ErrEmpty)</code> has neither problem.</p>
+</li>
+</ol>
+<h3 id="go-13--structs-methods-and-interfaces">Structs, methods and interfaces</h3>
+<ol>
+<li>It says that <code>Oil</code> does not implement <code>Power</code>, and names the missing method. The error appears at each call of <code>warn</code>, where the value has to fit, and not at the type itself.</li>
+<li>Yes. <code>append</code> gives a new slice that must be stored in the original keeper: <code>func (k *Keeper) Visit(name string) { k.Visited = append(k.Visited, name) }</code>.</li>
+<li><code>func (c Celsius) String() string { return fmt.Sprintf(&quot;%.1f °C&quot;, float64(c)) }</code>. The <code>float64(c)</code> is there for safety. With <code>%v</code> and plain <code>c</code>, <code>Sprintf</code> would call <code>String</code> again, which calls <code>Sprintf</code>, until the program dies.</li>
+<li><code>func (g Generator) Nights() int { return g.Diesel / (g.PerHour * 10) }</code>. With 90 litres that is 90 / 20, so 4 nights, and <code>warn</code> speaks up. <code>Power</code> and <code>warn</code> stay as they are.</li>
+<li><code>30 20</code>. <code>b</code> is a copy and goes its own way. <code>c</code> points at <code>a</code>, so changing <code>c.Oil</code> changes <code>a</code>.</li>
+</ol>
+<h3 id="go-13--text-files-and-json">Text, files and JSON</h3>
+<ol>
+<li>Keep the loop, and print <code>name</code> where <code>Atoi</code> returns an error. Only <code>Lamb Holm</code> appears. The empty line has no comma and is skipped before that.</li>
+<li>The name disappears from the JSON, since the package sees only fields with capital letters. The program doesn’t complain, though <code>go vet</code> does.</li>
+<li>Loop over <code>strings.Fields(name)</code> and add <code>string([]rune(word)[0])</code> for each word. <code>Fields</code> copes with double spaces, which <code>strings.Split(name, &quot; &quot;)</code> doesn’t. The detour through runes keeps a first letter such as <code>Ø</code> whole.</li>
+<li>The error says that a string can’t go into the field <code>litres</code> of type <code>int</code>. The sender put quotes around the number. JSON keeps <code>95</code> and <code>&quot;95&quot;</code> apart, and Go holds the sender to it.</li>
+</ol>
+<h3 id="go-13--many-things-at-once">Many things at once</h3>
+<ol>
+<li>
+<p>All three started at almost the same moment. Gannet Rock needed 100 milliseconds, the least, so it finished first. The order of starting says nothing about the order of finishing.</p>
+</li>
+<li>
+<p>Start it with <code>wg.Go(func() { fmt.Println(&quot;Hest answered&quot;) })</code> and call <code>wg.Wait()</code> before <code>main</code> ends. <code>time.Sleep</code> would only make the mistake rarer.</p>
+</li>
+<li>
+<p>One send for each goroutine, one receive for each in <code>main</code>.</p>
+<pre class="src" tabindex="0"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="s">"fmt"</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nx">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">lists</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="p">[][]</span><span class="kt">int</span><span class="p">{{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">100</span><span class="p">}}</span>
+<span class="w">	</span><span class="nx">sums</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nb">make</span><span class="p">(</span><span class="kt">chan</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span>
+<span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">list</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">lists</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">go</span><span class="w"> </span><span class="kd">func</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">sum</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">			</span><span class="k">for</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">list</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">n</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">			</span><span class="nx">sums</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nx">sum</span>
+<span class="w">		</span><span class="p">}()</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="nx">total</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="k">range</span><span class="w"> </span><span class="nx">lists</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="o">&lt;-</span><span class="nx">sums</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="nx">fmt</span><span class="p">.</span><span class="nx">Println</span><span class="p">(</span><span class="nx">total</span><span class="p">)</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">136</pre>
+<p>No mutex is needed, because only <code>main</code> touches <code>total</code>.</p>
+</li>
+<li>
+<p>Adding a key can rearrange the whole map inside, and another goroutine may be in the middle of using it. Go often notices and stops the program with <code>concurrent map writes</code>. Put a mutex around the map, or let each goroutine send its result over a channel to one that owns the map.</p>
+</li>
+<li>
+<p>The underscore throws <code>cancel</code> away. The context then keeps its timer until the limit is reached, even if the work ended long before. In a server that handles many requests, those add up.</p>
+</li>
+</ol>
+<h3 id="go-13--a-web-server">A web server</h3>
+<ol>
+<li>
+<p>405, Method Not Allowed. The path exists, but only for <code>GET</code>. If you hadn’t written the method in the pattern, the handler would answer to everything.</p>
+</li>
+<li>
+<p>Encode straight into <code>w</code>:</p>
+<pre class="src one" tabindex="0"><span class="kd">func</span><span class="w"> </span><span class="nx">allOil</span><span class="p">(</span><span class="nx">w</span><span class="w"> </span><span class="nx">http</span><span class="p">.</span><span class="nx">ResponseWriter</span><span class="p">,</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">*</span><span class="nx">http</span><span class="p">.</span><span class="nx">Request</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">w</span><span class="p">.</span><span class="nx">Header</span><span class="p">().</span><span class="nx">Set</span><span class="p">(</span><span class="s">"Content-Type"</span><span class="p">,</span><span class="w"> </span><span class="s">"application/json"</span><span class="p">)</span>
+<span class="w">	</span><span class="nx">json</span><span class="p">.</span><span class="nx">NewEncoder</span><span class="p">(</span><span class="nx">w</span><span class="p">).</span><span class="nx">Encode</span><span class="p">(</span><span class="nx">oil</span><span class="p">)</span>
+<span class="p">}</span></pre>
+<p>Register it with <code>mux.HandleFunc(&quot;GET /oil&quot;, allOil)</code>. A header set after the first write is ignored, because the headers have already left.</p>
+</li>
+<li>
+<p>It waits for the lock that its own caller holds, for ever. A Go mutex doesn’t know who locked it. Lock in the outer method, and let the inner helper expect a lock that is already held.</p>
+</li>
+<li>
+<p>Use random codes. <code>rand.Text()[:8]</code> gives eight letters and digits, and you check that the code isn’t taken. Then a short link isn’t secret, but nobody finds it by counting.</p>
+</li>
+</ol>
+<h3 id="go-13--tests-modules-and-generics">Tests, modules and generics</h3>
+<ol>
+<li>The function says 125%, which is nonsense but true to its sum. An error would be more honest. Whoever uses the report decides, and the test is where that decision is written down.</li>
+<li><code>on*100/total</code> works from left to right: 3 times 100 is 300, divided by 4 is 75. With <code>on/total*100</code> the division came first, and its rest was already gone.</li>
+<li>His function is fine for one small program. <code>go test</code> also finds all tests by itself, runs one of them by name, keeps test code out of the finished program, and tells other tools whether it failed.</li>
+<li>Both can live in the package <code>oil</code>. <code>main.go</code> can call only <code>oil.Nights</code>, since <code>roundUp</code> starts with a small letter.</li>
+</ol>
+<h3 id="go-13--project-a-thousand-lamps">Project: a thousand lamps</h3>
+<ol>
+<li>
+<p>One worker needs over 20 seconds. A thousand are not ten times faster than a hundred: starting connections costs time, your computer has a limit on open ones, and the slow lamp number 7 holds up the end in every case.</p>
+</li>
+<li>
+<p>Between the tries, listen to the context as well.</p>
+<pre class="src one" tabindex="0"><span class="kd">func</span><span class="w"> </span><span class="nx">checkTwice</span><span class="p">(</span><span class="nx">ctx</span><span class="w"> </span><span class="nx">context</span><span class="p">.</span><span class="nx">Context</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="o">*</span><span class="nx">http</span><span class="p">.</span><span class="nx">Client</span><span class="p">,</span>
+<span class="w">	</span><span class="nx">url</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="nx">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="nx">first</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">check</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="nx">url</span><span class="p">)</span>
+<span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">first</span><span class="p">.</span><span class="nx">Err</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">first</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="k">select</span><span class="w"> </span><span class="p">{</span>
+<span class="w">	</span><span class="k">case</span><span class="w"> </span><span class="o">&lt;-</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Done</span><span class="p">():</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">first</span>
+<span class="w">	</span><span class="k">case</span><span class="w"> </span><span class="o">&lt;-</span><span class="nx">time</span><span class="p">.</span><span class="nx">After</span><span class="p">(</span><span class="mi">50</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nx">Millisecond</span><span class="p">):</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">check</span><span class="p">(</span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="nx">url</span><span class="p">)</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">}</span></pre>
+<p>Two is plenty. Programs that keep trying make a struggling server worse.</p>
+</li>
+<li>
+<p>They would be stuck. Each tries to send to <code>results</code>, nobody receives, and they stay in memory until the program ends. Give <code>checkAll</code> a context, cancel it when you leave, and let the workers send inside a <code>select</code> that also watches <code>ctx.Done()</code>.</p>
+</li>
+<li>
+<p><code>net/http</code> wraps the timeout in an error of its own, with the method and the address. <code>==</code> compares only the outer layer and says no. <code>errors.Is</code> goes through all of them.</p>
+</li>
+</ol>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="go-12.html"><small>Before</small>Go: Quick reference</a><a class="next" href="go-more.html"><small>Next</small>Go: path, courses and books</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

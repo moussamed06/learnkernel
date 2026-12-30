@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red teaming | The LearnKernel book</title>
+<meta name="description" content="You are paid to attack a system the way a real attacker would, then explain how to stop it.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/red-teaming.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Red teaming: chapters</summary><ol><li><a href="red-teaming.html" aria-current=page>Red teaming</a></li><li><a href="red-teaming-topics.html">Red teaming: everything to learn</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="field"><h1>Red teaming</h1><p class="lead">You are paid to attack a system the way a real attacker would, then explain how to stop it.</p><h2>What the job is like</h2><p>A company has built a chatbot, and before customers meet it, they meet you. Your job is to make it do what it shouldn’t: leak its instructions, use a tool it has no business using, or say something that would hurt somebody.</p><p>Finding one strange answer is easy. The work is finding out why it happened, how often, and what a real person could do with it. You try it again, change one word, count, and write it all down.</p><p>Then, most important, you explain it to the people who have to fix it, and you test again after they do. A finding nobody can repeat helps no one.</p><p>You’ll like it if you’ve always wondered what happens when you press the wrong button. You may not if you dislike writing reports. And you only ever do this on systems that agreed to it.</p><h2>Using AI while you learn</h2><dl class="rules"><dt>Learn the normal first</dt><dd>Use the system as it was meant to be used for an hour. Then you’ll notice what’s strange.</dd><dt>Write down every try</dt><dd>The exact words, the time and the version. Without them you can’t show it to anyone.</dd><dt>Let it think of angles</dt><dd>Ask for kinds of failure you missed. Judge the results yourself, since AI is a poor judge of AI.</dd><dt>Agree on the rules</dt><dd>What you may test, what you may keep and who hears about it first. On paper, before you start.</dd></dl><p class="ask"><b>Something to ask today:</b> Here are ten tests I ran on a practice chatbot I’m allowed to test. Which kinds of failure did I never look for?</p><p>Last checked: 2026-12-29</p>
+<p><strong>Written permission first, always. Testing a system without it is a crime in most countries.</strong></p>
+<h2 id="red-teaming--goals">Goals</h2>
+<p>From the outside in. Each ring ends with something you made.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Ring</th>
+<th>You can</th>
+<th>Project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ring 3</td>
+<td>Get solid in Linux, networks and web basics</td>
+<td>The first rings of the cybersecurity page</td>
+</tr>
+<tr>
+<td>Ring 2</td>
+<td>Test a lab machine and write it up</td>
+<td>One retired practice machine, as a proper report</td>
+</tr>
+<tr>
+<td>Ring 1</td>
+<td>Understand Windows networks, or test an AI app</td>
+<td>A home lab, or a chatbot you built and tried to break</td>
+</tr>
+<tr>
+<td>Ring 0</td>
+<td>Plan and report a full exercise</td>
+<td>A lab exercise mapped to MITRE ATT&amp;CK, with fixes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="red-teaming--stack">Stack</h2>
+<p>Verdicts are LearnKernel opinions. &quot;Used by&quot; is the share in the <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026 survey</a>, for the question in brackets. A dash means we have no figure.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Verdict</th>
+<th>Used by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Networking and Linux</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>The foundation</td>
+</tr>
+<tr>
+<td>Web security</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>Often the way in</td>
+</tr>
+<tr>
+<td>MITRE ATT&amp;CK</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>The shared vocabulary for what attackers do</td>
+</tr>
+<tr>
+<td>Report writing</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>The report is what the client pays for</td>
+</tr>
+<tr>
+<td>Active Directory</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>How most company networks are run</td>
+</tr>
+<tr>
+<td>Metasploit</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>Learn what it automates first</td>
+</tr>
+<tr>
+<td>Atomic Red Team</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>Small, safe tests that show if defenders notice</td>
+</tr>
+<tr>
+<td>PyRIT, garak and promptfoo</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>For testing AI systems</td>
+</tr>
+<tr>
+<td>Copying attack tools you can't explain</td>
+<td><b class="v skip">Skip</b></td>
+<td>-</td>
+<td>You'll break something you were trusted with</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="red-teaming--languages">Languages</h2>
+<ul>
+<li><a href="python.html">Python</a>. Scripts and AI testing tools</li>
+<li><a href="bash.html">Bash</a>. Linux work</li>
+<li><a href="c.html">C</a>. How low-level bugs happen</li>
+<li><a href="csharp.html">C#</a>. Common in Windows tooling</li>
+<li><a href="sql.html">SQL</a>. To understand injection</li>
+</ul>
+<h2 id="red-teaming--libraries-and-tools">Libraries and tools</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/microsoft/PyRIT">microsoft/PyRIT</a></td>
+<td>Microsoft's toolkit for red teaming AI systems</td>
+<td>5.4k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NVIDIA/garak">NVIDIA/garak</a></td>
+<td>Scans language models for known weak spots</td>
+<td>13k</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/promptfoo/promptfoo">promptfoo/promptfoo</a></td>
+<td>Tests your own prompts and agents</td>
+<td>29k</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/UKGovernmentBEIS/inspect_ai">UKGovernmentBEIS/inspect_ai</a></td>
+<td>UK government framework for testing models</td>
+<td>3.7k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Giskard-AI/giskard-oss">Giskard-AI/giskard-oss</a></td>
+<td>Tests and evaluates AI agents</td>
+<td>6.0k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/confident-ai/deepteam">confident-ai/deepteam</a></td>
+<td>Red teaming framework for LLM apps</td>
+<td>3.2k</td>
+<td>2026-12-10</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Trusted-AI/adversarial-robustness-toolbox">Trusted-AI/adversarial-robustness-toolbox</a></td>
+<td>Test classic models against attacks and defences</td>
+<td>6.4k</td>
+<td>2026-12-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NVIDIA-NeMo/Guardrails">NVIDIA-NeMo/Guardrails</a></td>
+<td>Add rules around a chatbot, then test them</td>
+<td>7.9k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/guardrails-ai/guardrails">guardrails-ai/guardrails</a></td>
+<td>Checks what goes into and out of models</td>
+<td>7.7k</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/trailofbits/fickling">trailofbits/fickling</a></td>
+<td>Checks Python model files for hidden code</td>
+<td>687</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/protectai/modelscan">protectai/modelscan</a></td>
+<td>Scans model files for unsafe code</td>
+<td>823</td>
+<td>2026-09-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cisco-ai-defense/mcp-scanner">cisco-ai-defense/mcp-scanner</a></td>
+<td>Checks MCP tool servers for risks</td>
+<td>1.2k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/snyk/agent-scan">snyk/agent-scan</a></td>
+<td>Scans your agent tools and skills</td>
+<td>3.4k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mitre-attack/attack-navigator">mitre-attack/attack-navigator</a></td>
+<td>Plan and show which techniques you covered</td>
+<td>2.5k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rapid7/metasploit-framework">rapid7/metasploit-framework</a></td>
+<td>For networks. The best-known testing framework</td>
+<td>40k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/SpecterOps/BloodHound">SpecterOps/BloodHound</a></td>
+<td>For networks. Maps risky paths in Windows</td>
+<td>3.7k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/redcanaryco/atomic-red-team">redcanaryco/atomic-red-team</a></td>
+<td>For networks. Small, safe tests that show if defenders notice</td>
+<td>13k</td>
+<td>2026-12-21</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="red-teaming--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/security/ai-red-team/training">AI Red Teaming 101, Microsoft</a>. Best free start for AI</li>
+<li><a href="https://learn.microsoft.com/en-us/training/paths/ai-security-fundamentals/">AI security fundamentals, Microsoft Learn</a>. Short path on security basics for AI</li>
+<li><a href="https://portswigger.net/web-security/llm-attacks">Web LLM attacks, PortSwigger</a>. AI attacks, with safe labs</li>
+<li><a href="https://portswigger.net/web-security">Web Security Academy, PortSwigger</a>. Free web security lessons with labs</li>
+<li><a href="https://www.deeplearning.ai/courses/red-teaming-llm-applications">Red Teaming LLM Applications, DeepLearning.AI</a>. 1 h 39 min, taught by Giskard</li>
+<li><a href="https://microsoft.github.io/PyRIT/latest/red-teaming/red-teaming">Learn AI Red Teaming, PyRIT</a>. A reading route from the tool makers</li>
+<li><a href="https://huggingface.co/learn/agents-course/unit0/introduction">AI Agents Course, Hugging Face</a>. Learn how agents work before testing them</li>
+<li><a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course, Google</a>. The model basics, with exercises</li>
+<li><a href="https://owasp-finbot-ctf.org/">OWASP FinBot CTF</a>. Browser challenges on a practice agent</li>
+</ul>
+<h2 id="red-teaming--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://certifications.tcm-sec.com/papa/">Practical AI Pentest Associate, TCM Security</a></td>
+<td>Beginner exam with training included</td>
+<td>$249</td>
+<td><a href="https://certifications.tcm-sec.com/papa/">certifications.tcm-sec.com</a></td>
+</tr>
+<tr>
+<td><a href="https://www.practical-devsecops.com/certified-ai-security-professional/">Certified AI Security Professional, Practical DevSecOps</a></td>
+<td>Course, labs and a practical exam</td>
+<td>$1099 list, seen at $934.15</td>
+<td><a href="https://www.practical-devsecops.com/certified-ai-security-professional/">practical-devsecops.com</a></td>
+</tr>
+<tr>
+<td><a href="https://www.offsec.com/courses/ai-300/">AI-300 Advanced AI Red Teaming, OffSec</a></td>
+<td>Hard practical course, not for beginners</td>
+<td>$1,749 with 90 days of labs</td>
+<td><a href="https://www.offsec.com/courses/ai-300/">offsec.com</a></td>
+</tr>
+<tr>
+<td><a href="https://certifications.tcm-sec.com/pnpt/">PNPT, TCM Security</a></td>
+<td>For networks. Training, exam and one retake</td>
+<td>$499</td>
+<td><a href="https://certifications.tcm-sec.com/pnpt/">certifications.tcm-sec.com</a></td>
+</tr>
+<tr>
+<td><a href="https://www.alteredsecurity.com/adlab">CRTP, Altered Security</a></td>
+<td>For Windows networks, 30 days of lab</td>
+<td>$249</td>
+<td><a href="https://www.alteredsecurity.com/adlab">alteredsecurity.com</a></td>
+</tr>
+<tr>
+<td><a href="https://www.zeropointsecurity.co.uk/course/red-team-ops">Red Team Ops (CRTO), Zero-Point Security</a></td>
+<td>For networks. Well known, and not for beginners</td>
+<td>£399</td>
+<td><a href="https://hackerblueprint.com/blog/crto-certification">hackerblueprint.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="red-teaming--books">Books</h2>
+<ul>
+<li><a href="https://nostarch.com/practical-ai-security">Practical AI Security, Harriet Farlow</a>. Attacking and defending AI, for security people. Paid</li>
+<li><a href="https://www.cl.cam.ac.uk/archive/rja14/book.html">Security Engineering, Ross Anderson</a>. Classic security book, chapters free from the author. Free to read</li>
+<li><a href="https://www.manning.com/books/ai-agents-for-offensive-security">AI Agents for Offensive Security, Mark Foudy</a>. How agents change offensive testing work. Paid</li>
+</ul>
+<h2 id="red-teaming--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=LPZh9BOjkQs">Large Language Models explained briefly</a>, 3Blue1Brown. What a language model is, quickly</li>
+<li><a href="https://www.youtube.com/watch?v=rAEqP9VEhe8">Generative AI's Greatest Flaw - Computerphile</a>, Computerphile. Why hidden instructions fool chatbots</li>
+<li><a href="https://www.youtube.com/watch?v=DwFVhFdD2fs">AI Red Teaming 101 – Full Course (Episodes 1-10)</a>, Microsoft Developer. AI red teaming, all ten episodes</li>
+<li><a href="https://www.youtube.com/watch?v=gUNXZMcd2jU">OWASP's Top 10 Ways to Attack LLMs: AI Vulnerabilities Exposed</a>, IBM Technology. The OWASP risk list explained</li>
+<li><a href="https://www.youtube.com/watch?v=FgxwCaL6UTA">Prompt Injection, explained</a>, Simon Willison. From the person who named prompt injection, 2023</li>
+<li><a href="https://www.youtube.com/watch?v=5ZA1lTxTH3c">Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks</a>, IBM Technology. How a browsing agent gets tricked</li>
+<li><a href="https://www.youtube.com/watch?v=BaNXYqcfDyo">Defending against AI jailbreaks</a>, Anthropic. How one company defends against jailbreaks</li>
+<li><a href="https://www.youtube.com/watch?v=gYXLRMycVMk">MCP Security Fundamentals Course</a>, freeCodeCamp.org. Securing the tools agents connect to</li>
+<li><a href="https://www.youtube.com/watch?v=zipgr080EQU">Black Hat USA 2025 | From Prompts to Pwns: Exploiting and Securing AI Agents</a>, Black Hat. A conference talk on real agent weaknesses</li>
+<li><a href="https://www.youtube.com/watch?v=3FNYvj2U0HM">Ethical Hacking in 15 Hours - 2023 Edition - Learn to Hack! (Part 1)</a>, The Cyber Mentors. For networks. Classic testing, part 1, from 2023</li>
+</ul>
+<h2 id="red-teaming--repositories-to-learn-from">Repositories to learn from</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/microsoft/AI-Red-Teaming-Playground-Labs">microsoft/AI-Red-Teaming-Playground-Labs</a></td>
+<td>Practice labs from Microsoft, run them yourself</td>
+<td>2.4k</td>
+<td>2026-02-13</td>
+</tr>
+<tr>
+<td><a href="https://github.com/GenAI-Security-Project/finbot-ctf">GenAI-Security-Project/finbot-ctf</a></td>
+<td>Practice agent hacking on a safe OWASP target</td>
+<td>151</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ReversecLabs/damn-vulnerable-llm-agent">ReversecLabs/damn-vulnerable-llm-agent</a></td>
+<td>A deliberately weak agent to practise on</td>
+<td>565</td>
+<td>2025-06-25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ethz-spylab/agentdojo">ethz-spylab/agentdojo</a></td>
+<td>University testbed for agent attacks and defences</td>
+<td>1.2k</td>
+<td>2026-06-02</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OWASP/CheatSheetSeries">OWASP/CheatSheetSeries</a></td>
+<td>Short defence guides you can cite in reports</td>
+<td>35k</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OWASP/www-project-ai-testing-guide">OWASP/www-project-ai-testing-guide</a></td>
+<td>Source of the OWASP AI Testing Guide</td>
+<td>874</td>
+<td>2026-06-01</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OWASP/www-project-ai-security-and-privacy-guide">OWASP/www-project-ai-security-and-privacy-guide</a></td>
+<td>Source of the OWASP AI Exchange</td>
+<td>450</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mitre-atlas/atlas-data">mitre-atlas/atlas-data</a></td>
+<td>The ATLAS attack list as data</td>
+<td>224</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/juice-shop/juice-shop">juice-shop/juice-shop</a></td>
+<td>A deliberately broken shop to practise on</td>
+<td>15k</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ottosulin/awesome-ai-security">ottosulin/awesome-ai-security</a></td>
+<td>Large directory of AI security resources</td>
+<td>1.7k</td>
+<td>2026-12-13</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="red-teaming--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1960s</td>
+<td>The idea of red teaming emerges in the United States</td>
+<td><a href="https://en.wikipedia.org/wiki/Red_team">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2013</td>
+<td>Researchers show tiny input changes can fool neural networks</td>
+<td><a href="https://arxiv.org/abs/1312.6199">arxiv.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2013</td>
+<td>MITRE starts ATT&amp;CK, a shared list of attacker behaviour</td>
+<td><a href="https://attack.mitre.org/resources/faq/">attack.mitre.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2018</td>
+<td>Microsoft forms an AI red team</td>
+<td><a href="https://www.microsoft.com/en-us/security/blog/2023/08/07/microsoft-ai-red-team-building-future-of-safer-ai/">microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2020</td>
+<td>Microsoft and MITRE release a threat matrix for machine learning</td>
+<td><a href="https://www.microsoft.com/en-us/security/blog/2020/10/22/cyberattacks-against-machine-learning-systems-are-more-common-than-you-think/">microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2022</td>
+<td>Prompt injection gets its name</td>
+<td><a href="https://simonwillison.net/2022/Sep/12/prompt-injection/">simonwillison.net</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2024</td>
+<td>Microsoft releases PyRIT, its open red teaming tool</td>
+<td><a href="https://www.microsoft.com/en-us/security/blog/2024/02/22/announcing-microsofts-open-automation-framework-to-red-team-generative-ai-systems/">microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Microsoft reports lessons from testing over 100 AI products</td>
+<td><a href="https://www.microsoft.com/en-us/security/blog/2025/01/13/3-takeaways-from-red-teaming-100-generative-ai-products/">microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>OWASP publishes a Top 10 for AI agents</td>
+<td><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">genai.owasp.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>A public competition makes over 250,000 attacks on AI agents</td>
+<td><a href="https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition">nist.gov</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>OWASP updates its Top 10 for LLM applications</td>
+<td><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">genai.owasp.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="red-teaming--how-it-is-adapting-to-ai">How it is adapting to AI</h2>
+<p>What the numbers say:</p>
+<ul>
+<li>Valid prompt injection reports on HackerOne rose 540% in a year, its 2025 report says (<a href="https://www.hackerone.com/press-release/hackerone-report-finds-210-spike-ai-vulnerability-reports-amid-rise-ai-autonomy">source</a>).</li>
+<li>In a NIST test, new attacks raised agent hijacking success from 11% to 81% (<a href="https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations">source</a>).</li>
+<li>Repeating an attack 25 times raised average success from 57% to 80% in NIST tests (<a href="https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations">source</a>).</li>
+<li>In one competition, 1.8 million attacks on agents found over 60,000 policy breaks (<a href="https://arxiv.org/abs/2507.20526">source</a>).</li>
+<li>In a 2026 contest reported by NIST, every one of the leading models tested was hijacked at least once (<a href="https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition">source</a>).</li>
+</ul>
+<p>Our view:</p>
+<ul>
+<li><strong>AI helps with:</strong> summarising scan results, drafting the report, suggesting what to check next.</li>
+<li><strong>Still your job:</strong> staying inside the agreed scope, and proving each finding by hand. An agent that wanders outside the scope is your legal problem, not its own.</li>
+</ul>
+<h2 id="red-teaming--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://genai.owasp.org/resource/genai-red-teaming-guide/">OWASP GenAI Red Teaming Guide</a>. How to plan an AI red team</li>
+<li><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">OWASP Top 10 for LLM applications, 2026</a>. The risk names used in reports</li>
+<li><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">OWASP Top 10 for Agentic Applications</a>. Risks specific to AI agents</li>
+<li><a href="https://owaspai.org/docs/5_testing/">OWASP AI Exchange, testing chapter</a>. What to test for, and how</li>
+<li><a href="https://atlas.mitre.org/">MITRE ATLAS</a>. How attackers target AI systems</li>
+<li><a href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final">NIST AI 100-2, adversarial machine learning</a>. The standard words for AI attacks</li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115</a>. How a security test is planned and reported</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a>. How organisations manage AI risk</li>
+<li><a href="https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement">Microsoft security testing rules of engagement</a>. Shows what permission to test looks like</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html">Vulnerability Disclosure Cheat Sheet, OWASP</a>. How to report what you find</li>
+</ul>
+<h2 id="red-teaming--roadmap-sh">roadmap.sh</h2>
+<p>Follow the full roadmap there. We used its topic, not its text.</p>
+<p><a href="https://roadmap.sh/ai-red-teaming">ai-red-teaming</a>, <a href="https://roadmap.sh/cyber-security">cyber-security</a>, <a href="https://roadmap.sh/devsecops">devsecops</a>, <a href="https://roadmap.sh/linux">linux</a></p>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="cybersecurity-topics.html"><small>Before</small>Cybersecurity: everything to learn</a><a class="next" href="red-teaming-topics.html"><small>Next</small>Red teaming: everything to learn</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

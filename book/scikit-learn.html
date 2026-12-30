@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scikit-learn, Frameworks | The LearnKernel book</title>
+<meta name="description" content="Teach a computer to make predictions from tables of data.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/scikit-learn.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Frameworks: chapters</summary><ol><li><a href="react.html">React</a></li><li><a href="nextjs.html">Next.js</a></li><li><a href="vue.html">Vue</a></li><li><a href="svelte.html">Svelte</a></li><li><a href="angular.html">Angular</a></li><li><a href="tailwind.html">Tailwind CSS</a></li><li><a href="nodejs.html">Node.js</a></li><li><a href="express.html">Express</a></li><li><a href="django.html">Django</a></li><li><a href="flask.html">Flask</a></li><li><a href="fastapi.html">FastAPI</a></li><li><a href="laravel.html">Laravel</a></li><li><a href="spring-boot.html">Spring Boot</a></li><li><a href="aspnet-core.html">ASP.NET Core</a></li><li><a href="react-native.html">React Native</a></li><li><a href="flutter.html">Flutter</a></li><li><a href="godot.html">Godot</a></li><li><a href="unity.html">Unity</a></li><li><a href="unreal.html">Unreal Engine</a></li><li><a href="numpy.html">NumPy</a></li><li><a href="pandas.html">pandas</a></li><li><a href="scikit-learn.html" aria-current=page>scikit-learn</a></li><li><a href="pytorch.html">PyTorch</a></li><li><a href="langchain.html">LangChain</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="framework"><p class="num">Frameworks</p><i class="mark"><img src="../assets/lang/scikit-learn.svg" alt="" width="44" height="44"></i><h1>scikit-learn</h1><p class="lead">Teach a computer to make predictions from tables of data.</p><p>Last checked: 2026-12-29</p>
+<h2 id="scikit-learn--what-it-is">What it is</h2>
+<p>scikit-learn is a Python library for classic machine learning. You give it examples with their answers, it learns a pattern, and then it guesses the answer for new examples. Almost every model works the same way: fit to learn, predict to guess.</p>
+<p><strong>Good for:</strong> Predicting a number or a category from table data, such as prices, spam or customers who may leave. It is also a calm place to learn how to test whether a model is any good.</p>
+<p><strong>Not for:</strong> For images, sound, text generation or your own neural networks, pick PyTorch. If you only need to filter or add up a table, pandas is enough.</p>
+<p><strong>Before you start:</strong> Know basic Python, including lists and functions, and be happy with simple maths like averages.</p>
+<h2 id="scikit-learn--the-same-small-program">The same small program</h2>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tea"</span><span class="p">,</span> <span class="s2">"cake"</span><span class="p">,</span> <span class="s2">"bread"</span><span class="p">]</span>
+<span class="n">prices</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">]]</span>
+<span class="n">cheap</span> <span class="o">=</span> <span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">prices</span><span class="p">]</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">()</span>
+<span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">prices</span><span class="p">,</span> <span class="n">cheap</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">guess</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">prices</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="n">guess</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">tea
+bread</pre>
+<p>We write the rule only to label the examples; the model learns it in fit and applies it in predict, though real projects use far more data and test on new rows.</p>
+<p>Tested: yes, as a plain script with scikit-learn 1.10.0 on Python 3.13</p>
+<h2 id="scikit-learn--path">Path</h2>
+<h3 id="scikit-learn--ring-3-make-your-first-prediction">Ring 3: Make your first prediction</h3>
+<p>Project: Teach a model to name iris flowers from their measurements</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://scikit-learn.org/stable/install.html">Installing scikit-learn</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Set it up in its own environment</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/getting_started.html">Fit and predict</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>The two steps behind almost every model</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/datasets/toy_dataset.html">Example datasets</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Practise on small tables that come included</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/cross_validation.html">Training and test data</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Judge a model on data it never saw</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scikit-learn--ring-2-learn-the-basic-models">Ring 2: Learn the basic models</h3>
+<p>Project: Guess house prices and check how far off you are</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/tree.html">Decision trees</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Models you can read like yes or no questions</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/linear_model.html">Linear models</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>The simple baseline to try first</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/preprocessing.html">Preparing data</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Scale numbers and turn words into numbers</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">Measuring results</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Accuracy alone can fool you</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scikit-learn--ring-1-build-something-real">Ring 1: Build something real</h3>
+<p>Project: One pipeline that cleans a messy table and predicts, tested fairly</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/compose.html">Pipelines and mixed columns</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Keep cleaning and model together as one</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/impute.html">Missing values</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Real tables have holes</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/common_pitfalls.html">Data leakage</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>The mistake that makes bad models look great</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/cross_validation.html">Cross-validation</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>A steadier score than one lucky split</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/grid_search.html">Tuning settings</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Search for better settings without guessing</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="scikit-learn--ring-0-get-ready-for-work">Ring 0: Get ready for work</h3>
+<p>Project: A saved model with a short honest report on where it fails</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/ensemble.html">Random forests and boosting</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Stronger models used often on table data</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/model_persistence.html">Saving models safely</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Loading a stranger's model file can run code</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/permutation_importance.html">Explaining a model</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>See which columns the model relies on</td>
+</tr>
+<tr>
+<td><a href="https://scikit-learn.org/stable/modules/classification_threshold.html">Choosing the decision threshold</a></td>
+<td><b class="v later">Later</b></td>
+<td>Useful when one mistake costs more</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scikit-learn--what-ai-gets-wrong">What AI gets wrong</h2>
+<ul>
+<li>AI may scale or clean all your data before splitting it, which leaks the test data. Ask for the split first and a Pipeline (<a href="https://scikit-learn.org/stable/common_pitfalls.html">source</a>).</li>
+<li>AI may write LogisticRegression(penalty=...), which was deprecated in 1.8 and fails in 1.10. Ask for l1_ratio and C for version 1.10 (<a href="https://scikit-learn.org/stable/whats_new/v1.8.html">source</a>).</li>
+<li>AI may write OneHotEncoder(sparse=False), an old name. Ask for sparse_output=False (<a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html">source</a>).</li>
+</ul>
+<p>Ask today: show me how my test data could leak into training in this code, and let me try to fix it first.</p>
+<h2 id="scikit-learn--how-much-it-is-used">How much it is used</h2>
+<ul>
+<li>In the Python Developers Survey 2024, 68% of those who train or use machine learning models used scikit-learn. (<a href="https://lp.jetbrains.com/python-developers-survey-2024/">source</a>)</li>
+<li>Probabl, a company that helps look after it, reports over 200 million downloads a month. (<a href="https://www.probabl.ai/">source</a>)</li>
+</ul>
+<h2 id="scikit-learn--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://inria.github.io/scikit-learn-mooc/">Machine learning in Python with scikit-learn, Inria</a>. Made with scikit-learn developers, with exercises</li>
+<li><a href="https://www.kaggle.com/learn/intro-to-machine-learning">Intro to Machine Learning, Kaggle Learn</a>. Short lessons you run in the browser</li>
+<li><a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course, Google</a>. Clear ideas with visuals, not about scikit-learn</li>
+</ul>
+<h2 id="scikit-learn--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://zerotomastery.io/courses/machine-learning-and-data-science-bootcamp/">Machine Learning and Data Science Bootcamp, Zero To Mastery</a></td>
+<td>Long guided course with projects, also covers TensorFlow</td>
+<td>$25/month membership or $499 once</td>
+<td><a href="https://zerotomastery.io/courses/machine-learning-and-data-science-bootcamp/">zerotomastery.io</a></td>
+</tr>
+<tr>
+<td><a href="https://www.dataquest.io/path/machine-learning-in-python/">Machine Learning in Python path, Dataquest</a></td>
+<td>Practice in the browser, step by step</td>
+<td>from $33.25/month</td>
+<td><a href="https://www.dataquest.io/plans/">dataquest.io</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scikit-learn--books">Books</h2>
+<ul>
+<li><a href="https://www.statlearning.com/">An Introduction to Statistical Learning with Python, James and others</a>. Explains why the models work. Free</li>
+<li><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook, Jake VanderPlas</a>. Friendly chapter on scikit-learn, free online. Free</li>
+<li><a href="https://www.oreilly.com/library/view/hands-on-machine-learning/9798341607972/">Hands-On Machine Learning with Scikit-Learn and PyTorch, Aurélien Géron</a>. Large practical book with projects. Paid</li>
+</ul>
+<h2 id="scikit-learn--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=-IvNzmrcyUM">Simple Machine Learning Code Tutorial for Beginners with Sklearn Scikit-Learn</a>, Python Simplified. Gentle first model in under half an hour</li>
+<li><a href="https://www.youtube.com/watch?v=SW0YGA9d8y8">Python Machine Learning for Dummies: Scikit-Learn Tutorial for Beginners</a>, Code with Josh. Plain walk through for complete beginners</li>
+<li><a href="https://www.youtube.com/watch?v=SIEaLBXr0rk">Scikit-Learn Full Crash Course - Python Machine Learning</a>, NeuralNine. One sitting tour of the main tools</li>
+<li><a href="https://www.youtube.com/watch?v=hDKCxebp88A">Machine Learning with Python and Scikit-Learn – Full Course</a>, freeCodeCamp.org. Very long course for going deeper later</li>
+</ul>
+<h2 id="scikit-learn--repositories">Repositories</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/INRIA/scikit-learn-mooc">INRIA/scikit-learn-mooc</a></td>
+<td>Notebooks and exercises from the course</td>
+<td>1.5k</td>
+<td>2026-12-19</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ageron/handson-mlp">ageron/handson-mlp</a></td>
+<td>Book notebooks using scikit-learn and PyTorch</td>
+<td>2.3k</td>
+<td>2026-10-03</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jakevdp/PythonDataScienceHandbook">jakevdp/PythonDataScienceHandbook</a></td>
+<td>Free book as notebooks, some parts older</td>
+<td>51k</td>
+<td>2024-06-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/intro-stat-learning/ISLP_labs">intro-stat-learning/ISLP_labs</a></td>
+<td>Python labs for the statistics book</td>
+<td>1.5k</td>
+<td>2026-10-26</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scikit-learn--frameworks-and-libraries">Frameworks and libraries</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/scikit-learn/scikit-learn">scikit-learn/scikit-learn</a></td>
+<td>The library itself</td>
+<td>69k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/numpy/numpy">numpy/numpy</a></td>
+<td>The number arrays underneath it all</td>
+<td>34k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pandas-dev/pandas">pandas-dev/pandas</a></td>
+<td>Load and clean tables before learning</td>
+<td>51k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/matplotlib/matplotlib">matplotlib/matplotlib</a></td>
+<td>Draw your data and your results</td>
+<td>24k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/skrub-data/skrub">skrub-data/skrub</a></td>
+<td>Helps prepare messy tables for models</td>
+<td>1.7k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/optuna/optuna">optuna/optuna</a></td>
+<td>Searches for better model settings</td>
+<td>15k</td>
+<td>2026-12-11</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scikit-learn--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap">2007</td>
+<td>The project starts as a Google Summer of Code project</td>
+<td><a href="https://scikit-learn.org/stable/about.html">scikit-learn.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2010</td>
+<td>The first public release comes out</td>
+<td><a href="https://scikit-learn.org/stable/about.html">scikit-learn.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2011</td>
+<td>The team describes the library in a research journal</td>
+<td><a href="https://www.jmlr.org/papers/v12/pedregosa11a.html">jmlr.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2021</td>
+<td>Version 1.0 is released</td>
+<td><a href="https://scikit-learn.org/stable/whats_new/v1.0.html">scikit-learn.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2022</td>
+<td>Version 1.2 is released</td>
+<td><a href="https://scikit-learn.org/stable/whats_new/v1.2.html">scikit-learn.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Version 1.8 is released and deprecates an old logistic regression setting</td>
+<td><a href="https://scikit-learn.org/stable/whats_new/v1.8.html">scikit-learn.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>Version 1.10 is released</td>
+<td><a href="https://scikit-learn.org/stable/whats_new/v1.10.html">scikit-learn.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scikit-learn--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://scikit-learn.org/stable/user_guide.html">User Guide</a>. Every tool explained with examples</li>
+<li><a href="https://scikit-learn.org/stable/api/index.html">API Reference</a>. Exact settings for each class</li>
+<li><a href="https://scikit-learn.org/stable/getting_started.html">Getting Started</a>. The main ideas on one page</li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html">Common pitfalls</a>. Mistakes to avoid, from the makers</li>
+<li><a href="https://scikit-learn.org/stable/whats_new.html">Release History</a>. What changed in each version</li>
+</ul>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="pandas.html"><small>Before</small>pandas</a><a class="next" href="pytorch.html"><small>Next</small>PyTorch</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

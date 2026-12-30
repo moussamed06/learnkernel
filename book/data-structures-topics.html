@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data structures: everything to learn | The LearnKernel book</title>
+<meta name="description" content="Data structures: everything to learn. A free chapter on Data structures for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/data-structures-topics.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Data structures: chapters</summary><ol><li><a href="data-structures.html">Data structures</a></li><li><a href="data-structures-topics.html" aria-current=page>Data structures: everything to learn</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="research"><p class="num">Data structures</p><h1>Data structures: everything to learn</h1><p>The full list for the <a href="data-structures.html">Data structures and algorithms page</a>, from the outside in. Start at ring 3.</p>
+<p>Last checked: 2026-12-29</p>
+<p><strong>Learn</strong> now. <strong>Later</strong> means it can wait until something needs it. These are LearnKernel opinions.</p>
+<h2 id="data-structures-topics--ring-3-before-you-start">Ring 3: before you start</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One language</td>
+<td><b class="v learn">Learn</b></td>
+<td>Use the one you know. Python if you know none</td>
+<td><a href="https://cs50.harvard.edu/python/">pick a language: Python, JavaScript, Java, C++, C#, Go, Rust, Ruby</a>; <a href="https://docs.python.org/3/tutorial/introduction.html">language syntax</a>; <a href="https://cs50.harvard.edu/python/">programming fundamentals</a></td>
+</tr>
+<tr>
+<td>Basic code</td>
+<td><b class="v learn">Learn</b></td>
+<td>If these are hard, stop and practise them first</td>
+<td><a href="https://automatetheboringstuff.com/3e/chapter2.html">control structures</a>; <a href="https://automatetheboringstuff.com/3e/chapter4.html">functions</a>; <a href="https://cs50.harvard.edu/x/notes/0/">pseudo code</a>; <a href="https://docs.python.org/3/tutorial/classes.html">OOP basics</a></td>
+</tr>
+<tr>
+<td>Why bother</td>
+<td><b class="v learn">Learn</b></td>
+<td>The right container makes the code short and fast</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_intro.php">what are data structures</a>; <a href="https://cs50.harvard.edu/x/notes/5/">why are data structures important</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures-topics--ring-2-the-ones-you-ll-use-every-week">Ring 2: the ones you'll use every week</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic structures</td>
+<td><b class="v learn">Learn</b></td>
+<td>Most real code needs only these</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_data_arrays.php">array</a>; <a href="https://www.w3schools.com/dsa/dsa_data_linkedlists_types.php">linked lists</a>; <a href="https://www.w3schools.com/dsa/dsa_data_stacks.php">stacks</a>; <a href="https://visualgo.net/en/list">queues</a>; <a href="https://samwho.dev/hashing/">hash tables</a></td>
+</tr>
+<tr>
+<td>How slow is it</td>
+<td><b class="v learn">Learn</b></td>
+<td>Count the steps, not the seconds</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_timecomplexity_theory.php">algorithmic complexity</a>; <a href="https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/BigONotation.html">how to calculate complexity</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/AnalSpace.html">time vs space complexity</a>; <a href="https://runestone.academy/ns/books/published/pythonds3/AlgorithmAnalysis/BigONotation.html">Big-O notation</a>; <a href="https://www.bigocheatsheet.com/">common runtimes: constant, logarithmic, linear, polynomial, exponential, factorial</a></td>
+</tr>
+<tr>
+<td>Exact notation</td>
+<td><b class="v later">Later</b></td>
+<td>People say Big-O for all of these</td>
+<td><a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/AnalAsymptotic.html">asymptotic notation</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/AnalLower.html">Big-θ notation</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/AnalLower.html">Big-Ω notation</a></td>
+</tr>
+<tr>
+<td>Searching</td>
+<td><b class="v learn">Learn</b></td>
+<td>Binary search is worth writing yourself, twice</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_algo_linearsearch.php">search algorithms</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_linearsearch.php">linear search</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_binarysearch.php">binary search</a></td>
+</tr>
+<tr>
+<td>Simple sorts</td>
+<td><b class="v learn">Learn</b></td>
+<td>Slow, but they teach the idea</td>
+<td><a href="https://visualgo.net/en/sorting">sorting algorithms</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_bubblesort.php">bubble sort</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_insertionsort.php">insertion sort</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_selectionsort.php">selection sort</a></td>
+</tr>
+<tr>
+<td>Recursion</td>
+<td><b class="v learn">Learn</b></td>
+<td>A function that calls itself. Trees need it</td>
+<td><a href="https://runestone.academy/ns/books/published/pythonds3/Recursion/WhatIsRecursion.html">recursion</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures-topics--ring-1-trees-graphs-and-patterns">Ring 1: trees, graphs and patterns</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast sorts</td>
+<td><b class="v learn">Learn</b></td>
+<td>How sorting really works</td>
+<td><a href="https://runestone.academy/ns/books/published/pythonds3/SortSearch/TheMergeSort.html">merge sort</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_quicksort.php">quick sort</a>; <a href="https://www.programiz.com/dsa/divide-and-conquer">divide and conquer</a></td>
+</tr>
+<tr>
+<td>Trees</td>
+<td><b class="v learn">Learn</b></td>
+<td>Folders, menus and web pages are trees</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_theory_trees.php">tree data structures</a>; <a href="https://www.w3schools.com/dsa/dsa_data_binarytrees.php">binary trees</a>; <a href="https://visualgo.net/en/bst">binary search trees</a>; <a href="https://runestone.academy/ns/books/published/pythonds3/Trees/TreeTraversals.html">tree traversal</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_binarytrees_inorder.php">in-order traversal</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_binarytrees_preorder.php">pre-order traversal</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_binarytrees_postorder.php">post-order traversal</a></td>
+</tr>
+<tr>
+<td>Heaps</td>
+<td><b class="v learn">Learn</b></td>
+<td>Always know the smallest item</td>
+<td><a href="https://visualgo.net/en/heap">heap</a>; <a href="https://www.programiz.com/dsa/heap-sort">heap sort</a>; <a href="https://emre.me/coding-patterns/two-heaps/">two heaps</a>; <a href="https://www.hellointerview.com/learn/code/heap/kth-largest-element-in-an-array">kth element</a></td>
+</tr>
+<tr>
+<td>Graphs</td>
+<td><b class="v learn">Learn</b></td>
+<td>Maps, networks and friends of friends</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_theory_graphs.php">graph data structures</a>; <a href="https://runestone.academy/ns/books/published/pythonds3/Graphs/VocabularyandDefinitions.html">directed graph</a>; <a href="https://visualgo.net/en/graphds">undirected graph</a>; <a href="https://cp-algorithms.com/graph/breadth-first-search.html">breadth first search</a>; <a href="https://visualgo.net/en/dfsbfs">depth first search</a>; <a href="https://usaco.guide/silver/flood-fill">island traversal</a></td>
+</tr>
+<tr>
+<td>Problem patterns</td>
+<td><b class="v learn">Learn</b></td>
+<td>A handful of patterns solve most exercises</td>
+<td><a href="https://www.techinterviewhandbook.org/coding-interview-techniques/">problem solving techniques</a>; <a href="https://usaco.guide/bronze/intro-complete">brute force</a>; <a href="https://www.hellointerview.com/learn/code/two-pointers/overview">two pointer technique</a>; <a href="https://www.hellointerview.com/learn/code/sliding-window/fixed-length">sliding window technique</a>; <a href="https://www.hellointerview.com/learn/code/linked-list/overview">fast and slow pointers</a>; <a href="https://www.hellointerview.com/learn/code/intervals/overview">merge intervals</a>; <a href="https://emre.me/coding-patterns/cyclic-sort/">cyclic sort</a></td>
+</tr>
+<tr>
+<td>Practice sites</td>
+<td><b class="v learn">Learn</b></td>
+<td>Little and often. Edabit first, LeetCode later</td>
+<td><a href="https://usaco.guide/general/practicing">platforms to practice</a>; <a href="https://leetcode.com/studyplan">Leetcode</a>; <a href="https://edabit.com/">Edabit</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures-topics--ring-0-the-hard-ones">Ring 0: the hard ones</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shortest paths</td>
+<td><b class="v learn">Learn</b></td>
+<td>How a map app finds your way</td>
+<td><a href="https://visualgo.net/en/sssp">shortest path algorithms</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_graphs_dijkstra.php">Dijkstra's algorithm</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_graphs_bellmanford.php">Bellman-Ford algorithm</a>; <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">A* algorithm</a></td>
+</tr>
+<tr>
+<td>Choosing and remembering</td>
+<td><b class="v learn">Learn</b></td>
+<td>Hard at first. It does click</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_ref_greedy.php">greedy algorithms</a>; <a href="https://www.programiz.com/dsa/backtracking-algorithm">backtracking</a>; <a href="https://www.w3schools.com/dsa/dsa_ref_dynamic_programming.php">dynamic programming</a>; <a href="https://en.wikipedia.org/wiki/Randomized_algorithm">randomised algorithms</a></td>
+</tr>
+<tr>
+<td>Spanning trees</td>
+<td><b class="v later">Later</b></td>
+<td>Connect everything for the least cost</td>
+<td><a href="https://www.w3schools.com/dsa/dsa_theory_mst_minspantree.php">minimum spanning tree</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_mst_prim.php">Prim's algorithm</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_mst_kruskal.php">Kruskal's algorithm</a>; <a href="https://visualgo.net/en/ufds">disjoint set (union-find)</a></td>
+</tr>
+<tr>
+<td>Trees inside databases</td>
+<td><b class="v later">Later</b></td>
+<td>Why an index makes a query fast</td>
+<td><a href="https://use-the-index-luke.com/sql/anatomy">indexing</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/TreeIndexing.html">tree-based indexing</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/LinearIndexing.html">linear indexing</a>; <a href="https://planetscale.com/blog/btrees-and-database-indexes">B-trees, B/B+ trees</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/ISAM.html">ISAM</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/SkipList.html">skip list</a></td>
+</tr>
+<tr>
+<td>Special trees</td>
+<td><b class="v later">Later</b></td>
+<td>Learn the one your problem needs</td>
+<td><a href="https://en.wikipedia.org/wiki/List_of_data_structures">advanced data structures</a>; <a href="https://en.wikipedia.org/wiki/List_of_data_structures">complex data structures</a>; <a href="https://www.w3schools.com/dsa/dsa_data_avltrees.php">AVL trees</a>; <a href="https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/TwoThreeTree.html">2-3 trees</a>; <a href="https://www.hellointerview.com/learn/code/trie/overview">trie</a>; <a href="https://visualgo.net/en/segmenttree">segment trees</a>; <a href="https://visualgo.net/en/fenwicktree">Fenwick trees</a>; <a href="https://visualgo.net/en/suffixarray">suffix trees and arrays</a></td>
+</tr>
+<tr>
+<td>Many threads</td>
+<td><b class="v later">Later</b></td>
+<td>A different kind of hard</td>
+<td><a href="https://realpython.com/intro-to-python-threading/">multi-threaded problems</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures-topics--what-the-roadmap-misses">What the roadmap misses</h2>
+<p>We searched for these ourselves. None of them is on the roadmap we were given.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c7">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+<th>Source</th>
+<th>Ring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The ones already in your language</td>
+<td><b class="v learn">Learn</b></td>
+<td>You'll use these far more than you'll write them</td>
+<td><a href="https://docs.python.org/3/library/collections.html#collections.deque">deque</a>; <a href="https://docs.python.org/3/library/collections.html#collections.Counter">Counter</a>; <a href="https://docs.python.org/3/library/heapq.html">heapq</a>; <a href="https://docs.python.org/3/tutorial/datastructures.html#sets">sets</a></td>
+<td><a href="https://docs.python.org/3/library/collections.html">docs.python.org</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Sorting by a rule</td>
+<td><b class="v learn">Learn</b></td>
+<td>What you actually do at work</td>
+<td><a href="https://docs.python.org/3/howto/sorting.html#key-functions">sort keys</a>; <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">stable sorts</a>; <a href="https://docs.python.org/3/howto/sorting.html#sort-stability-and-complex-sorts">sorting by two things</a></td>
+<td><a href="https://docs.python.org/3/howto/sorting.html">docs.python.org</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Hash collisions</td>
+<td><b class="v learn">Learn</b></td>
+<td>Why a fast table can turn slow</td>
+<td><a href="https://samwho.dev/hashing/">hash functions</a>; <a href="https://www.w3schools.com/dsa/dsa_theory_hashtables.php">collisions</a>; <a href="https://runestone.academy/ns/books/published/pythonds3/SortSearch/Hashing.html">load factor</a>; <a href="https://runestone.academy/ns/books/published/pythonds3/SortSearch/Hashing.html">resizing</a></td>
+<td><a href="https://en.wikipedia.org/wiki/Hash_table">en.wikipedia.org</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Average cost</td>
+<td><b class="v later">Later</b></td>
+<td>One slow step can be fine</td>
+<td><a href="https://en.wikipedia.org/wiki/Amortized_analysis">amortized cost</a>; <a href="https://docs.python.org/3/faq/design.html#how-are-lists-implemented-in-cpython">growing lists</a></td>
+<td><a href="https://en.wikipedia.org/wiki/Amortized_analysis">en.wikipedia.org</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Order with dependencies</td>
+<td><b class="v later">Later</b></td>
+<td>What must be built first</td>
+<td><a href="https://cp-algorithms.com/graph/topological-sort.html">topological sort</a>; <a href="https://www.w3schools.com/dsa/dsa_algo_graphs_cycledetection.php">cycle detection</a></td>
+<td><a href="https://cp-algorithms.com/graph/topological-sort.html">cp-algorithms.com</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Working with bits</td>
+<td><b class="v later">Later</b></td>
+<td>Small tricks, some still useful</td>
+<td><a href="https://usaco.guide/silver/intro-bitwise">AND, OR, XOR</a>; <a href="https://visualgo.net/en/bitmask">masks</a></td>
+<td><a href="https://cp-algorithms.com/algebra/bit-manipulation.html">cp-algorithms.com</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Finding text</td>
+<td><b class="v later">Later</b></td>
+<td>How search inside a file works</td>
+<td><a href="https://cp-algorithms.com/string/prefix-function.html">prefix function</a>; <a href="https://cp-algorithms.com/string/prefix-function.html">KMP</a>; <a href="https://cp-algorithms.com/string/string-hashing.html">rolling hash</a></td>
+<td><a href="https://cp-algorithms.com/string/prefix-function.html">cp-algorithms.com</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Problems nobody can solve fast</td>
+<td><b class="v later">Later</b></td>
+<td>Know when to settle for good enough</td>
+<td><a href="https://algs4.cs.princeton.edu/66intractability/">NP-complete problems</a>; <a href="https://en.wikipedia.org/wiki/Approximation_algorithm">approximation</a></td>
+<td><a href="https://en.wikipedia.org/wiki/NP-completeness">en.wikipedia.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Good enough structures</td>
+<td><b class="v later">Later</b></td>
+<td>A little wrong, very small</td>
+<td><a href="https://samwho.dev/bloom-filters/">Bloom filters</a>; <a href="https://florian.github.io/count-min-sketch/">approximate counts</a></td>
+<td><a href="https://en.wikipedia.org/wiki/Bloom_filter">en.wikipedia.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Running totals</td>
+<td><b class="v learn">Learn</b></td>
+<td>Answer range questions without adding again</td>
+<td>prefix sums; difference arrays</td>
+<td><a href="https://usaco.guide/silver/prefix-sums">usaco.guide</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Next bigger item</td>
+<td><b class="v later">Later</b></td>
+<td>One stack pass replaces two nested loops</td>
+<td>monotonic stack; next greater element</td>
+<td><a href="https://www.hellointerview.com/learn/code/stack/monotonic-stack">hellointerview.com</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Guess and check</td>
+<td><b class="v later">Later</b></td>
+<td>Binary search also finds the best number</td>
+<td>binary search on the answer; monotonic yes or no tests</td>
+<td><a href="https://usaco.guide/silver/binary-search">usaco.guide</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Timing your code</td>
+<td><b class="v learn">Learn</b></td>
+<td>Measure before you believe it is fast</td>
+<td>timeit; test sizes; comparing two solutions</td>
+<td><a href="https://docs.python.org/3/library/timeit.html">docs.python.org</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Testing your answer</td>
+<td><b class="v learn">Learn</b></td>
+<td>Code that runs can still be wrong</td>
+<td>edge cases; random tests; property-based testing</td>
+<td><a href="https://hypothesis.readthedocs.io/en/latest/">hypothesis.readthedocs.io</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Remembering recent results</td>
+<td><b class="v later">Later</b></td>
+<td>Keep answers, drop the oldest ones</td>
+<td>memoization; LRU cache</td>
+<td><a href="https://docs.python.org/3/library/functools.html">docs.python.org</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Memory and speed</td>
+<td><b class="v later">Later</b></td>
+<td>The same Big O can run very differently</td>
+<td>CPU caches; memory locality</td>
+<td><a href="https://en.algorithmica.org/hpc/cpu-cache/">algorithmica.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Finding similar things</td>
+<td><b class="v later">Later</b></td>
+<td>How AI apps search by meaning</td>
+<td>nearest neighbour search; vectors; HNSW</td>
+<td><a href="https://en.wikipedia.org/wiki/Hierarchical_navigable_small_world">wikipedia.org</a></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures-topics--where-the-topics-come-from">Where the topics come from</h2>
+<p>Topic names were checked against the <a href="https://roadmap.sh/datastructures-and-algorithms">roadmap.sh datastructures-and-algorithms roadmap</a>, from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.</p>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="data-structures.html"><small>Before</small>Data structures</a><a class="next" href="blockchain.html"><small>Next</small>Blockchain</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

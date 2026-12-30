@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chance, Chance, data and AI | The LearnKernel book</title>
+<meta name="description" content="How to calculate with things you can’t know.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/chance.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Chance, data and AI: chapters</summary><ol><li><a href="statistics.html">Statistics</a></li><li><a href="chance.html" aria-current=page>Chance</a></li><li><a href="markov-chains.html">Markov chains</a></li><li><a href="ai.html">What AI is, and where it came from</a></li><li><a href="learning-from-data.html">Learning from data</a></li><li><a href="neural-networks.html">Neural networks</a></li><li><a href="language-models.html">How language models work</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="idea"><p class="num">Chance, data and AI</p><h1>Chance</h1><p class="lead">How to calculate with things you can’t know.</p><p>You need the Python lessons up to Functions, and the chapter on statistics.</p>
+<p>Two friends play with two dice. One wins when the sum is 7, the other when it is 9. Is that fair? You could look up a formula. You could also let the computer play the game a hundred thousand times and count.</p>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+
+<span class="n">games</span> <span class="o">=</span> <span class="mi">100_000</span>
+<span class="n">seven</span> <span class="o">=</span> <span class="n">nine</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">games</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="o">+</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">total</span> <span class="o">==</span> <span class="mi">7</span><span class="p">:</span>
+        <span class="n">seven</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">total</span> <span class="o">==</span> <span class="mi">9</span><span class="p">:</span>
+        <span class="n">nine</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"7: </span><span class="si">{</span><span class="n">seven</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">games</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"9: </span><span class="si">{</span><span class="n">nine</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">games</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">7: 16.8%
+9: 11.3%</pre>
+<p>Not fair at all. The <strong>probability</strong> of something is the share of times it would happen if you could repeat the situation again and again. It’s a number from 0, never, to 1, always. Playing it many times on a computer is called a <strong>simulation</strong>, and it is the best friend of everybody who forgot their school mathematics.</p>
+<p><code>random.seed(7)</code> makes the computer choose the same “random” numbers every time, so that your output matches the page. Python’s random numbers come from a formula. That’s fine for games and experiments, and unsafe for passwords. For those, use the module <code>secrets</code> (<a href="https://docs.python.org/3/library/random.html">source</a>).</p>
+<h2 id="chance--count-the-ways">Count the ways</h2>
+<p>With two dice there are only 36 results, so here you can also count them all.</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">ways</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">first</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">second</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span>
+        <span class="n">ways</span><span class="p">[</span><span class="n">first</span> <span class="o">+</span> <span class="n">second</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="k">for</span> <span class="n">total</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">13</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">total</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"#"</span> <span class="o">*</span> <span class="n">ways</span><span class="p">[</span><span class="n">total</span><span class="p">],</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ways</span><span class="p">[</span><span class="n">total</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">36</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows"> 2 # 2.8%
+ 3 ## 5.6%
+ 4 ### 8.3%
+ 5 #### 11.1%
+ 6 ##### 13.9%
+ 7 ###### 16.7%
+ 8 ##### 13.9%
+ 9 #### 11.1%
+10 ### 8.3%
+11 ## 5.6%
+12 # 2.8%</pre>
+<p>Six ways lead to 7: 1 and 6, 2 and 5, and so on. Four lead to 9. Compare the percentages with the simulation above. They agree to a fraction of a per cent, and that’s a useful habit: calculate it, simulate it, and if the two disagree, one of them has a bug.</p>
+<p>Two rules carry you a long way.</p>
+<ul>
+<li><strong>And</strong> multiplies, if one thing doesn’t influence the other. Two sixes: 1/6 × 1/6 = 1/36.</li>
+<li><strong>At least one</strong> is easier backwards. The chance of at least one six in four throws is 1 minus the chance of none: 1 − (5/6)⁴, about 52 per cent.</li>
+</ul>
+<h2 id="chance--the-coin-has-no-memory">The coin has no memory</h2>
+<p>After five heads in a row, is tails more likely?</p>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="n">tosses</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="s2">"HT"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">)]</span>
+<span class="n">after</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"H"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"T"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tosses</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="n">tosses</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">5</span><span class="p">:</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"H"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">5</span><span class="p">:</span>
+        <span class="n">after</span><span class="p">[</span><span class="n">tosses</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">after</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tails: </span><span class="si">{</span><span class="n">after</span><span class="p">[</span><span class="s1">'T'</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">sum</span><span class="p">(</span><span class="n">after</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">{'H': 15648, 'T': 15567}
+tails: 49.9%</pre>
+<p>Half, as always. The coin doesn’t know what it did before. Believing that it owes you a tails is called the gambler’s fallacy, and casinos put up big screens with the last twenty results to help you believe it.</p>
+<p>In the long run the <em>share</em> of heads comes close to a half. It gets there because old luck is buried under new tosses, and never because the coin pays anything back.</p>
+<h2 id="chance--what-is-a-bet-worth">What is a bet worth?</h2>
+<p>A lottery ticket costs 2. One in a thousand wins 500, one in ten wins 5. Multiply every result by its probability and add.</p>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span>
+
+<span class="n">prizes</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">500</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)]</span>
+<span class="n">worth</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">prize</span> <span class="o">*</span> <span class="n">chance</span> <span class="k">for</span> <span class="n">prize</span><span class="p">,</span> <span class="n">chance</span> <span class="ow">in</span> <span class="n">prizes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A ticket is worth"</span><span class="p">,</span> <span class="n">worth</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">play</span><span class="p">():</span>
+    <span class="n">luck</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">luck</span> <span class="o">&lt;</span> <span class="mf">0.001</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">500</span>
+    <span class="k">if</span> <span class="n">luck</span> <span class="o">&lt;</span> <span class="mf">0.101</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">5</span>
+    <span class="k">return</span> <span class="mi">0</span>
+
+<span class="k">for</span> <span class="n">tickets</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">1_000</span><span class="p">,</span> <span class="mi">100_000</span><span class="p">):</span>
+    <span class="n">won</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">play</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tickets</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tickets</span><span class="si">:</span><span class="s2">&gt;7</span><span class="si">}</span><span class="s2"> tickets: </span><span class="si">{</span><span class="n">won</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">tickets</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> each"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">A ticket is worth 1.0
+     10 tickets: 0.00 each
+   1000 tickets: 0.99 each
+ 100000 tickets: 1.02 each</pre>
+<p>This is the <strong>expected value</strong>: what you get per ticket if you go on for ever. You pay 2 and get 1 back. With ten tickets anything can happen. With a hundred thousand the lottery always wins, and the lottery is the one who sells a hundred thousand.</p>
+<h2 id="chance--the-test-says-yes">The test says yes</h2>
+<p>This one matters outside of games. An illness affects 1 person in 100. A test finds 90 per cent of the sick people. It also makes mistakes: 5 per cent of healthy people get a positive result. Your test is positive. How worried should you be?</p>
+<p>Guess a number before you read on.</p>
+<pre class="src one" tabindex="0"><span class="n">people</span> <span class="o">=</span> <span class="mi">10_000</span>
+<span class="n">sick</span> <span class="o">=</span> <span class="n">people</span> <span class="o">*</span> <span class="mf">0.01</span>
+<span class="n">healthy</span> <span class="o">=</span> <span class="n">people</span> <span class="o">-</span> <span class="n">sick</span>
+
+<span class="n">sick_positive</span> <span class="o">=</span> <span class="n">sick</span> <span class="o">*</span> <span class="mf">0.90</span>
+<span class="n">healthy_positive</span> <span class="o">=</span> <span class="n">healthy</span> <span class="o">*</span> <span class="mf">0.05</span>
+<span class="n">positive</span> <span class="o">=</span> <span class="n">sick_positive</span> <span class="o">+</span> <span class="n">healthy_positive</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"positive and sick:   "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sick_positive</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"positive and healthy:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">healthy_positive</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sick, if positive:    </span><span class="si">{</span><span class="n">sick_positive</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">positive</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">positive and sick:    90
+positive and healthy: 495
+sick, if positive:    15%</pre>
+<p>About 15 per cent. If you guessed 90, you’re in good company. The test is good, but there are so many healthy people that even a few mistakes among them outnumber the sick.</p>
+<p>The question “how many sick people test positive?” is a different question from “how many positive people are sick?”. Turning one into the other is what <strong>Bayes’ rule</strong> does, and counting 10,000 imaginary people is Bayes’ rule without the formula. The missing piece is always the same: how common was it to begin with?</p>
+<p>You’ll meet it again as a programmer. A filter that finds 99 per cent of all fraud is no use if every alarm it raises is an honest customer.</p>
+<h2 id="chance--how-sure-is-a-poll">How sure is a poll?</h2>
+<p>A town has 40,000 voters, and 52 per cent of them want a new bridge. You don’t know that. You can ask 500.</p>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">poll</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">truth</span><span class="o">=</span><span class="mf">0.52</span><span class="p">):</span>
+    <span class="n">yes</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">truth</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">yes</span> <span class="o">/</span> <span class="n">size</span>
+
+<span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">2000</span><span class="p">):</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">poll</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span>
+    <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="mi">25</span><span class="p">],</span> <span class="n">results</span><span class="p">[</span><span class="mi">975</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ask </span><span class="si">{</span><span class="n">size</span><span class="si">:</span><span class="s2">&gt;4</span><span class="si">}</span><span class="s2">: usually </span><span class="si">{</span><span class="n">low</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">high</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">ask  100: usually 42.0% to 62.0%
+ask  500: usually 47.6% to 56.6%
+ask 2000: usually 50.0% to 54.4%</pre>
+<p>We ran each poll a thousand times and threw away the strangest 5 per cent. What’s left is the range you would normally see. With 500 people, a town that wants the bridge can easily look like a town that doesn’t.</p>
+<p>Ask four times as many people and the range becomes half as wide. That rule is general, and it’s why polls stop at a thousand or two: the next halving costs four times as much. The size of the town hardly matters. A spoon is enough to taste a soup, however big the pot, if you’ve stirred it.</p>
+<p>The stirring is the hard part. If you ask only the people at the bus stop, a million answers won’t help.</p>
+<h2 id="chance--is-the-new-version-better">Is the new version better?</h2>
+<p>Your shop shows a green button to half of its visitors and a red one to the other half. Green: 48 of 1,000 buy. Red: 62 of 1,000 buy. Is red better, or lucky?</p>
+<p>Pretend that the colour does nothing. Then the 110 buyers would have bought anyway, and only chance decided which side each one was on. So put all 2,000 people in a hat, deal them out again, and see how often chance alone makes a difference this big.</p>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+
+<span class="n">green</span><span class="p">,</span> <span class="n">red</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">62</span><span class="p">,</span> <span class="mi">1000</span>
+<span class="n">found</span> <span class="o">=</span> <span class="n">red</span> <span class="o">-</span> <span class="n">green</span>
+<span class="n">people</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">green</span> <span class="o">+</span> <span class="n">red</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">size</span> <span class="o">-</span> <span class="n">green</span> <span class="o">-</span> <span class="n">red</span><span class="p">)</span>
+
+<span class="n">times</span> <span class="o">=</span> <span class="mi">5000</span>
+<span class="n">as_big</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">times</span><span class="p">):</span>
+    <span class="n">random</span><span class="o">.</span><span class="n">shuffle</span><span class="p">(</span><span class="n">people</span><span class="p">)</span>
+    <span class="n">one</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">people</span><span class="p">[:</span><span class="n">size</span><span class="p">])</span>
+    <span class="n">other</span> <span class="o">=</span> <span class="n">green</span> <span class="o">+</span> <span class="n">red</span> <span class="o">-</span> <span class="n">one</span>
+    <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">one</span> <span class="o">-</span> <span class="n">other</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">found</span><span class="p">:</span>
+        <span class="n">as_big</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"difference found:"</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"chance alone does this in </span><span class="si">{</span><span class="n">as_big</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">times</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of tries"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">difference found: 14
+chance alone does this in 21% of tries</pre>
+<p>Chance does this in about one try out of five. That’s far too often to celebrate. The number is called a <strong>p-value</strong>, and many people want it under 5 per cent before they say anything. It doesn’t tell you the probability that red is better. It tells you how surprised you should be if colour didn’t matter.</p>
+<p>And decide <em>before</em> you start how long the test will run. If you look every hour and stop the moment it looks good, you’ll find a winner among two identical buttons.</p>
+<h3 id="chance--practice">Practice</h3>
+<ol>
+<li><strong>Predict.</strong> You throw one die twice. What is the chance of at least one six? Calculate it backwards, then check with a simulation.</li>
+<li><strong>Explain.</strong> A friend throws a coin and gets HTHTTH. Another gets HHHHHH. Which result was less likely?</li>
+<li><strong>Write.</strong> How many people must be in a room before two of them probably share a birthday? Simulate rooms of 10, 23 and 40.</li>
+<li><strong>Change.</strong> In the program with the illness, 1 person in 5 is sick, as in a hospital ward. What does a positive test mean there?</li>
+<li><strong>Write.</strong> Three doors, one prize. You choose a door. The host, who knows where the prize is, opens another door with nothing behind it and asks whether you want to change. Should you? Simulate both.</li>
+</ol>
+<h2 id="chance--answers">Answers</h2>
+<ol>
+<li>The chance of no six is 5/6 × 5/6 = 25/36, so at least one six has 11/36, or 30.6 per cent.</li>
+</ol>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100_000</span><span class="p">):</span>
+    <span class="k">if</span> <span class="mi">6</span> <span class="ow">in</span> <span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)):</span>
+        <span class="n">hits</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hits</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100_000</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">30.6%</pre>
+<ol start="2" style="counter-reset: list-item 1">
+<li>
+<p>Neither. Every exact series of six has the same chance, 1 in 64. HHHHHH looks special because there is one series like it, while a great many look like “a mix”.</p>
+</li>
+<li>
+<p>With 23 people it happens in about half of all rooms. People expect far more, because they think of their own birthday. In a room of 23 there are 253 pairs, and any of them will do.</p>
+</li>
+</ol>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shared</span><span class="p">(</span><span class="n">people</span><span class="p">):</span>
+    <span class="n">days</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">365</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">people</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">days</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">people</span>
+
+<span class="k">for</span> <span class="n">people</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">40</span><span class="p">):</span>
+    <span class="n">rooms</span> <span class="o">=</span> <span class="mi">20_000</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">shared</span><span class="p">(</span><span class="n">people</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rooms</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">count</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">rooms</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">10 11%
+23 51%
+40 89%</pre>
+<ol start="4" style="counter-reset: list-item 3">
+<li>Change <code>0.01</code> to <code>0.20</code>. The answer becomes 82 per cent. It is the same test in the same hands, but the question before it has changed: here being ill is common.</li>
+</ol>
+<pre class="src one" tabindex="0"><span class="n">sick</span><span class="p">,</span> <span class="n">healthy</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">8000</span>
+<span class="n">right</span><span class="p">,</span> <span class="n">wrong</span> <span class="o">=</span> <span class="n">sick</span> <span class="o">*</span> <span class="mf">0.90</span><span class="p">,</span> <span class="n">healthy</span> <span class="o">*</span> <span class="mf">0.05</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">right</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wrong</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">82%</pre>
+<ol start="5" style="counter-reset: list-item 4">
+<li>Change. You win two times out of three. Your first choice is right in one case of three, and then changing loses. In the other two cases the host has to show you the only other empty door, so changing wins.</li>
+</ol>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">game</span><span class="p">(</span><span class="n">change</span><span class="p">):</span>
+    <span class="n">doors</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">prize</span><span class="p">,</span> <span class="n">choice</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">doors</span><span class="p">),</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">doors</span><span class="p">)</span>
+    <span class="n">opened</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">doors</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">prize</span><span class="p">,</span> <span class="n">choice</span><span class="p">)])</span>
+    <span class="k">if</span> <span class="n">change</span><span class="p">:</span>
+        <span class="n">choice</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">doors</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">choice</span><span class="p">,</span> <span class="n">opened</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">choice</span> <span class="o">==</span> <span class="n">prize</span>
+
+<span class="k">for</span> <span class="n">change</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
+    <span class="n">wins</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">game</span><span class="p">(</span><span class="n">change</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">30_000</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"change"</span> <span class="k">if</span> <span class="n">change</span> <span class="k">else</span> <span class="s2">"stay  "</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">wins</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">30_000</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">stay   33%
+change 67%</pre>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="statistics.html"><small>Before</small>Statistics</a><a class="next" href="markov-chains.html"><small>Next</small>Markov chains</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

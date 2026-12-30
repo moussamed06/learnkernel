@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockchain: everything to learn | The LearnKernel book</title>
+<meta name="description" content="Blockchain: everything to learn. A free chapter on Blockchain for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/blockchain-topics.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Blockchain: chapters</summary><ol><li><a href="blockchain.html">Blockchain</a></li><li><a href="blockchain-topics.html" aria-current=page>Blockchain: everything to learn</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="research"><p class="num">Blockchain</p><h1>Blockchain: everything to learn</h1><p>The full list for the <a href="blockchain.html">Blockchain page</a>, from the outside in. Start at ring 3.</p>
+<p>Last checked: 2026-12-29</p>
+<p><strong>Learn</strong> now. <strong>Later</strong> means it can wait until something needs it. These are LearnKernel opinions.</p>
+<h2 id="blockchain-topics--ring-3-what-a-blockchain-is">Ring 3: what a blockchain is</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The idea</td>
+<td><b class="v learn">Learn</b></td>
+<td>A shared record nobody owns</td>
+<td><a href="https://ethereum.org/developers/docs/intro-to-ethereum/">what is blockchain</a>; <a href="https://ethereum.org/developers/docs/blocks/">blockchain structure</a>; <a href="https://ethereum.org/developers/docs/web2-vs-web3/">decentralization</a>; <a href="https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf">decentralization vs trust</a>; <a href="https://ethereum.org/use-cases/">why it matters</a>; <a href="https://ethereum.org/developers/docs/transactions/">basic blockchain operations</a></td>
+</tr>
+<tr>
+<td>What it's for</td>
+<td><b class="v learn">Learn</b></td>
+<td>Most problems don't need one. Know which do</td>
+<td><a href="https://ethereum.org/use-cases/">applications and uses</a>; <a href="https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf">applicability</a>; <a href="https://ethereum.org/payments/">payments</a>; <a href="https://stripe.com/resources/more/how-smart-contract-insurance-works">insurance</a>; <a href="https://ethereum.org/defi/">DeFi</a>; <a href="https://ethereum.org/dao/">DAOs</a>; <a href="https://ethereum.org/nft/">NFTs</a>; <a href="https://ethereum.org/developers/docs/intro-to-ether/">cryptocurrencies</a></td>
+</tr>
+<tr>
+<td>How it holds together</td>
+<td><b class="v learn">Learn</b></td>
+<td>Read this before any code</td>
+<td><a href="https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf">cryptography</a>; <a href="https://ethereum.org/developers/docs/consensus-mechanisms/">consensus protocols</a>; <a href="https://ethereum.org/developers/docs/consensus-mechanisms/pow/mining/">mining and incentive models</a>; <a href="https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf">blockchain forking</a>; <a href="https://ethereum.org/developers/docs/storage/">storage</a></td>
+</tr>
+<tr>
+<td>Wallets</td>
+<td><b class="v learn">Learn</b></td>
+<td>A wallet holds keys, not coins</td>
+<td><a href="https://ethereum.org/wallets/">cryptowallets, crypto wallets</a>; <a href="https://ethereum.org/developers/docs/networks/">crypto faucets</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain-topics--ring-2-your-first-contract">Ring 2: your first contract</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solidity</td>
+<td><b class="v learn">Learn</b></td>
+<td>The language for Ethereum and its relatives</td>
+<td><a href="https://ethereum.org/developers/docs/smart-contracts/">smart contracts</a>; <a href="https://docs.soliditylang.org/en/latest/introduction-to-smart-contracts.html">Solidity</a>; <a href="https://ethereum.org/developers/docs/ides/">IDEs</a>; <a href="https://ethereum.org/developers/docs/standards/tokens/">ERC tokens</a></td>
+</tr>
+<tr>
+<td>Git</td>
+<td><b class="v learn">Learn</b></td>
+<td>Contracts are public. So is your history</td>
+<td><a href="https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control">version control systems</a>; <a href="https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository">Git</a>; <a href="https://docs.github.com/en/get-started/start-your-journey/about-github-and-git">repo hosting services: GitHub, GitLab, Bitbucket</a></td>
+</tr>
+<tr>
+<td>Ethereum</td>
+<td><b class="v learn">Learn</b></td>
+<td>Start with one chain</td>
+<td><a href="https://ethereum.org/what-is-ethereum/">Ethereum</a>; <a href="https://ethereum.org/developers/docs/evm/">EVM-based blockchains</a>; <a href="https://ethereum.org/developers/docs/scaling/">on-chain scaling</a></td>
+</tr>
+<tr>
+<td>Contract tools</td>
+<td><b class="v learn">Learn</b></td>
+<td>Pick Foundry or Hardhat. Not both</td>
+<td><a href="https://ethereum.org/developers/docs/frameworks/">smart contract frameworks</a>; <a href="https://www.getfoundry.sh/introduction/getting-started">Foundry</a>; <a href="https://hardhat.org/docs/tutorial">Hardhat</a>; <a href="https://ethereum.org/developers/docs/smart-contracts/deploying/">deployment</a></td>
+</tr>
+<tr>
+<td>Old contract tools</td>
+<td><b class="v skip">Skip</b></td>
+<td>Gone or unmaintained. See the changes below</td>
+<td><a href="https://archive.trufflesuite.com/docs/truffle/quickstart/">Truffle</a>; <a href="https://eth-brownie.readthedocs.io/en/latest/">Brownie</a>; <a href="https://docs.web3js.org/">web3.js</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain-topics--ring-1-a-working-app">Ring 1: a working app</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testing</td>
+<td><b class="v learn">Learn</b></td>
+<td>You can't patch it quietly later</td>
+<td><a href="https://www.getfoundry.sh/forge/testing">unit tests</a>; <a href="https://ethereum.org/developers/docs/smart-contracts/testing/">integration tests</a>; <a href="https://getfoundry.sh/guides/coverage">code coverage</a>; <a href="https://getfoundry.sh/guides/best-practices">testing practices</a></td>
+</tr>
+<tr>
+<td>Security</td>
+<td><b class="v learn">Learn</b></td>
+<td>Bugs here cost real money</td>
+<td><a href="https://scs.owasp.org/sctop10/">common threat vectors</a>; <a href="https://scs.owasp.org/SCWE/SCSVS-BLOCK/SCWE-024/">source of randomness attacks</a>; <a href="https://ethereum.org/developers/docs/smart-contracts/testing/">fuzz testing and static analysis</a>; <a href="https://ethereum.org/developers/tutorials/how-to-use-slither-to-find-smart-contract-bugs/">Slither</a>; <a href="https://ethereum.org/developers/tutorials/how-to-use-echidna-to-test-smart-contracts/">Echidna</a>; <a href="https://docs.openzeppelin.com/contracts/5.x/">OpenZeppelin</a>; <a href="https://www.openzeppelin.com/news/doubling-down-on-open-source-and-phasing-out-defender">management platforms</a></td>
+</tr>
+<tr>
+<td>Old security tools</td>
+<td><b class="v skip">Skip</b></td>
+<td>No longer worth starting with</td>
+<td><a href="https://secure-contracts.com/program-analysis/manticore/index.html">Manticore</a>; <a href="https://mythx.io/sunset">MythX</a></td>
+</tr>
+<tr>
+<td>The app around the contract</td>
+<td><b class="v learn">Learn</b></td>
+<td>Mostly ordinary web development</td>
+<td><a href="https://ethereum.org/developers/docs/dapps/">dApps, decentralized applications</a>; <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting">JavaScript</a>; <a href="https://react.dev/learn">React</a>; <a href="https://ethereum.org/developers/docs/apis/javascript/">client libraries</a>; <a href="https://docs.ethers.org/v6/getting-started/">ethers.js</a>; <a href="https://ethereum.org/developers/docs/dapps/">architecture</a>; <a href="https://ethereum.org/developers/docs/smart-contracts/upgrading/">maintenance</a></td>
+</tr>
+<tr>
+<td>Other frontends and languages</td>
+<td><b class="v later">Later</b></td>
+<td>Only if you already use them</td>
+<td><a href="https://ethereum.org/developers/docs/apis/backend/">supporting languages: Python, Go</a>; <a href="https://vuejs.org/guide/introduction.html">frontend frameworks: Vue, Angular</a></td>
+</tr>
+<tr>
+<td>Talking to a node</td>
+<td><b class="v later">Later</b></td>
+<td>Rent one before you run one</td>
+<td><a href="https://ethereum.org/developers/docs/nodes-and-clients/nodes-as-a-service/">node as a service</a>; <a href="https://www.alchemy.com/docs/reference/node-api-overview">Alchemy</a>; <a href="https://docs.metamask.io/services/">Infura</a>; <a href="https://www.quicknode.com/docs/ethereum">Quicknode</a>; <a href="https://docs.moralis.com/">Moralis</a>; <a href="https://ethereum.org/developers/docs/nodes-and-clients/">client nodes: Geth, Besu, Nethermind</a></td>
+</tr>
+<tr>
+<td>Outside data</td>
+<td><b class="v later">Later</b></td>
+<td>A contract can't see the outside world</td>
+<td><a href="https://ethereum.org/developers/docs/oracles/">oracles</a>; <a href="https://ethereum.org/developers/docs/oracles/">oracle networks</a>; <a href="https://docs.chain.link/getting-started/conceptual-overview">Chainlink</a>; <a href="https://chain.link/education-hub/hybrid-smart-contracts">hybrid smart contracts</a>; <a href="https://docs.ipfs.tech/concepts/what-is-ipfs/">decentralized storage</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain-topics--ring-0-scale-and-other-chains">Ring 0: scale and other chains</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Running it</td>
+<td><b class="v learn">Learn</b></td>
+<td>Launch day is the start</td>
+<td><a href="https://docs.openzeppelin.com/monitor/quickstart">monitoring</a>; <a href="https://ethereum.org/developers/docs/smart-contracts/upgrading/">upgrades</a>; <a href="https://ethereum.org/developers/docs/scaling/">building for scale</a></td>
+</tr>
+<tr>
+<td>Layer 2</td>
+<td><b class="v later">Later</b></td>
+<td>Cheaper, and where many apps now live</td>
+<td><a href="https://ethereum.org/layer-2/">L2 blockchains</a>; <a href="https://docs.arbitrum.io/welcome/arbitrum-gentle-introduction">Arbitrum</a>; <a href="https://ethereum.org/developers/docs/scaling/optimistic-rollups/">optimistic rollups and fraud proofs</a>; <a href="https://ethereum.org/developers/docs/scaling/zk-rollups/">zk rollups and zero knowledge proof</a>; <a href="https://ethereum.org/developers/docs/scaling/validium/">validium</a></td>
+</tr>
+<tr>
+<td>Older scaling ideas</td>
+<td><b class="v later">Later</b></td>
+<td>Read once, for the history</td>
+<td><a href="https://ethereum.org/developers/docs/scaling/state-channels/">state and payment channels</a>; <a href="https://ethereum.org/developers/docs/scaling/plasma/">plasma</a>; <a href="https://ethereum.org/developers/docs/scaling/sidechains/">sidechains</a>; <a href="https://ethereum.org/roadmap/merge/">Ethereum 2.0</a></td>
+</tr>
+<tr>
+<td>Other EVM chains</td>
+<td><b class="v later">Later</b></td>
+<td>Your Solidity mostly works here too</td>
+<td><a href="https://docs.polygon.technology/pos/overview/">Polygon</a>; <a href="https://docs.bnbchain.org/bnb-smart-chain/developers/quick-guide/">Binance Smart Chain</a>; <a href="https://docs.gnosischain.com/developers/quickstart">Gnosis Chain</a>; <a href="https://build.avax.network/docs/primary-network">Avalanche</a></td>
+</tr>
+<tr>
+<td>Chains with their own language</td>
+<td><b class="v later">Later</b></td>
+<td>A second ecosystem, after the first</td>
+<td><a href="https://solana.com/developers/docs/quickstart">Solana</a>; <a href="https://doc.rust-lang.org/book/">Rust</a>; <a href="https://docs.ton.org/start-here">TON</a>; <a href="https://docs.ton.org/tvm/overview">TVM-based chains</a>; <a href="https://docs.gosh.sh/">Gosh</a>; <a href="https://docs.venom.foundation/">Venom</a>; <a href="https://docs.vyperlang.org/en/stable/">Vyper</a>; <a href="https://docs.polkadot.com/parachains/get-started/">Substrate</a>; <a href="https://ethereum.org/developers/docs/bridges/">blockchain interoperability</a></td>
+</tr>
+<tr>
+<td>Chains that closed or moved</td>
+<td><b class="v skip">Skip</b></td>
+<td>Old tutorials still name them. Don’t start here</td>
+<td><a href="https://observers.com/heco-network-by-huobi-the-tail-of-fail">Huobi Eco Chain</a>; <a href="https://www.soniclabs.com/blog/sonics-successful-network-migration-what-this-means-for-fantom-opera">Fantom</a>; <a href="https://moonbeam.network/news/moonriver-strategic-update-movr-is-migrating-to-base">Moonbeam / Moonriver</a>; <a href="https://broxus.com/blog/20260923/broxus-to-end-everscale-infrastructure-support-on-september-29">Everscale</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain-topics--what-the-roadmap-misses">What the roadmap misses</h2>
+<p>We searched for these ourselves. None of them is on the roadmap we were given.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c7">
+<thead>
+<tr>
+<th>Part</th>
+<th>Verdict</th>
+<th>Why</th>
+<th>Topics</th>
+<th>Source</th>
+<th>Ring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reentrancy and access control</td>
+<td><b class="v learn">Learn</b></td>
+<td>The two mistakes to know by name</td>
+<td><a href="https://docs.soliditylang.org/en/latest/security-considerations.html">reentrancy</a>; <a href="https://ethereum.org/developers/docs/smart-contracts/security/">access control</a>; <a href="https://docs.soliditylang.org/en/latest/security-considerations.html">checks before effects</a></td>
+<td><a href="https://ethereum.org/developers/docs/smart-contracts/security/">ethereum.org</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Gas</td>
+<td><b class="v learn">Learn</b></td>
+<td>Every line of your contract costs someone money</td>
+<td><a href="https://ethereum.org/developers/docs/gas/">gas limits</a>; <a href="https://docs.soliditylang.org/en/latest/introduction-to-smart-contracts.html">storage costs</a>; <a href="https://www.getfoundry.sh/forge/gas-reports">reading a gas report</a></td>
+<td><a href="https://ethereum.org/developers/docs/gas/">ethereum.org</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Safe keys</td>
+<td><b class="v learn">Learn</b></td>
+<td>Keys and people lose more than clever bugs do</td>
+<td><a href="https://www.ledger.com/academy/hardwarewallet/best-practices-when-using-a-hardware-wallet">hardware wallets</a>; <a href="https://ethereum.org/developers/docs/smart-contracts/">multisig</a>; <a href="https://getfoundry.sh/guides/best-practices/key-management">test keys only while learning</a></td>
+<td><a href="https://castlelabs.io/research/crypto-hacks">castlelabs.io</a></td>
+<td>2</td>
+</tr>
+<tr>
+<td>viem</td>
+<td><b class="v learn">Learn</b></td>
+<td>The newer choice next to ethers.js</td>
+<td><a href="https://viem.sh/docs/getting-started">viem</a>; <a href="https://wagmi.sh/react/getting-started">wagmi</a>; <a href="https://wagmi.sh/react/typescript">typed contracts</a></td>
+<td><a href="https://viem.sh/">viem.sh</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Smart accounts</td>
+<td><b class="v later">Later</b></td>
+<td>Wallets without a scary secret phrase</td>
+<td><a href="https://ethereum.org/roadmap/account-abstraction/">account abstraction</a>; <a href="https://docs.erc4337.io/">ERC-4337</a>; <a href="https://eips.ethereum.org/EIPS/eip-7702">EIP-7702</a></td>
+<td><a href="https://eips.ethereum.org/EIPS/eip-7702">eips.ethereum.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Invariant tests</td>
+<td><b class="v later">Later</b></td>
+<td>State what must always be true, then attack it</td>
+<td><a href="https://www.getfoundry.sh/forge/invariant-testing">invariants</a>; <a href="https://www.getfoundry.sh/forge/invariant-testing">handlers</a>; <a href="https://www.getfoundry.sh/forge/fork-testing">fork tests</a></td>
+<td><a href="https://www.getfoundry.sh/forge/invariant-testing">getfoundry.sh</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Reading the chain</td>
+<td><b class="v later">Later</b></td>
+<td>Contracts are bad at answering questions</td>
+<td><a href="https://ethereum.org/developers/docs/smart-contracts/anatomy/">events</a>; <a href="https://ethereum.org/developers/docs/data-and-analytics/block-explorers/">block explorers</a>; <a href="https://thegraph.com/docs/en/about/">indexers</a></td>
+<td><a href="https://ethereum.org/developers/docs/data-and-analytics/">ethereum.org</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Transaction order</td>
+<td><b class="v later">Later</b></td>
+<td>Others see your trade before it lands</td>
+<td><a href="https://ethereum.org/developers/docs/mev/">MEV</a>; <a href="https://ethereum.org/developers/docs/mev/">sandwich attacks</a></td>
+<td><a href="https://ethereum.org/developers/docs/mev/">ethereum.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>The law</td>
+<td><b class="v later">Later</b></td>
+<td>Rules differ by country. Check yours</td>
+<td><a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica">token rules</a>; <a href="https://eur-lex.europa.eu/EN/legal-content/summary/european-crypto-assets-regulation-mica.html">MiCA in the EU</a></td>
+<td><a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica">esma.europa.eu</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Signing messages</td>
+<td><b class="v learn">Learn</b></td>
+<td>Users approve things by signing, so read it first</td>
+<td>typed data signing; Sign-In with Ethereum; reading a signature request</td>
+<td><a href="https://eips.ethereum.org/EIPS/eip-712">eips.ethereum.org</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Publishing source code</td>
+<td><b class="v learn">Learn</b></td>
+<td>Let anyone check your code matches the chain</td>
+<td>source verification; Sourcify; block explorer verification</td>
+<td><a href="https://docs.sourcify.dev/docs/intro">docs.sourcify.dev</a></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Price tricks</td>
+<td><b class="v learn">Learn</b></td>
+<td>Attackers bend prices your contract trusts</td>
+<td>oracle price manipulation; flash loan attacks; stale price checks</td>
+<td><a href="https://scs.owasp.org/sctop10/">scs.owasp.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Proxy pitfalls</td>
+<td><b class="v later">Later</b></td>
+<td>Upgradeable contracts can break in quiet ways</td>
+<td>proxy contracts; storage layout collisions; initializer mistakes</td>
+<td><a href="https://docs.openzeppelin.com/upgrades-plugins/proxies">docs.openzeppelin.com</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Attacks outside the code</td>
+<td><b class="v learn">Learn</b></td>
+<td>Big losses often come from people and websites</td>
+<td>phishing approvals; front-end and package attacks; multisig signing tricks</td>
+<td><a href="https://scs.owasp.org/sctop10/">scs.owasp.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Network upgrades</td>
+<td><b class="v later">Later</b></td>
+<td>The chain changes, and old assumptions can break</td>
+<td>hard fork schedule; gas repricing; testing on upgraded testnets</td>
+<td><a href="https://ethereum.org/roadmap/glamsterdam/">ethereum.org</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>AI code review</td>
+<td><b class="v later">Later</b></td>
+<td>AI finds some bugs, so never trust it alone</td>
+<td>agent benchmarks; checking AI findings; human review</td>
+<td><a href="https://openai.com/index/introducing-evmbench">openai.com</a></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Rollup data</td>
+<td><b class="v later">Later</b></td>
+<td>Cheap chains keep their data somewhere, know where</td>
+<td>data availability; blobs; validium trade-off</td>
+<td><a href="https://ethereum.org/developers/docs/data-availability/">ethereum.org</a></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain-topics--changed-since-the-roadmap">Changed since the roadmap</h2>
+<ul>
+<li>Truffle and Ganache were shut down. Use Foundry or Hardhat 3 (<a href="https://archive.trufflesuite.com/">Truffle</a>).</li>
+<li>web3.js is archived. Use viem or ethers.js (<a href="https://github.com/web3/web3.js">repository</a>).</li>
+<li>Brownie is no longer actively maintained (<a href="https://eth-brownie.readthedocs.io/en/latest/">docs</a>).</li>
+<li>MythX closed (<a href="https://mythx.io/sunset">notice</a>), and Manticore is archived (<a href="https://github.com/trailofbits/manticore">repository</a>).</li>
+<li>Fantom moved to a new chain, Sonic (<a href="https://www.soniclabs.com/blog/sonics-successful-network-migration-what-this-means-for-fantom-opera">Sonic Labs</a>).</li>
+<li>Moonbeam and Moonriver are moving to Base as tokens, and Moonriver's own chain is winding down (<a href="https://moonbeam.network/news">Moonbeam</a>).</li>
+<li>Huobi Eco Chain was shut down (<a href="https://observers.com/heco-network-by-huobi-the-tail-of-fail">Observers</a>). Broxus, which ran much of Everscale, ended its support on 29 September 2026 (<a href="https://broxus.com/blog/20260923/broxus-to-end-everscale-infrastructure-support-on-september-29">Broxus</a>).</li>
+<li>OpenZeppelin set 1 July 2026 to close Defender, its hosted tool. Its open source Relayer and Monitor go on (<a href="https://www.openzeppelin.com/news/doubling-down-on-open-source-and-phasing-out-defender">OpenZeppelin</a>).</li>
+<li>Substrate is now part of the Polkadot SDK (<a href="https://docs.polkadot.com/">docs</a>).</li>
+</ul>
+<h2 id="blockchain-topics--where-the-topics-come-from">Where the topics come from</h2>
+<p>Topic names were checked against the <a href="https://roadmap.sh/blockchain">roadmap.sh blockchain roadmap</a>, from a PDF the owner supplied. The order, grouping, verdicts and explanations are ours.</p>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="blockchain.html"><small>Before</small>Blockchain</a><a class="next" href="mobile.html"><small>Next</small>Mobile</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>
