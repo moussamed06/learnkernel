@@ -3,24 +3,16 @@
 // Run: node tools/build-field.mjs
 import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
-import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, bar, logo, dots, modes, page } from './lib.mjs';
+import { root, read, CHECKED, SURVEY, by, esc, cap, fix, cells, RINGS, VC, PAGES, DEEP, LANGS, plain, section, table, link, links, a, host, code, slug, box, bar, logo, dots, modes, page } from './lib.mjs';
 
-const plain = s => s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
-const section = (md, name) => { const m = md.split(/^## /m).find(s => s.startsWith(name + '\n')); if (!m) throw new Error('No section: ' + name); return m; };
-const table = s => s.split('\n').filter(l => l.startsWith('|')).slice(2).map(cells);
-// "[name](url) †. note" or "[name](url), channel. note"
-const link = s => { const m = s.match(/^\[(.+?)\]\((\S+)\)(?=$|[\s.,†])(.*)$/); if (!m) throw new Error('Not a link: ' + s); return { name: plain(m[1]), url: m[2], rest: m[3].replace(/^[\s†]*[.,]\s*/, '') }; };
-const links = s => s.split('\n').filter(l => l.startsWith('- ')).map(l => link(l.slice(2)));
-const a = (l, text = l.name) => `<a href="${l.url.replace(/&/g, '&amp;')}">${esc(text)}</a>`;
-const host = u => new URL(u).hostname.replace(/^(www|en)\./, '');
-const code = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+// A topic that is just the name of a language opens its page
+const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'html-css', CSS: 'html-css' };
 // Topics are separated by ";" outside brackets, and may be links
 const topics = s => s.split(/;\s*(?![^()]*\)(?!\())/).map(x => x.trim()).filter(Boolean).map(x => {
   const m = x.match(/^\[(.+?)\]\((https?:[^)]*(?:\([^)]*\)[^)]*)*)\)(.*)$/);
-  return `<li>${m ? a({ name: m[1], url: m[2] }) + code(m[3]) : code(x)}</li>`;
+  return `<li>${m ? a({ name: m[1], url: m[2] }) + code(m[3]) : LANG[x] ? `<a href="${LANG[x]}.html">${esc(x)}</a>` : code(x)}</li>`;
 }).join('');
 const ORDER = ['Learn', 'Later', 'Skip'];
-const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Where to go next, for pages without a file in tools/fields
 const NEXT = {
@@ -66,11 +58,9 @@ const build = async id => {
   const paid = table(section(md, 'Paid courses')).map(([c, why, price, src]) => `<li>${a(link(c))}<span>${esc(why)}</span><small>${esc(price)}, from <a href="${link(src).url}">${link(src).name}</a></small></li>`).join('');
   const videos = links(section(md, 'YouTube')).map(l => { const [who, ...note] = l.rest.split('. '); return `<li>${a(l)}<span>${esc(note.join('. '))}</span><small>${esc(who)}, on YouTube</small></li>`; }).join('');
   const langs = section(md, 'Languages').split('\n').filter(l => l.startsWith('- ')).map(l => l.match(/^- \[(.+?)\]\(\.\.\/languages\/(.+?)\.md\)\. (.+)$/)).map(([, name, file, note]) => {
-    const m = links(section(read(`docs/research/languages/${file}.md`), 'Official sources'))[0];
-    return `<li>${a(m, name)}<span>${esc(note)}</span><small>${host(m.url)}</small></li>`;
+    return `<li><a href="${file}.html">${esc(name)}</a><span>${esc(note)}</span><small>Our page: history, path, courses</small></li>`;
   }).join('');
   const books = md.includes('\n## Books\n') ? list('Books') : '';
-  const box = (name, color, items, cls = '') => `<div class="win ${cls}">${bar(name, color)}<ul class="shelf">${items}</ul></div>`;
 
   const body = `<header class="fhero ${f.color}">
   <div class="wrap">
