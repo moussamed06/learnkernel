@@ -36,7 +36,7 @@ def code(lang, src):
 
 def fence(tokens, i, options, env):
     info, body = tokens[i].info.strip(), tokens[i].content; lang, _, rest = info.partition(' '); o = opts(rest)
-    if lang == 'output': return f'<pre class="out" tabindex="0" aria-label="What it shows">{esc(body.rstrip(chr(10)))}</pre>\n'
+    if lang == 'output': return f'<pre class="out{" one" if body.count(chr(10)) < 13 else ""}" tabindex="0" aria-label="What it shows">{esc(body.rstrip(chr(10)))}</pre>\n'
     cap = f'<p class="cap">{esc(o["file"])}</p>' if 'file' in o else ''
     tail = ''
     if 'in' in o: tail += '<p class="cap in">You type: ' + ', then '.join(f'<kbd>{esc(x) or "Enter"}</kbd>' for x in o['in'].split('|')) + '</p>'
@@ -44,7 +44,7 @@ def fence(tokens, i, options, env):
     if lang in ('html', 'html-css') and 'run' in o['words']:
         k = hashlib.sha256(body.encode()).hexdigest()[:12]; SHOTS[k] = body
         tail += f'<figure class="shot"><img src="{env.get("img", "img/")}{k}.png" alt="How the browser shows this page"></figure>'
-    return f'{cap}<pre class="src" tabindex="0">{code(lang, body)}</pre>{tail}\n'
+    return f'{cap}<pre class="src{" one" if body.count(chr(10)) < 19 else ""}" tabindex="0">{code(lang, body)}</pre>{tail}\n'
 
 md = MarkdownIt('commonmark', {'html': False}).enable('table'); md.add_render_rule('fence', lambda s, t, i, o, e: fence(t, i, o, e))
 
@@ -57,7 +57,7 @@ def body(src, unit, up=0):
         return f'<h{n} id="{unit}--{s}{"-" + str(seen[s]) if seen[s] > 1 else ""}">{m[2]}</h{n}>'
     h = re.sub(r'<h(\d)>(.*?)</h\1>', head, md.render(src), flags=re.S)
     h = re.sub(r'<td>(Learn|Later|Skip)</td>', lambda m: f'<td><b class="v {m[1].lower()}">{m[1]}</b></td>', h)
-    return re.sub(r'<table>(.*?)</table>', lambda m: f'<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c{m[1].split("</tr>")[0].count("<th")}">{m[1]}</table></div>', h, flags=re.S)
+    return re.sub(r'<table>(.*?)</table>', lambda m: f'<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c{m[1].split("</tr>")[0].count("<th")}{" one" if m[1].count("<tr") < 13 else ""}">{m[1]}</table></div>', h, flags=re.S)
 
 def cut(s, *names):
     """Takes whole ## sections out."""
