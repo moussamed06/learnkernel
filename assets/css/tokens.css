@@ -1,18 +1,44 @@
-@font-face { font-family: "Red Hat Display"; src: url("../fonts/red-hat-display-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
-@font-face { font-family: "Red Hat Text"; src: url("../fonts/red-hat-text-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "Red Hat Mono"; src: url("../fonts/red-hat-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --ground: #0E0D0B; /* page background */
-  --shell: #1D1A16;  /* panels */
-  --ring: #3A352D;   /* lines, inactive rings */
-  --dust: #B5AEA1;   /* small text on dark */
-  --paper: #F3F1EC;  /* text on dark, light sections */
-  --core: #FFB000;   /* the only accent; never as text on a light background */
+  color-scheme: dark; /* everyone starts here; the Dark button switches to light */
+  --paper: #F5F5F2;  /* page background, text on ink and blue */
+  --ink: #141414;    /* text, window outlines, dark sections */
+  --blue: #2456FF;   /* links, Learn; text on it is white */
+  --red: #FF4B26;    /* the pointer, Skip; text on it is ink */
+  --yellow: #FFC300; /* Later; text on it is ink */
+  --green: #00A56A;  /* text on it is ink */
+  --pink: #FF8FCB;   /* text on it is ink */
 
-  --font-display: "Red Hat Display", system-ui, sans-serif; /* headlines, weight 900 */
-  --font-text: "Red Hat Text", system-ui, sans-serif;       /* body, 17px or larger */
-  --font-code: "Red Hat Mono", ui-monospace, monospace; /* code only */
+  /* Roles. These change with dark mode. light-dark() picks the first value in light, the second in dark. */
+  --bg: light-dark(#F5F5F2, #141414);       /* page */
+  --surface: light-dark(#fff, #222220);     /* inside a window */
+  --text: light-dark(#141414, #F5F5F2);     /* text on bg and surface */
+  --edge: light-dark(#141414, #7A7A73);     /* outlines and solid shadows */
+  --hair: light-dark(#D3D3CC, #3D3D39);     /* thin lines inside a window */
+  --quiet: light-dark(#55554F, #B9B9B2);    /* small text on bg and surface */
+  --focus: light-dark(#2456FF, #FFC300);    /* keyboard focus, link hover */
+  --on-blue: #fff;                          /* text on blue */
+  --tint: #C9D5FF;                          /* behind the chair on the Frontend page */
 
-  --radius: 4px;
+  --font: "Archivo", system-ui, sans-serif;             /* everything except code */
+  --code: "Geist Mono", ui-monospace, monospace;        /* code only */
+
+  --line: 2.5px;       /* every window outline */
+  --radius: 12px;      /* windows */
+  --radius-small: 8px; /* buttons */
+}
+
+:root[data-theme=light] { color-scheme: light; }
+
+/* Calm: the page goes grey, the pictures in the windows keep their colours. Text on these follows the same rules. */
+:root[data-color=calm] {
+  --blue: light-dark(#141414, #F5F5F2);
+  --on-blue: light-dark(#fff, #141414);
+  --red: light-dark(#B5B5AF, #8F8F88);
+  --yellow: light-dark(#E4E4DE, #D3D3CC);
+  --green: light-dark(#C9C9C4, #A5A59F);
+  --pink: light-dark(#D8D8D2, #B9B9B2);
+  --focus: light-dark(#141414, #F5F5F2);
 }
