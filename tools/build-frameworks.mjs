@@ -9,7 +9,7 @@ const nav = rest => `<nav aria-label="Main"><a class="logo" href="index.html">${
 const W = FRAMEWORKS.map(f => { const md = read(`docs/research/frameworks/${f.id}.md`); return { ...f, ...intro(md), tested: md.match(/^Tested: (.+)$/m)[1] }; });
 const lang = f => LANGS.find(l => l.id === f.lang);
 // Say so when the code couldn't run the way a reader would run it
-const honest = { langchain: 'We ran the tool, not the model, because a model needs a paid key.', unity: 'We ran this outside Unity, with stand-ins for its parts. We haven’t tried it in the editor.', 'react-native': 'We ran this in a test, not on a phone.', godot: '', unreal: 'We checked this by reading, not in the Unreal editor.' };
+const honest = { langchain: 'We ran the tool, not the model, because a model needs a paid key.', unity: 'We ran this outside Unity, with stand-ins for its parts. We haven’t tried it in the editor.', 'react-native': 'We ran this in a test, not on a phone.', unreal: 'We haven’t compiled this one. We only checked it against Epic’s documentation.' };
 
 for (const f of W) {
   const p = parts(f.md, f), l = lang(f);
@@ -39,7 +39,7 @@ for (const f of W) {
       <div class="duo"><div class="win">${bar('Good for', 'green')}<p>${esc(f.good)}</p></div><div class="win">${bar('Not for', 'ink')}<p>${esc(f.not)}</p></div></div>
       <h3 class="sub">Before you start</h3>
       <p class="lead">${esc(f.before)}</p>
-      <h3 class="sub">How much it’s used</h3>
+      <h3 class="sub">How much it’s used${f.id === 'unreal' ? ', and what’s changing' : ''}</h3>
       <ul class="facts">${p.used}</ul>
     </div>
   </section>
