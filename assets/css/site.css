@@ -107,6 +107,12 @@ html:not(.js) form, html:not(.js) .answer { display: none; }
 .answer { position: sticky; top: 9vh; }
 .maker { display: grid; grid-template-columns: 1.4fr minmax(0, 400px); gap: clamp(40px, 6vw, 90px); align-items: center; justify-content: space-between; }
 .maker .name { font-size: clamp(26px, 2.8vw, 40px); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; margin-top: 34px; } .maker .lead { margin-top: 14px; }
+.maker .btn { margin-top: 30px; }
+.credits { margin-top: 80px; } .same { font-size: 22px; font-weight: 750; letter-spacing: -.02em; }
+.sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; margin-top: 20px; }
+.sites a { display: flex; align-items: center; gap: 20px; padding: 22px 24px; color: inherit; text-decoration: none; border: var(--line) solid currentColor; border-radius: var(--radius-small); } .sites a:hover b { text-decoration: underline; }
+.sites svg, .sites img { flex: none; width: 48px; height: 48px; fill: currentColor; } .sites b { display: block; font-size: 21px; letter-spacing: -.02em; } .sites span { font-size: 17px; line-height: 1.4; }
+.give { margin-top: 26px; } .give a { color: inherit; font-weight: 600; display: inline-block; padding: 10px 0; }
 .photo { box-shadow: 9px 11px 0 var(--edge); } .photo img { display: block; width: 100%; height: auto; }
 .answer .win { box-shadow: 9px 11px 0 var(--edge); }
 .blank { display: grid; place-content: center; justify-items: center; gap: 18px; min-height: 380px; padding: 30px; text-align: center; font-size: 20px; }
