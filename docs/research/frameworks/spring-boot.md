@@ -8,7 +8,7 @@ Last checked: 2026-12-29
 
 Spring Boot is a tool built on the Spring Framework for making Java applications. You add a "starter" for what you need, such as web or database support, and Boot sets up sensible defaults. Your app can run as one packaged file (a jar) with the web server inside. You mark classes with labels called annotations to say what they do.
 
-**Good for:** Good for APIs and business back ends that need databases, security and monitoring, especially in teams that already use Java.
+**Good for:** APIs and business back ends that need databases, security and monitoring, especially in teams that already use Java.
 
 **Not for:** For a tiny script or a first taste of web programming, something lighter such as Flask or Express has less to learn. If your team writes C#, pick ASP.NET Core.
 

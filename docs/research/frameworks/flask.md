@@ -87,7 +87,7 @@ Project: Put your app online with safe settings and logs
 - AI may use before_first_request, which was removed in Flask 2.3. Ask for setup code that runs when the app is created ([source](https://flask.palletsprojects.com/en/stable/changes/)).
 - AI may tell you to run your live site with debug mode or app.run(). Ask how to run it with a production server instead ([source](https://flask.palletsprojects.com/en/stable/deploying/)).
 
-Ask today: Ask it to explain what each line of your smallest app does, then change one line and predict the result.
+Ask today: Explain what each line of my smallest app does, then let me change one line and predict the result.
 
 ## How much it is used
 

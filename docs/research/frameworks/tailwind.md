@@ -112,11 +112,11 @@ Ask today: For each class on this element, tell me the CSS it makes, then quiz m
 ## Books
 
 - [Tailwind CSS Handbook, Flavio Copes](https://flaviocopes.com/ebooks/tailwind-css-handbook/). Short free book on version 4, with exercises. Free
-- [Refactoring UI, Adam Wathan and Steve Schoger](https://www.refactoringui.com/). Design advice from people behind Tailwind, paid. Paid
+- [Refactoring UI, Adam Wathan and Steve Schoger](https://www.refactoringui.com/). Design advice from people behind Tailwind. Paid
 
 ## YouTube
 
-- [Tailwind CSS v4 for Beginners | Full Course 2026](https://www.youtube.com/watch?v=9I3JQ1q4IMk), Coder Coder. A beginner course from Coder Coder
+- [Tailwind CSS v4 for Beginners | Full Course 2026](https://www.youtube.com/watch?v=9I3JQ1q4IMk), Coder Coder. A beginner course
 - [Tailwind CSS v4 Full Course 2026 | Master Tailwind in One Hour](https://www.youtube.com/watch?v=6biMWgD6_JY), JS Mastery. One hour tour of version 4
 - [Tailwind CSS in React Crash Course 2026 | Become a React Tailwind Pro in 1 Hour](https://www.youtube.com/watch?v=bnfhmr1v028), PedroTech. Using it with React, once you know React
 

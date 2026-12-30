@@ -96,7 +96,7 @@ Project: Put your blog online safely and make its slow pages faster
 - AI may leave DEBUG on in settings meant for a real site, which shows private details to visitors. Ask it to check against the deployment checklist ([source](https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/)).
 - AI may loop over records in a way that asks the database once per row. Ask whether select_related() or prefetch_related() is needed ([source](https://docs.djangoproject.com/en/6.1/topics/db/optimization/)).
 
-Ask today: Ask it to explain what happens, step by step, between typing an address and seeing your page, using your own files.
+Ask today: Explain what happens, step by step, between typing an address and seeing my page, using my own files.
 
 ## How much it is used
 

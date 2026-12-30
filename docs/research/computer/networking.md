@@ -86,7 +86,7 @@ Ask today: I can’t connect from A to B. Ask me one question at a time, startin
 
 - [Networking! ACK!, Julia Evans](https://jvns.ca/networking-zine.pdf). A short, funny drawn booklet. Free
 - [Beej’s Guide to Network Concepts](https://beej.us/guide/bgnet0/). With small projects in Python. Free
-- [An Introduction to Computer Networks, Peter Dordal](https://intronetworks.cs.luc.edu/). Deep, complete and free. Free
+- [An Introduction to Computer Networks, Peter Dordal](https://intronetworks.cs.luc.edu/). Deep and complete. Free
 
 ## YouTube
 

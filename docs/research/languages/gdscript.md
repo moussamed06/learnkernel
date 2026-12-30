@@ -101,7 +101,7 @@ Ask today: I’m using Godot 4. Here is my player script. Ask me what happens wh
 
 ## Books
 
-- [Godot documentation](https://docs.godotengine.org/en/stable/). Reads like a good book, and it’s free. Free to read
+- [Godot documentation](https://docs.godotengine.org/en/stable/). Reads like a good book. Free to read
 - [Game Programming Patterns, Robert Nystrom](https://gameprogrammingpatterns.com/). Ideas for any engine. Free to read
 
 ## YouTube

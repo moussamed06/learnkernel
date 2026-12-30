@@ -84,7 +84,7 @@ Ask today: I type an address and press Enter. Ask me what happens next, one step
 ## Books
 
 - [Beej’s Guide to Network Programming](https://beej.us/guide/bgnet/). Funny, and you build something. Free
-- [High Performance Browser Networking, Ilya Grigorik](https://hpbn.co/). Why pages are slow. Free online. Free
+- [High Performance Browser Networking, Ilya Grigorik](https://hpbn.co/). Why pages are slow. Free
 - [An Introduction to Computer Networks, Peter Dordal](https://intronetworks.cs.luc.edu/). A complete textbook. Free
 
 ## YouTube

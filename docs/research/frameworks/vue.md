@@ -127,7 +127,7 @@ Ask today: Explain why this value updates the page and that one does not. Then g
 
 ## YouTube
 
-- [Vue.js Crash Course](https://www.youtube.com/watch?v=VeNfHj6MhgA), Traversy Media. A three hour start with Traversy Media
+- [Vue.js Crash Course](https://www.youtube.com/watch?v=VeNfHj6MhgA), Traversy Media. A three hour start
 - [Vue 3 Crash Course - Become a Pro Developer](https://www.youtube.com/watch?v=7YfreYcmFQc), DotNetMastery. A long course with a real project
 - [The Ultimate Vue 3 Tutorial (100% Composition API)](https://www.youtube.com/watch?v=I_xLMmNeLDY), Laiture. Three projects using the current writing style
 - [Vue 3 Crash Course | Project From Scratch](https://www.youtube.com/watch?v=KTFH4P8unUQ), John Komarnicki. One small project built from scratch
