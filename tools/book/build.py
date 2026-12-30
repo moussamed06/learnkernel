@@ -39,7 +39,7 @@ def code(lang, src):
 
 def fence(tokens, i, options, env):
     info, body = tokens[i].info.strip(), tokens[i].content; lang, _, rest = info.partition(' '); o = opts(rest)
-    if lang == 'output': return f'<pre class="out{" one" if body.count(chr(10)) < 13 else ""}" tabindex="0" aria-label="What it shows">{esc(body.rstrip(chr(10)))}</pre>\n'
+    if lang == 'output': return f'<pre class="out{" one" if body.count(chr(10)) < 13 else ""}{" wide" if max(map(len, body.split(chr(10)))) > 72 else ""}" tabindex="0" aria-label="What it shows">{esc(body.rstrip(chr(10)))}</pre>\n'
     cap = f'<p class="cap">{esc(o["file"])}</p>' if 'file' in o else ''
     tail = ''
     if 'in' in o: tail += '<p class="cap in">You type: ' + ', then '.join(f'<kbd>{esc(x) or "Enter"}</kbd>' for x in o['in'].split('|')) + '</p>'
