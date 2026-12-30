@@ -21,7 +21,7 @@ slug = lambda s: re.sub(r'[^a-z0-9]+', '-', s.lower().replace('#', 'sharp').repl
 META = json.loads(subprocess.run(['node', '--input-type=module', '-e', '''
 import * as L from "./tools/lib.mjs"; import T from "./tools/fields/talk.mjs"; const t = { ...T };
 for (const id of L.DEEP) { const { job, rules, ask } = (await import(`./tools/fields/${id}.mjs`)).default; t[id] = { job, rules, ask }; }
-console.log(JSON.stringify({ fields: L.FIELDS, langs: L.LANGS, frames: L.FRAMES, how: L.HOW, talk: t }));'''], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+console.log(JSON.stringify({ fields: L.FIELDS, langs: L.LANGS, frames: L.FRAMES, how: L.HOW, talk: t, logo: L.logo, modes: L.modes }));'''], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 LANG = {l['id']: l for l in META['langs']}
 VOL1 = ['python', 'javascript', 'html-css', 'typescript', 'sql', 'bash', 'php', 'r', 'go', 'java']
 VOL2 = ['rust', 'c', 'cpp', 'csharp', 'swift', 'kotlin', 'dart', 'assembly', 'gdscript']
@@ -189,6 +189,11 @@ def pdf(which, only=None):
     n = len(r.pages); where = {p: i for i, pg in reversed(list(enumerate(r.pages, 1))) for p in pg.anchors}
     f = f'{tempfile.gettempdir()}/book-{only}.pdf' if only else f'{OUT}/pdf/learnkernel-{which}.pdf'; os.makedirs(os.path.dirname(f), exist_ok=True)
     r.write_pdf(f, **({} if live else {'metadata': r.metadata}))
+    if which == 'full':
+        from pypdf import PdfReader, PdfWriter; import cover
+        w = PdfWriter(clone_from=f); w.insert_page(PdfReader(cover.draw('front')).pages[0], 0); w.page_labels  # the cover has no number
+        w.set_page_label(0, 0, prefix='Cover'); w.set_page_label(1, len(w.pages) - 1, style='/D', start=1); w.write(f)
+    if which in ('vol1', 'vol2'): import cover; cover.draw(which, n)
     if not live:  # printers don't want links or bookmarks in the file
         from pypdf import PdfWriter
         w = PdfWriter(clone_from=f); w.remove_links()
@@ -204,7 +209,6 @@ def pdf(which, only=None):
 # ---------- the web edition ----------
 def shell(file, title, desc, main, prev=None, nxt=None, side='', color='#141414', depth='../'):
     link = lambda u, c, t: f'<a class="{c}" href="{u.id}.html"><small>{t}</small>{esc(u.title if u.kind != "lesson" else u.group + ": " + u.title)}</a>' if u else '<span></span>'
-    modes = re.sub(r'(?s).*?(<div class="modes".*?</div>).*', r'\1', read('index.html'))
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -224,8 +228,8 @@ def shell(file, title, desc, main, prev=None, nxt=None, side='', color='#141414'
 <body>
 <!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
 <a class="skip" href="#main">Skip to content</a>
-<header><nav aria-label="Main"><a class="logo" href="../index.html">{LOGO}</a><a href="index.html">Contents</a>{modes}</nav></header>
-<div class="cols">{f'<aside>{side}</aside>' if side else ''}
+<header><nav aria-label="Main"><a class="logo" href="../index.html">{META['logo']}</a><a href="index.html">Contents</a>{META['modes']}</nav></header>
+<div class="cols">{f'<aside>{side}</aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>' if side else ''}
 <main id="main">
 {main}
 {f'<nav class="pn" aria-label="Previous and next chapter">{link(prev, "prev", "Before")}{link(nxt, "next", "Next")}</nav>' if prev or nxt else ''}
@@ -234,12 +238,8 @@ def shell(file, title, desc, main, prev=None, nxt=None, side='', color='#141414'
 </body>
 </html>
 '''
-LOGO = ''
-def logo():
-    s = read('index.html'); return re.search(r'(?s)<a class="logo" href="index.html">(.*?)</a>', s)[1].replace('assets/', '../assets/')
-
 def web():
-    global LOGO; LOGO = logo(); ps = parts(); flat = [u for _, _, us in ps for u in us]; ids = {u.id for u in flat}; os.makedirs(OUT, exist_ok=True)
+    ps = parts(); flat = [u for _, _, us in ps for u in us]; ids = {u.id for u in flat}; os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
         if f.endswith('.html') and f != 'short.html': os.remove(f'{OUT}/{f}')
     def links(h):
@@ -250,7 +250,7 @@ def web():
     for t, _, us in ps:
         for u in us:
             i = flat.index(u); lst = us if us[0].kind == 'opener' else [x for x in us if x.group == u.group] if u.group != t else us
-            side = f'<details open><summary>{esc(u.group)}</summary><ol>' + ''.join(f'<li><a href="{x.id}.html"{" aria-current=page" if x is u else ""}>{esc(x.title if x.kind != "opener" else "About " + x.title)}</a></li>' for x in lst) + '</ol></details>'
+            side = f'<details open><summary>{esc(u.group)}: chapters</summary><ol>' + ''.join(f'<li><a href="{x.id}.html"{" aria-current=page" if x is u else ""}>{esc(x.title if x.kind != "opener" else "About " + x.title)}</a></li>' for x in lst) + '</ol></details>'
             mark = ''.join(f'<img src="../assets/lang/{n}.svg" alt="" width="44" height="44">' for n in (['html', 'css'] if u.id == 'html-css' else [u.id])) if u.kind in ('opener', 'framework') else ''
             desc = u.line or f'{u.title}. A free chapter on {u.group} for beginners, with examples you can run.'
             m = f'<article class="{u.kind}">' + (f'<p class="num">{esc(u.group)}</p>' if u.group != u.title else '') + (f'<i class="mark">{mark}</i>' if mark else '') + f'<h1>{esc(u.title)}</h1>{links(u.html)}</article>'
@@ -264,7 +264,7 @@ def web():
 
 # ---------- the short edition ----------
 def short():
-    global LOGO; LOGO = logo(); import weasyprint
+    import weasyprint
     U = []
     for id in VOL1 + VOL2:
         p = f'docs/book/short/{id}.md'
