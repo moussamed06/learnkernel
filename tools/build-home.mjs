@@ -4,10 +4,10 @@ import { writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { map } from './map.mjs';
 import { root, read, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
-// Fields where most roadmap topics link to a lesson
+// Fields where nearly every part of the roadmap links to a lesson
 const LINKED = PAGES.filter(id => {
-  const lists = read(`docs/research/curriculum/${id}.md`).split('\n').filter(l => /^\| .+ \| (Learn|Later|Skip) \|/.test(l)).map(l => l.split(' | ')[3]).join('; ').split('; ');
-  return lists.filter(t => t.includes('](http')).length > lists.length / 2;
+  const parts = read(`docs/research/curriculum/${id}.md`).split('\n').filter(l => /^\| .+ \| (Learn|Later|Skip) \|/.test(l));
+  return parts.filter(l => l.includes('](http')).length > parts.length * .9;
 });
 
 // Four columns of windows. Decoration for the mouse; the same windows are real controls in the fields section.
