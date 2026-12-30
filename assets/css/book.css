@@ -48,3 +48,6 @@ footer { padding: 28px 20px; border-top: var(--line) solid var(--edge); text-ali
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { header, aside, footer, .pn, .skip { display: none; } body { background: #fff; color: #000; } }
 .me { display: flex; align-items: center; gap: 14px; } .me img { border: var(--line) solid var(--edge); border-radius: var(--radius-small); }
+/* headings decode, as on the homepage (assets/js/decode.js) */
+.glyph { position: relative; -webkit-text-fill-color: transparent; } .glyph::after { content: attr(data-c); position: absolute; left: 50%; top: 0; translate: -50%; -webkit-text-fill-color: currentColor; }
+.hero .glyph::after { color: var(--red); } .hero .glyph:nth-child(5n)::after { color: var(--blue); } .hero .glyph:nth-child(5n + 1)::after { color: var(--yellow); } .hero .glyph:nth-child(5n + 2)::after { color: var(--green); } .hero .glyph:nth-child(5n + 3)::after { color: var(--pink); }
