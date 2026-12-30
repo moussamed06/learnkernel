@@ -40,6 +40,12 @@ ${lines}${stops}
 <rect x="${CORE[0] - half}" y="${CORE[1] - 105}" width="${half * 2}" height="210" rx="105" fill="${W}" stroke="${K}" stroke-width="26"/>
 <text x="${CORE[0]}" y="${CORE[1] + 27}" text-anchor="middle" font-size="78" font-weight="850" letter-spacing="-2" fill="${K}">Start here</text>
 <g fill="${PAPER}"><text x="1660" y="2805" font-size="78" font-weight="850" letter-spacing="-1">The core</text><text font-size="60" font-weight="500"><tspan x="1660" y="2888">Variables, loops and functions.</tspan><tspan x="1660" y="2962">Every line passes through them.</tspan></text></g>
+<clipPath id="win"><rect x="1660" y="3040" width="370" height="400" rx="34"/></clipPath>
+<g clip-path="url(#win)"><rect x="1660" y="3040" width="370" height="400" fill="${B}"/>
+<svg x="1660" y="3096" width="370" height="344" viewBox="35 22 470 437"><image width="540" height="660" href="data:image/jpeg;base64,${fs.readFileSync(path.join(root, 'assets/img/moussa.jpg')).toString('base64')}"/></svg></g>
+${[0, 1, 2].map(i => `<circle cx="${1700 + i * 38}" cy="3069" r="11" fill="none" stroke="${W}" stroke-width="6"/>`).join('')}
+<rect x="1660" y="3040" width="370" height="400" rx="34" fill="none" stroke="${PAPER}" stroke-width="10"/>
+<g fill="${PAPER}"><text x="2090" y="3190" font-size="60" font-weight="500">Made by</text><text font-size="78" font-weight="850" letter-spacing="-1"><tspan x="2090" y="3282">Moussa Mohamed</tspan><tspan x="2090" y="3368">Sid’Ahmed</tspan></text></g>
 <path d="M0 4210V3570a80 80 0 0 1 80-80H2890a80 80 0 0 1 80 80V4210Z" fill="${Y}"/><path d="M0 3625H2970" stroke="${K}" stroke-width="10"/>
 ${[0, 1, 2].map(i => `<circle cx="${190 + i * 68}" cy="3558" r="21" fill="none" stroke="${K}" stroke-width="10"/>`).join('')}
 <g fill="${K}"><text x="160" y="3895" font-size="262" font-weight="850" letter-spacing="-13">learnkernel.site</text>
