@@ -41,7 +41,7 @@ const field = f => `
 const html = page({
   title: 'LearnKernel: get to the core of programming',
   description: `What to learn, what to skip and what AI changed, for ${F.length} fields of programming. Free, for beginners.`,
-  js: 'home.js', made: 'build-home.mjs', body: `<header class="hero">
+  inline: true, js: 'home.js', made: 'build-home.mjs', body: `<header class="hero">
   <div class="wrap">
     <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a><a href="languages.html">Languages</a><a href="how-it-works.html">How it works</a>${modes}</nav>
     <div class="copy" id="main" tabindex="-1">

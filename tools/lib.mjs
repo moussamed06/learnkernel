@@ -129,7 +129,8 @@ export const chips = (title, list, at = '') => list.length ? `
 export const dots = '<div class="top"><i></i><i></i><i></i></div>';
 export const modes = '<div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div>';
 export const SITE = 'https://www.learnkernel.site/';
-export const page = ({ file = '', title, description, color = '#141414', css = '', js, body, made, id }) => `<!doctype html>
+// inline: put the styles in the page itself, so it draws without waiting for more files
+export const page = ({ file = '', title, description, color = '#141414', inline, css = '', js, body, made, id }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -151,10 +152,10 @@ export const page = ({ file = '', title, description, color = '#141414', css = '
 <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="assets/logo/icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
-<script src="assets/js/theme.js"></script>
+${inline ? `<script>${read('assets/js/theme.js').trim()}</script>` : '<script src="assets/js/theme.js"></script>'}
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/site.css">${[css].flat().filter(Boolean).map(c => `\n<link rel="stylesheet" href="assets/css/${c}">`).join('')}
+${inline ? `<style>\n${['tokens', 'site'].map(c => read(`assets/css/${c}.css`).trim().replaceAll('../fonts/', 'assets/fonts/')).join('\n')}\n</style>` : `<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">`}${[css].flat().filter(Boolean).map(c => `\n<link rel="stylesheet" href="assets/css/${c}">`).join('')}
 ${[js].flat().map(j => `<script src="assets/js/${j}" defer></script>`).join('\n')}
 </head>
 <body${id ? ` data-page="${id}"` : ''}>
