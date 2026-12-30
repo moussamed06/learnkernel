@@ -171,7 +171,7 @@ true
 | `bool` | `true` or `false` |
 | `Vector2` | Two numbers, x and y: a place or a direction |
 
-You may leave the type out. If you write it, Godot stops you when something else goes in. `:=` means “work out the type yourself, and keep to it”. Use types from the start. The editor can then finish names for you, and it finds mistakes before the game runs:
+You may leave the type out. If you write it, Godot stops you when something else goes in. One case slips through: an `int` takes a number with a point and drops what follows the point. `:=` means “work out the type yourself, and keep to it”. Use types from the start. The editor can then finish names for you, and it finds mistakes before the game runs:
 
 ```gdscript run fail
 extends Node
@@ -506,7 +506,7 @@ func _ready():
 ["sardine", "boot"]
 ```
 
-`other` isn’t a second bag. It is a second name for the first one. If you want a copy, ask for it with `duplicate()`.
+`other` isn’t a second bag. It is a second name for the first one. If you want a copy, ask for it with `duplicate()`. If there are lists inside the list, write `duplicate(true)` to copy those too.
 
 ### Look things up by name
 
@@ -1443,7 +1443,7 @@ func _physics_process(delta: float) -> void:
 		Input.is_action_just_pressed("ui_accept"), delta)
 ```
 
-`_physics_process` is like `_process`, but it runs at a steady 60 times per second, however fast the screen is. Everything that collides belongs there. `get_axis` gives -1, 0 or 1. The action `ui_accept` listens to Enter and the space bar.
+`_physics_process` is like `_process`, but it aims at a steady 60 times per second, however fast the screen is. Everything that collides belongs there. With keys, `get_axis` gives -1, 0 or 1, and a gamepad stick also gives values between. The action `ui_accept` listens to Enter and the space bar.
 
 `move_and_slide()` is the one place where you don’t multiply by `delta`. It takes the velocity in pixels per second and does that itself. It also changes `velocity`: after landing on a floor, the falling speed is back at zero.
 
@@ -2103,7 +2103,7 @@ The squares did their job. Now replace them, one at a time, and play after each 
 2. When the last life is lost, the label is set to “Lives: 0” and then to the message. Which two signals cause that, and in which order?
 3. Add a letter `t` for a trampoline.
 4. Write a robot that only walks to the right. How many lives does it lose in 600 steps, and what does that prove?
-5. Keep the best time in a file, so that it is there tomorrow. Which parts of the last two chapters do you need?
+5. Keep the best time in a file, so that it is there tomorrow. Which parts of the earlier chapters do you need?
 
 ## Quick reference
 
@@ -2155,7 +2155,7 @@ The squares did their job. Now replace them, one at a time, and play after each 
 | `velocity = …`, `move_and_slide()` | Move and bump, no `delta` here |
 | `is_on_floor()`, `is_on_wall()` | After `move_and_slide()` |
 | `a.direction_to(b)`, `a.distance_to(b)` | Which way, how far |
-| `Input.get_axis("ui_left", "ui_right")` | -1, 0 or 1 |
+| `Input.get_axis("ui_left", "ui_right")` | From -1 to 1 |
 
 ### From Godot 3 to 4
 

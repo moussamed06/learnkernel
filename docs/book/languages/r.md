@@ -21,7 +21,7 @@ Look at what is missing. There was no instruction to go through the hives one by
 
 ### Get R
 
-Go to cran.r-project.org and install R for your system. It comes with a plain window where you can type. Most people add RStudio, a free editor made for R, from posit.co. It shows your script, your results, your charts and your data in four panes.
+Go to cran.r-project.org and install R for your system. It comes with a plain window where you can type. Most people add RStudio, a free editor made for R, from posit.co. It shows your script, your results, your charts and your data in four panes. The examples here ran on R 4.3. A few signs need at least 4.2.
 
 At the bottom left is the **console**. It shows a `>` and waits. Type `2 + 3`, press Enter, and it answers:
 
@@ -104,7 +104,7 @@ function (x, digits = 0)
 NULL
 ```
 
-`round()` takes the number and how many digits to keep. The names of the arguments are shown by `args()`. For the full help page, type `?round` in the console. Scroll to the bottom first, because the examples are there and they are worth more than the rest.
+`round()` takes the number and how many digits to keep. An exact half goes to the even digit, so `round(2.5)` is 2. The names of the arguments are shown by `args()`. For the full help page, type `?round` in the console. Scroll to the bottom first, because the examples are there and they are worth more than the rest.
 
 ### Practice
 
@@ -985,7 +985,7 @@ kg
 [1] 28.4 31.2
 ```
 
-The second answer is the old one. The function worked on its own copy. If you want to keep the new values, store them: `honey <- without_box(kg)`. This makes R code calm to read, because a function can’t change your data behind your back.
+The second answer is the old one. The function worked on its own copy. If you want to keep the new values, store them: `honey <- without_box(kg)`. This makes R code calm to read, because an ordinary function doesn’t change your data behind your back. (The rare arrow `<<-` can.)
 
 ### Choosing
 
@@ -1296,7 +1296,7 @@ cor(x, x^2)
 [1] 0
 ```
 
-`cor()` gives the **correlation**, from -1 to 1. Near 1, both rise together. The second pair is linked perfectly, since every value follows from the other, but not in a straight line, and the correlation is 0. Draw the points first, always.
+`cor()` gives the **correlation**, from -1 to 1. Near 1, both rise together. Near -1, one falls as the other rises. The second pair is linked perfectly, since every value follows from the other, but not in a straight line, and the correlation is 0. Draw the points first, always.
 
 And two things that rise together may have a common reason. Ice cream and bee stings go up in the same months. Neither causes the other.
 
@@ -1516,7 +1516,7 @@ A common slip: the pipe `|>` connects the steps for a table, and `+` connects th
 
 You write a report in a word processor and paste in a chart. In May the numbers change. Now which of the charts are old?
 
-**Quarto** solves this. It is a free program, and RStudio comes with it. A Quarto document is a text file ending in `.qmd`. It holds your sentences, and blocks of R between them:
+**Quarto** solves this. It is a free program that works inside RStudio. If RStudio says it’s missing, get it from quarto.org. A Quarto document is a text file ending in `.qmd`. It holds your sentences, and blocks of R between them:
 
 ~~~text
 ---
@@ -1691,7 +1691,7 @@ Time difference of 49 days
 [1] "24 May" "12 Jul"
 ```
 
-`format()` turns a date into text: `%B` is the name of the month, `%b` the short name, `%d` the day. `diff()` says how many days lie between the two harvests. July comes before May because the names are plain text now, and text goes by the alphabet.
+`format()` turns a date into text: `%B` is the name of the month, `%b` the short name, `%d` the day. The names come in the language your computer is set to. `diff()` says how many days lie between the two harvests. July comes before May because the names are plain text now, and text goes by the alphabet.
 
 ### Step 4: chance or not?
 
@@ -2233,7 +2233,7 @@ The first two lines are as important as the rest. A function that refuses everyt
       49    51
    ```
 
-   It isn’t 50 to 50, and it shouldn’t be. If somebody shows you a hundred tosses with exactly 50 heads every time, they made them up.
+   It isn’t 50 to 50, and that is normal: exactly 50 heads come up only about 8 times in a hundred tries. If somebody shows you a hundred tosses with exactly 50 heads every time, they made them up.
 3. If the groups didn’t matter at all, you would still see a gap like yours in about four of ten shuffles, so these data give you no reason to believe in a difference. They don’t show that there is none.
 4. Size, perhaps: big villages have more roofs for storks and more families. Or place, since storks and large families may both be more common in the country. Two things that follow from a third go together without touching.
 5. A difference of nothing at all fits these data, and so does one of almost five kilos in favour of the first group. You need more hives before you can say which.

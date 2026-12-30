@@ -276,7 +276,7 @@ void main() {
 null
 ```
 
-`int.parse` stops the program when the text isn’t a number. `int.tryParse` gives back `null`, which means “nothing here”. What to do with `null` has its own chapter.
+`int.parse` stops the program when the text isn’t a number. `int.tryParse` gives back `null`, which means “nothing here”. In a browser, and so in DartPad, the second line shows `9` in place of `9.0`. What to do with `null` has its own chapter.
 
 ### Practice
 
@@ -688,7 +688,7 @@ void main() {
 3
 ```
 
-A **set** never holds the same thing twice, and it answers “is this in there?” quickly, however large it is. Both sets and maps use braces. If there are colons inside, it is a map.
+A **set** never holds the same thing twice, and it answers “is this in there?” quickly, however large it is. Both sets and maps use braces. If there are colons inside, it is a map, and so is an empty `{}`.
 
 ### Practice
 
@@ -872,7 +872,7 @@ Anna: call 5550134 (7 digits)
 Ben: wait at the desk
 ```
 
-After the `if`, Dart knows that `phone` can’t be `null` any more, and treats it as an ordinary `String`. This is called **promotion**. It is the method to use whenever the missing case needs its own action.
+After the `if`, Dart knows that `phone` can’t be `null` any more, and treats it as an ordinary `String`. This is called **promotion**. It works for local names. The changeable field of a class must first be copied into a `final`. It is the method to use whenever the missing case needs its own action.
 
 ### Use something else
 
@@ -1707,7 +1707,7 @@ no file boats.json
 
 ### Tests
 
-You changed the price rule in March. Does the evening price still work? A test answers that in a second. The package for it is called `test`. In a project made with `dart create bikes`, add it with `dart pub add --dev test`, and put a file in the folder `test`, with a name that ends in `_test.dart`:
+You changed the price rule in March. Does the evening price still work? A test answers that in a second. The package for it is called `test`. A project made with `dart create bikes` has it already, and any other gets it with `dart pub add dev:test`. Put a file in the folder `test`, with a name that ends in `_test.dart`:
 
 ```dart
 import 'package:bikes/price.dart';
@@ -1783,7 +1783,7 @@ flutter run -d chrome
 
 `flutter doctor` looks at your computer and lists what is missing. `flutter create` makes a project with a small working app in it. The code you will write is in `lib/main.dart`.
 
-`material_ui` holds the buttons, bars and colours of Google’s design. For Apple’s look there is `cupertino_ui`. **Older tutorials write `import 'package:flutter/material.dart';` in its place**, because both used to be part of Flutter itself.
+`material_ui` holds the buttons, bars and colours of Google’s design. For Apple’s look there is `cupertino_ui`. **Older tutorials write `import 'package:flutter/material.dart';` in its place**, because both used to be part of Flutter itself. That line is deprecated since Flutter 3.50 (last checked: 2026-12-30).
 
 ### Everything is a widget
 
@@ -1930,11 +1930,11 @@ Future<int> fetchWind(Uri address) async {
 
 On the screen, a `FutureBuilder` shows one of three things: a turning circle, the value, or what went wrong. Start the request in `initState` and keep the future in a field. If you start it inside `build`, it runs again each time the screen is drawn, which can be many times a second.
 
-An Android app needs permission for the internet. The line `<uses-permission android:name="android.permission.INTERNET" />` goes into the file `AndroidManifest.xml`. Forget it, and the app you publish may fail to load anything, though it worked while you were testing.
+An Android app needs permission for the internet. The line `<uses-permission android:name="android.permission.INTERNET" />` goes into the file `android/app/src/main/AndroidManifest.xml`, above `<application`. Forget it, and the app you publish may fail to load anything, though it worked while you were testing.
 
 ### State for the whole app
 
-`setState` is enough for one widget. When the basket on one screen must change a number on another, the data has to live above both. A class that extends `ChangeNotifier` calls `notifyListeners()` after each change, and a `ListenableBuilder` draws its part again. Packages such as provider, Riverpod and Bloc build on this idea. Pick one when passing data by hand begins to hurt, and not before.
+`setState` is enough for one widget. When the basket on one screen must change a number on another, the data has to live above both. A class that extends `ChangeNotifier` calls `notifyListeners()` after each change, and a `ListenableBuilder` draws its part again. Packages such as provider, Riverpod and Bloc solve the same problem, each in its own way. Pick one when passing data by hand begins to hurt, and not before.
 
 ### Tests and the shops
 
@@ -2140,7 +2140,7 @@ true
 
 ### Step 4: talk to the person at the desk
 
-The rest reads commands, calls the rules and prints. It keeps the file on the disk up to date after each command, so a power cut costs one customer at most.
+The rest reads commands, calls the rules and prints. It keeps the file on the disk up to date after each command, so if the program stops, one customer at most is lost.
 
 ```dart file=hire.dart
 import 'dart:io';

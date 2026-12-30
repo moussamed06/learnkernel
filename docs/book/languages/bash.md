@@ -159,7 +159,7 @@ guests.txt
 news.txt
 ```
 
-`mv` moves files. The last argument is where they go, and all the ones before it are what goes there. `&&` runs the second command only if the first one worked, so the script never does its work in the wrong folder.
+`mv` moves files. The last argument is where they go, and all the ones before it are what goes there. `&&` runs the second command only if the first one worked, so Bash doesn’t try to enter a folder that couldn’t be made. The lines below still run, though. The chapter “When things go wrong” has the cure.
 
 ### Where am I?
 
@@ -236,7 +236,7 @@ shopping list
 
 One. `mv` found that `a.txt` existed already and replaced it. It didn’t ask, and the interview with the mayor is gone. `cat`, which prints a file, shows the shopping list.
 
-`mv`, `cp` and `>` all do this. Add `-i` and the first two ask before they replace something. Add `-n` and they leave the existing file alone:
+`mv`, `cp` and `>` all do this. Add `-i` and the first two ask before they replace something. Add `-n` and they leave the existing file alone. Some versions, the one on a Mac among them, do it without the message:
 
 ```bash run
 mkdir box && cd box
@@ -310,7 +310,7 @@ Since Bash fills in the names, `echo` is a free rehearsal. Before `rm *.txt`, ru
 
 1. You are in `/home/nadia/station/2026`. Where does `cd ../music` take you?
 2. A colleague typed `mv january.mp3 february.mp3 march.mp3` and expected three files to move somewhere. What will `mv` say, and why?
-3. This is meant to delete all text files. What does it do instead? `rm * .txt`
+3. This is meant to delete all text files. What does it do instead? Don’t run it. `rm * .txt`
 4. Make a folder `season` with the subfolders `spring`, `summer` and `autumn` in one command.
 5. Create the files `a1.txt`, `a2.txt`, `b1.txt` and `b2.txt`. Move only those that start with `a` into a new folder, and show both places.
 
@@ -451,7 +451,7 @@ echo $((7 / 2))
 3
 ```
 
-The first line is text with a plus in it. Inside the double brackets, Bash calculates, and names don’t need a `$`. It only knows whole numbers, so 7 / 2 is 3, and `%` gives what is left over after dividing. For decimals, hand the sum to another program:
+The first line is text with a plus in it. Inside the double brackets, Bash calculates, and names don’t need a `$`. It only knows whole numbers, so 7 / 2 is 3, and `%` gives what is left over after dividing. A zero in front means another way of counting, so `08` is an error here. For decimals, hand the sum to another program:
 
 ```bash run
 echo "scale=2; 7 / 2" | bc
@@ -526,7 +526,7 @@ wc -c * | sort -n -r | head -n 4
  1200 news.mp3
 ```
 
-The four `head` lines only make files of a known size, filled with nothing. The last line is the interesting one. `wc -c` counts the characters (bytes) in each file, `sort -n -r` puts the numbers in order with the largest first, and `head -n 4` keeps the first four lines. `wc` adds a total by itself, and because the total is the largest number of all, it ends up on top.
+The four `head` lines only make files of a known size, filled with nothing. The last line is the interesting one. `wc -c` counts the bytes in each file, `sort -n -r` puts the numbers in order with the largest first, and `head -n 4` keeps the first four lines. `wc` adds a total by itself, and because the total is the largest number of all, it ends up on top.
 
 The bar is called a **pipe**. It connects the output of one program to the input of the next. All the programs run at the same time, and the data flows through.
 
@@ -685,7 +685,7 @@ find ~ -type f -exec du -k {} + 2>/dev/null | sort -rn | head -n 10
 | `cut -d, -f2` | Keep the second field, split at commas |
 | `tr a-z A-Z`, `tr -d ' '` | Swap characters, or delete them |
 | `wc -l`, `wc -w` | Count lines, or words |
-| `paste -sd,` | Join all lines with commas |
+| `paste -sd, -` | Join all lines with commas |
 
 `tail -f file` is different from the others. It stays open and shows new lines as they arrive, which is how you watch a log. Ctrl+C ends it, as it ends almost everything.
 
@@ -898,7 +898,7 @@ studio 3
 8
 ```
 
-The `;` stands in for a new line, so a short loop fits on one line. `{1..3}` counts, and `{01..10}` counts with leading zeros. The third form calculates: start at 10, go on while `n` is above 7, and take away one each time.
+The `;` stands in for a new line, so a short loop fits on one line. `{1..3}` counts, and `{01..10}` counts with leading zeros (from Bash 4 on, so not in the one on a Mac). The third form calculates: start at 10, go on while `n` is above 7, and take away one each time.
 
 You will see `for file in $(ls)` in many places. Don’t copy it. The output of `ls` is cut at every space, so `Night boat.MP3` becomes two items. The pattern `*` keeps each name whole.
 
@@ -926,7 +926,7 @@ Omar presents News
 230 minutes
 ```
 
-`while` repeats as long as its command succeeds. `read` succeeds until there are no lines left. `IFS=,` says that fields are separated by commas, for this one command, and `read` puts them into the three names in order. The file goes in at the very end, after `done`.
+`while` repeats as long as its command succeeds. `read` succeeds until there are no lines left. `IFS=,` says that fields are separated by commas, for this one command, and `read` puts them into the three names in order. The file goes in at the very end, after `done`. If its last line doesn’t end with a line break, the loop skips that line.
 
 This handles tidy files. A CSV file with commas inside quotes needs a real CSV reader, and so another language.
 
@@ -1095,7 +1095,7 @@ folders:
 ./old
 ```
 
-Conditions add up, so a file has to pass all of them. `-type f` means files, `-type d` folders. `-mtime +30` means changed more than 30 days ago, and `-mtime -7` less than a week ago. `-iname` ignores capitals. (Here, `touch -d` gives a file an old date so there is something to find. The `sort` is there because `find` lists files in the order the disk has them.)
+Conditions add up, so a file has to pass all of them. `-type f` means files, `-type d` folders. `-mtime +30` means changed more than 30 days ago (only whole days count, so at least 31), and `-mtime -7` less than a week ago. `-iname` ignores capitals. (Here, `touch -d` gives a file an old date so there is something to find. On a Mac it needs another form, shown in the quick reference. The `sort` is there because `find` lists files in the order the disk has them.)
 
 Put the pattern in quotes. Without them, Bash fills in the star before `find` gets to see it.
 
@@ -1400,7 +1400,7 @@ Options such as `-n` can be read with a loop and `case`:
 count=1
 while [[ "${1:-}" == -* ]]; do
   case "$1" in
-    -n) count="$2"; shift 2 ;;
+    -n) count="${2:?-n needs a number}"; shift 2 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done
@@ -1411,7 +1411,7 @@ echo "count is $count, file is $1"
 count is 5, file is gala.wav
 ```
 
-`shift` throws away the first argument and moves the others down one place. After `shift 2`, the file name has become `$1`.
+`shift` throws away the first argument and moves the others down one place. After `shift 2`, the file name has become `$1`. The `:?` stops the script if nothing follows `-n`. Without it, `shift 2` would fail and the loop would never end.
 
 ### Give a piece of work a name
 
@@ -1580,7 +1580,7 @@ errors: 0
 
 ### Clean up on the way out
 
-A script that makes temporary files should remove them, also when it breaks halfway. A **trap** is a command that Bash runs when the script ends, for whatever reason.
+A script that makes temporary files should remove them, also when it breaks halfway. A **trap** is a command that Bash runs when something happens. With `EXIT` that is the end of the script, also after an error or Ctrl+C. Only `kill -9` and a power cut get past it.
 
 ```bash run fail
 set -euo pipefail
@@ -1708,7 +1708,7 @@ done < <(find "$folder" -name keep -prune -o \
 
 Read it from the bottom. `find` prints the names separated by zero characters, `sort -z` orders them, and `read -d ''` takes one at a time, so a name with a space, a star or even a line break stays whole. `-name keep -prune -o` says: if it is called `keep`, don’t go in, otherwise carry on with the rest. A backslash at the end of a line continues it on the next.
 
-The `--` after `rm` means “no more options from here”. Without it, a file named `-r.wav` would be read as options.
+The `--` after `rm` means “no more options from here”. The names here start with the folder, so it is a second lock on the door. A bare name such as `-r.wav` would be read as options without it.
 
 ### Make a place where nothing matters
 
@@ -1740,7 +1740,7 @@ deleted ./old show.wav
 ./notes.txt
 ```
 
-An old file with a space in its name goes. The new one, the text file and the one in `keep` stay. (`$OLDPWD` is the folder we were in before the last `cd`, where `clean.sh` is.)
+An old file with a space in its name goes. The new one, the text file and the one in `keep` stay. (`$OLDPWD` is the folder we were in before the last `cd`, where `clean.sh` is. On a Mac, install `coreutils` with Homebrew and write `gtouch` for `touch`, here and in the next test.)
 
 ### Let the computer check
 
@@ -1761,7 +1761,7 @@ check() {
 world=$(mktemp -d)
 trap 'rm -rf "$world"' EXIT
 mkdir "$world/keep"
-touch -d "91 days ago" "$world/keep/a.wav" "$world/b c.wav"
+touch -d "92 days ago" "$world/keep/a.wav" "$world/b c.wav"
 touch -d "89 days ago" "$world/young.wav"
 
 bash clean.sh "$world" > /dev/null
@@ -1785,7 +1785,7 @@ ok   old files go
 ok   no folder is an error
 ```
 
-There is one line for each promise the script makes. The dates sit on both sides of the limit, 89 and 91 days, because that is where mistakes live. The last check runs the script without a folder and expects it to refuse. The test itself ends with 1 if anything failed, so another program can run it and notice.
+There is one line for each promise the script makes. The dates sit on both sides of the limit, 89 and 92 days, because that is where mistakes live. The last check runs the script without a folder and expects it to refuse. The test itself ends with 1 if anything failed, so another program can run it and notice.
 
 Test the test, too. Change `+90` to `+9` in `clean.sh` and run it. If nothing says `FAIL`, your test isn’t looking.
 
@@ -1803,7 +1803,7 @@ And have a backup. Which brings us to the next chapter.
 ### Practice
 
 1. What happens in `clean.sh` if you give it `--realy` by mistake? Is that good?
-2. Why is this dangerous, and what is the smallest repair? `cd "$tmp"; rm -rf *`
+2. Why is this dangerous, and what is the smallest repair? Don’t run it. `cd "$tmp"; rm -rf *`
 3. Change the script so that the number of days can be given in a variable called `DAYS`, and is 90 if it isn’t.
 4. Write a function `trash` that moves files into a folder `trash` in place of deleting them, and never replaces a file already in there.
 
@@ -2021,7 +2021,7 @@ Write `tell-me.sh` yourself and test it by giving the backup a folder that doesn
 
 ### Different on a Mac
 
-A Mac has its own versions of these programs, and its Bash is version 3.2. You can install a new Bash, and the Linux versions of the tools, with Homebrew (`brew install bash coreutils`).
+A Mac has its own versions of these programs, and its Bash is version 3.2. You can install a new Bash, and the Linux versions of the tools, with Homebrew (`brew install bash coreutils gnu-sed`). The new tools get a `g` in front: `gdate`, `gtouch`, `gstat`, `gsed` (last checked: 2026-12-30).
 
 | Linux | Mac |
 | --- | --- |
@@ -2030,7 +2030,7 @@ A Mac has its own versions of these programs, and its Bash is version 3.2. You c
 | `date -d 2026-03-02 +%A` | `date -j -f %F 2026-03-02 +%A` |
 | `touch -d "90 days ago" f` | `touch -t 202601010000 f` |
 | `stat -c %s f` | `stat -f %z f` |
-| `${v,,}`, `declare -A` | Not in Bash 3.2. For capitals, use `tr` |
+| `${v,,}`, `declare -A`, `{01..10}` | Not in Bash 3.2. For capitals, use `tr` |
 
 ## Answers
 
@@ -2567,7 +2567,7 @@ A Mac has its own versions of these programs, and its Bash is version 3.2. You c
 ### Before it deletes anything
 
 1. `--realy` isn’t `--really`, so it counts as the folder. There is no folder with that name, and the script stops with `No such folder: --realy`. It fails without deleting, which is the right way round.
-2. If `$tmp` is empty or wrong, the `cd` doesn’t go where you think, and `rm` empties whatever folder you happen to be in. (`cd ""` succeeds and stays where it is.) The repair: `cd "${tmp:?}" && rm -rf -- *`. Now `rm` runs only after a `cd` that worked.
+2. If `$tmp` is empty or wrong, the `cd` doesn’t go where you think, and `rm` empties whatever folder you happen to be in. (In Bash 5.2, `cd ""` succeeds and stays where it is.) The repair: `cd "${tmp:?}" && rm -rf -- *`. Now `rm` runs only after a `cd` that worked.
 3. Put `days="${DAYS:-90}"` near the top and use `-mtime "+$days"` in the `find` line. Whoever runs it can write `DAYS=30 bash clean.sh shows`. The same trick makes scripts easier to test, since a test can choose the values.
 4. `mv -n` refuses to replace. With `mkdir -p`, it doesn’t matter whether the folder is there yet.
 

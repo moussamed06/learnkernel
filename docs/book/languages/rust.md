@@ -22,7 +22,7 @@ The `!` is part of the name. It says that `println!` is a **macro**, a piece of 
 
 ### Get Rust
 
-Go to rust-lang.org and press Install. On a Mac or on Linux the page gives you one line to paste into a terminal. On Windows it gives you a program called `rustup-init.exe`, which may ask you to install Microsoft’s C++ build tools first. Say yes, and make some coffee, because that part is large.
+Go to rust-lang.org and press Install. On a Mac or on Linux the page gives you one line to paste into a terminal. On Windows it gives you a program called `rustup-init.exe`, which may ask you to install Microsoft’s C++ build tools first. Say yes, and make some coffee, because that part is large. If the first program complains about a missing linker, install a C compiler: `xcode-select --install` on a Mac, the package `build-essential` on Ubuntu.
 
 Close the terminal, open a new one, and ask whether it worked:
 
@@ -288,7 +288,7 @@ fn main() {
 
 Dividing two whole numbers gives a whole number, and `%` gives what is left over. Seven bags on two trolleys make three each, with one still on the floor.
 
-`as` also works in the other direction, and there it bites. It cuts off whatever doesn’t fit and says nothing.
+`as` also squeezes a large whole number into a smaller type, and there it bites. It cuts off whatever doesn’t fit and says nothing.
 
 ```rust run
 fn main() {
@@ -369,7 +369,7 @@ red rucksack
 
 Brackets around several values make a **tuple**. You take it apart with names, as in the second line, or by position with a dot and a number, counted from zero.
 
-A `const` stands outside the functions and needs its type written down. Its value is fixed while the program is being built.
+A `const` usually stands outside the functions and needs its type written down. Its value is fixed while the program is being built.
 
 ### Practice
 
@@ -1333,7 +1333,7 @@ The loop matters too. `for kg in &mut weights` lends the list to the loop. Three
 | --- | --- | --- |
 | `for kg in &weights` | `&i32`, to read | The list is still yours |
 | `for kg in &mut weights` | `&mut i32`, to change | Still yours, changed |
-| `for kg in weights` | `i32`, the value itself | The list is gone |
+| `for kg in weights` | `i32`, the value itself | The `Vec` is gone |
 
 ### You can’t take what you only borrowed
 
@@ -2734,7 +2734,7 @@ fn main() {
 | `Iterator` | be used in `for` |
 | `Add`, `Sub`, `Index` | use `+`, `-`, `[ ]` |
 
-Most can be derived. These three are worth writing by hand:
+`Debug`, `Clone`, `Copy`, `Default`, `Hash` and the traits for comparing can be derived. The others you write by hand, such as these three:
 
 ```rust run
 use std::fmt;
@@ -3287,7 +3287,7 @@ Three dots would be good news. Here `left` is what the function gave and `right`
 | something with `?` | `fn name() -> Result<(), String>` |
 | the library from outside | a file in the folder `tests` |
 
-Code in a comment with three slashes, `///`, above a function appears in the documentation that `cargo doc --open` builds, and `cargo test` runs it too. So examples in Rust documentation seldom go stale.
+A comment with three slashes, `///`, above a function appears in the documentation that `cargo doc --open` builds. Code in it goes between two lines of three backticks, and in a library `cargo test` runs that code too. So examples in Rust documentation seldom go stale.
 
 ### Three helpers
 
@@ -3936,7 +3936,7 @@ fn main() {
 called
 ```
 
-“working it out” never appears. Calling an `async` function runs none of it. You get a **future**, a value that can become a result later, if somebody keeps asking. In other languages such a call starts at once. In Rust nothing moves until it is pushed.
+“working it out” never appears. Calling an `async` function runs none of it. You get a **future**, a value that can become a result later, if somebody keeps asking. In some languages, such as JavaScript, the call starts at once. In Rust nothing moves until it is pushed.
 
 And who pushes? The standard library has the parts and no machine. The machine is called a **runtime**, and you add it as a crate. Before we get to that, build the smallest one there is, so that the word loses its mystery.
 
@@ -4080,7 +4080,7 @@ fn main() {
 31
 ```
 
-`*const i32` is a **raw pointer**, an address without any promise behind it. Making one is harmless. Following it is not, so that needs an `unsafe` block. In the block you may do five things that are forbidden elsewhere: follow raw pointers, call functions marked `unsafe`, change a `static mut`, implement an `unsafe` trait, and read the fields of a `union`.
+`*const i32` is a **raw pointer**, an address without any promise behind it. Making one is harmless. Following it is not, so that needs an `unsafe` block. In the block you may do five things that are forbidden elsewhere: follow raw pointers, call functions marked `unsafe`, read or change a `static mut`, implement an `unsafe` trait, and read the fields of a `union`.
 
 Everything else stays as it was. The borrow checker goes on working inside the block. `unsafe` doesn’t mean “stop checking”. It means “I have checked this part myself”, and the comment that begins with `SAFETY` says how.
 
@@ -4121,7 +4121,7 @@ This one was only practice. `let [first, .., last] = list` does the same without
 
 The other honest use is calling code from another language, mostly C. A block `unsafe extern "C" { … }` describes functions that live outside Rust. The compiler has to believe your description, so a wrong one is your fault and nobody else’s.
 
-If you ever write unsafe code, run your tests with **Miri**, an official tool that watches every access to memory and reports what the compiler can’t see.
+If you ever write unsafe code, run your tests with **Miri**, an official tool that watches the accesses to memory and reports much of what the compiler can’t see. It needs the nightly version of Rust: `rustup +nightly component add miri`, then `cargo +nightly miri test`. It only judges code that your tests really run (last checked: 2026-12-30).
 
 ### Practice
 
@@ -4134,7 +4134,7 @@ If you ever write unsafe code, run your tests with **Miri**, an official tool th
 
 A change in one struct, and the terminal shows two hundred lines of complaints. Nobody reads those from top to bottom, and you don’t have to.
 
-1. Scroll up to the **first** error, or run `cargo check 2>&1 | head -40`. The later ones are often consequences.
+1. Scroll up to the **first** error, or run `cargo check 2>&1 | head -40` on a Mac or Linux. The later ones are often consequences.
 2. Read the first line and the text beside `^^^`. That is the claim and the place.
 3. Read what is marked with `---`. These are the other places that belong to the story, and with ownership they are the story.
 4. Now read `help`. Ask whether it does what you want, since the compiler only knows what would compile.
@@ -4218,7 +4218,7 @@ Make it smaller. Copy the function into an empty project and take things out unt
 
 And ask yourself who owns the value. Most fights with the borrow checker end when each value has one clear owner, usually the struct or the `main` that lives longest, and everybody else borrows for the length of a call. If a message survives three repairs, the shape is wrong, and a fourth `clone` won’t help.
 
-For a program that compiles and then panics, start it with `RUST_BACKTRACE=1 cargo run`. It lists the calls that led there. Look for the first line that names one of your own files.
+For a program that compiles and then panics, start it with `RUST_BACKTRACE=1 cargo run` (in PowerShell, first `$env:RUST_BACKTRACE=1`). It lists the calls that led there. Look for the first line that names one of your own files.
 
 ### Practice
 
@@ -4476,7 +4476,7 @@ fn main() -> io::Result<()> {
 }
 ```
 
-Now nobody calls `ask`, and Cargo warns you. Delete it, and `thread` from the `use` line. Stop the server with Ctrl and C.
+Now nobody calls `ask`, and Cargo warns you. Delete it, and take `Read`, `Write`, `SocketAddr` and `thread` out of the `use` lines. Stop the server with Ctrl and C.
 
 ### What it lacks
 
@@ -5620,6 +5620,6 @@ It has no encryption, no time limit and no maximum size. Four visitors who conne
    ```
 
    If you had to touch `http.rs`, it would know too much about bags. A tag can be used again after the highest one was collected, so a careful office would keep the next number in a field of its own.
-3. The panic ends the worker’s thread, and nobody hires a new one. After four such visitors the server accepts connections and answers none of them. That is why `handle` gives back a Result and the pool’s closure only writes the error down.
+3. The panic ends the worker’s thread, and nobody hires a new one. After four such visitors no worker is left to receive a job. The next `send` fails, its `unwrap` panics, and the whole server stops. That is why `handle` gives back a Result and the pool’s closure only writes the error down.
 4. Into `handle`, after `answer`, where all three are known: `println!("{} {} {status}", request.method, request.path);`. The office can then be tested without output, and a second program can use it with another log.
 5. Each visitor gets a new, empty office. The answer to `POST` looks right, 101 every time, and the next `GET /bags/101` finds nothing. The compiler checks who owns the office. It can’t know that you meant everybody to share one.
