@@ -311,7 +311,11 @@ def short():
     h = f'<section class="title"><div class="logo">{read("assets/logo/logo-on-light.svg")}</div><h1>{TITLE}</h1><p class="sub">{T}</p><p class="by">{AUTHOR}</p><p class="vol">{intro}</p></section><section class="toc"><h1>Contents</h1><ol>{toc}</ol></section><div class="start"></div>'
     h += ''.join(f'<section class="ch {u.kind}" id="{u.id}"><p class="run">{esc(u.group)}</p><h1>{esc(u.title)}</h1>{re.sub(r"<a [^>]*>(.*?)</a>", r"\1", u.html)}</section>' for u in U)
     shots(); r = weasyprint.HTML(string=f'<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>{TITLE}: {T}</title></head><body class="short">{h}</body></html>', base_url=f'{OUT}/').render(**css())
-    os.makedirs(f'{OUT}/pdf', exist_ok=True); r.write_pdf(f'{OUT}/pdf/learnkernel-short.pdf')
+    os.makedirs(f'{OUT}/pdf', exist_ok=True); f = f'{OUT}/pdf/learnkernel-short.pdf'; r.write_pdf(f)
+    from pypdf import PdfReader, PdfWriter; import cover
+    os.makedirs(f'{ROOT}/print', exist_ok=True); w = PdfWriter(clone_from=f); w.remove_links(); w.write(f'{ROOT}/print/learnkernel-short-interior.pdf')  # Amazon wants the inside without a cover
+    w = PdfWriter(clone_from=f); w.insert_page(PdfReader(cover.draw('front-short')).pages[0], 0); w.set_page_label(0, 0, prefix='Cover'); w.set_page_label(1, len(w.pages) - 1, style='/D', start=1); w.write(f)
+    cover.draw('short', len(r.pages)); cover.draw('short', len(r.pages), True)
     web = f'<article class="home"><p class="num">The LearnKernel book</p><h1>{T}</h1><p class="lead">{intro}</p><nav class="tps" aria-label="Contents">' + ''.join(f'<section class="tp"><h2>{g}</h2><ol>' + ''.join(f'<li><a href="#{u.id}">{esc(u.title)}</a></li>' for u in U if u.group == g) + '</ol></section>' for g in groups) + '</nav></article>' + ''.join(f'<article class="{u.kind}" id="{u.id}"><p class="num">{u.group}</p><h1>{esc(u.title)}</h1>{re.sub(r"<a [^>]*>(.*?)</a>", r"\1", u.html)}<p><a href="{u.id[2:]}.html">Read the full chapter</a></p></article>' for u in U)
     open(f'{OUT}/short.html', 'w').write(shell('short.html', 'The short version', intro, web)); print(f'short: {len(r.pages)} pages')
 
