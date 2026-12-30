@@ -1,6 +1,6 @@
 // Writes index.html from docs/research/fields/*.md and tools/windows.mjs.
 // Run: node tools/build-home.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { picture } from './windows.mjs';
 import { map } from './map.mjs';
 import { root, read, CHECKED, SURVEY, F, by, esc, cap, fix, RINGS, VC, PAGES, LANGS, TOPICS, FRAMEWORKS, mark, bar, logo, caret, dots, modes, page } from './lib.mjs';
@@ -46,6 +46,7 @@ const html = page({
     <nav aria-label="Main"><a class="logo" href="#main">${logo}</a><a href="#verdicts">What to learn</a><a href="#ai">AI check</a><a href="#fields">Fields</a><a href="languages.html">Languages</a><a href="how-it-works.html">How it works</a>${modes}</nav>
     <div class="copy" id="main" tabindex="-1">
       <h1>Get to the core of programming</h1>
+      <script>${readFileSync(new URL('assets/js/decode.js', root), 'utf8').replace(/^\s*\/\/.*\n/gm, '').trim()}</script>
       <p><b>Every field is a line. Every skill is a stop.</b> <span class="soft">See where to get on, what you can skip, and what AI changed on the way.</span></p>
       <div class="acts"><a class="btn" href="#finder">Find your line</a><a class="btn plain" href="#fields">See all ${F.length} fields</a></div>
     </div>

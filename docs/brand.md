@@ -59,6 +59,8 @@ The 17 field pictures are in `tools/windows.mjs`.
 
 The first thing visitors see: five fields drawn as transit lines that all pass through the core. It is in `tools/map.mjs`. A line has the same color as its field's window. The map is a picture, so it keeps its colors in dark and in calm.
 
+While the lines draw, the headline decodes: code characters in the five colors settle into the words. On the homepage, section titles do the same once, in the text color. Both stay still for people who turn motion off. It is in `assets/js/decode.js`.
+
 Field pages draw their roadmap the same way: one thick line in the field's color, a stop for every part, topics on the branches. Branch colors mean the advice: blue learn, yellow later, red skip.
 
 ## Rings
