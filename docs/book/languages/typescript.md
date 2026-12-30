@@ -128,7 +128,7 @@ weight = "three";
 main.mts(2,1): error TS2322: Type 'string' is not assignable to type 'number'.
 ```
 
-The type was settled at the first line. A name holds one kind of thing for its whole life.
+The type was settled at the first line. Unless you say otherwise, a name holds one kind of thing for its whole life.
 
 ### Lists
 
@@ -463,7 +463,7 @@ main.mts(5,5): error TS2540: Cannot assign to 'id' because it is a read-only pro
 main.mts(6,7): error TS2339: Property 'push' does not exist on type 'readonly Parcel[]'.
 ```
 
-The weight may be changed, the number may not, and the list can only be read. When a function promises `readonly`, you can hand it your list without wondering what comes back.
+The weight may be changed, the number may not, and the list can only be read. When a function promises `readonly`, no parcel will be added to your list or taken out. The parcels in it can still be changed.
 
 To make a changed copy, spread the old one: `{ ...p, kilos: 3 }` has everything from `p` and a new weight.
 
@@ -668,7 +668,7 @@ Sent 2.5 kg to Oslo
 
 A draft is what people type, and everything in it is text. An order is what the depot accepts. `send` takes only an order, and the only way to get one is through `check`. Try to write `send(draft)`, or to use `result.order` without looking at `ok`, and the checker stops you.
 
-`Number("heavy")` is `NaN`, and `NaN > 0` is false, as is every comparison with it. So `!(kilos > 0)` catches it, where `kilos <= 0` would let it through.
+`Number("heavy")` is `NaN`, and `NaN > 0` is false, as is every comparison with it except `!==` and `!=`. So `!(kilos > 0)` catches it, where `kilos <= 0` would let it through.
 
 ### Practice
 
@@ -832,7 +832,7 @@ A function’s type doesn’t say what it may throw, and the checker won’t rem
 
 ### Believe me
 
-`value as Parcel` tells the checker to treat something as a parcel. It checks nothing and changes nothing. There are places for it, and data from outside isn’t one of them. When you read code, every `as`, `any` and `!` is a spot where the checker was told to look away. Start there when you’re looking for a fault.
+`value as Parcel` tells the checker to treat something as a parcel. It never looks at the data, and changes nothing. There are places for it, and data from outside isn’t one of them. When you read code, every `as`, `any` and `!` is a spot where the checker was told to look away. Start there when you’re looking for a fault.
 
 ### Practice
 
@@ -1099,7 +1099,7 @@ What has `export` in front can be used elsewhere, and everything else is private
 
 `erasableSyntaxOnly` needs an explanation. Most of TypeScript can be rubbed out, and JavaScript is left. A few older features can’t, because they create code. The best known is `enum`. Node refuses those, so this setting makes the checker refuse them too. You lose little, as a union of texts does the job of an `enum`.
 
-If you need JavaScript files, for a browser or an older Node, remove `noEmit` and give an `outDir`. `tsc` then writes a `.js` file for each `.ts` file.
+If you need JavaScript files, for a browser or an older Node, remove `noEmit`, give an `outDir`, and replace `allowImportingTsExtensions` by `rewriteRelativeImportExtensions`. `tsc` then writes a `.js` file for each `.ts` file.
 
 Two more settings are worth having from the first day of a project. `noUncheckedIndexedAccess` makes `list[0]` possibly undefined, which it is. `noUnusedLocals` reports names you never use.
 

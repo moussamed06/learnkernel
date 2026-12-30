@@ -70,6 +70,6 @@ Write the narrow page first and add rules for wide screens.
 
 ### Three mistakes
 
-1. **A `div` as a button.** A keyboard can’t reach it, and a screen reader doesn’t announce it. Use `button`.
+1. **A `div` as a button.** A keyboard can’t reach it, and a screen reader doesn’t call it a button. Use `button`.
 2. **Fields without labels.** Write `<label for="mail">` and give the field `id="mail"`. A placeholder vanishes when you type. Without a `name`, the field isn’t sent at all.
 3. **Pale text.** Normal text needs a contrast of at least 4.5 to its background. The colour picker in the browser’s inspector shows the number.

@@ -170,7 +170,7 @@ One equals sign, not two. The other comparisons are `<`, `<=`, `>`, `>=`, and `<
 
 ### More than one
 
-The owner wants a comedy or a thriller, under 100 minutes. Here is her first try. Read it and guess what comes out.
+The owner wants a comedy or a thriller, under 95 minutes. Here is her first try. Read it and guess what comes out.
 
 ```sql run
 SELECT title, genre, minutes FROM films
@@ -1742,7 +1742,7 @@ QUERY PLAN
 
 The index is sorted by day. It knows nothing about the result of `substr`. The second form asks for a range of days, and a range is one piece of a sorted list. For the same reason `LIKE '%ferry'` can’t use an ordinary index: nobody can look up a word by its ending.
 
-An index on two columns, `(visitor, day)`, is sorted by visitor first and by day within each visitor. It helps with a visitor, or with a visitor and a day. It doesn’t help with a day alone, as a phone book doesn’t help you find everyone called Ines.
+An index on two columns, `(visitor, day)`, is sorted by visitor first and by day within each visitor. It helps with a visitor, or with a visitor and a day. It seldom helps with a day alone, as a phone book doesn’t help you find everyone called Ines.
 
 ### What an index costs
 
@@ -1750,7 +1750,7 @@ Every `INSERT` has to update every index, and each one takes space. So don’t i
 
 A scan isn’t always bad. To read half of a table, going through it from start to end is quicker than jumping back and forth, and a good database knows that.
 
-In PostgreSQL, `EXPLAIN ANALYZE` runs the query and shows the time of each step. There the scan is called `Seq Scan`.
+In PostgreSQL, `EXPLAIN ANALYZE` runs the query and shows the time of each step. It really runs it, so a `DELETE` deletes. Plain `EXPLAIN` only shows the plan. There the scan is called `Seq Scan`.
 
 ### Practice
 
@@ -2003,7 +2003,7 @@ The first query was built by gluing text together. The quote in the typed text c
 | Year of a day | `strftime('%Y', d)` | `extract(year FROM d)` |
 | Join texts of a group | `group_concat` | `string_agg` |
 | NULLs in `ORDER BY` | first | last |
-| Query plan | `EXPLAIN QUERY PLAN` | `EXPLAIN ANALYZE` |
+| Query plan | `EXPLAIN QUERY PLAN` | `EXPLAIN` |
 | List the tables | `.tables` | `\dt` in `psql` |
 
 ### In the `sqlite3` program
@@ -2278,7 +2278,7 @@ INSERT INTO bookings VALUES
    ```
 
 4. The row itself is there, with NULLs where the booking would be, and `count(*)` counts rows. Count a column of the right-hand table instead: `count(b.id)` skips the NULL and gives 0.
-5. Give the same table two short names. The `<` does two jobs: a screening can’t be paired with itself, and the pair 1 and 3 doesn’t come back as 3 and 1.
+5. Give the same table two short names. The `<` does two jobs: a screening can’t be paired with itself, and the pair 1 and 3 doesn’t come back as 3 and 1. The `WHERE` only keeps the output short. Leave it out to see the Blue room too.
 
    ```sql run
    SELECT a.id AS first, b.id AS second, a.room
@@ -2354,11 +2354,6 @@ INSERT INTO bookings VALUES
      mark INTEGER CHECK (mark BETWEEN 0 AND 100),
      PRIMARY KEY (student_id, course_id)
    );
-   .tables students courses enrolments
-   ```
-
-   ```output
-   students
    ```
 
 4. An owner with two cars can’t be stored, because the owner is the key. The column name `plates` suggests that somebody planned to put a list in it. The number plate is what identifies a car, so make that the key. The second problem is money in a `REAL` column.

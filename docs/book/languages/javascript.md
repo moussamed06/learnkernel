@@ -1066,7 +1066,7 @@ table 2 [ 'lamp', 'radio' ]
 table 1 [ 'toaster' ]
 ```
 
-`Object.groupBy` makes an object with one array for each answer. It is fairly new: Node has it since version 21.
+`Object.groupBy` makes an object with one array for each answer. It is fairly new: Node has it since version 21, and all big browsers since March 2024.
 
 ### Build it: the report for October
 
@@ -1766,7 +1766,7 @@ café 5 false
 true
 ```
 
-JavaScript counts in units of 16 bits, and an emoji needs two of them. Spreading a string gives you whole characters. And an é can be stored as one sign or as an e with a separate accent. They look the same on the screen and aren’t equal. `normalize()` brings both to the same form, so use it before you compare names.
+JavaScript counts in units of 16 bits, and most emoji need two of them or more. Spreading a string keeps such a pair together. Emoji made of several others, such as flags and families, still fall apart. And an é can be stored as one sign or as an e with a separate accent. They look the same on the screen and aren’t equal. `normalize()` brings both to the same form, so use it before you compare names.
 
 ### Patterns
 
@@ -1793,7 +1793,7 @@ The pattern stands between two slashes. `[A-Z]` is one capital letter, `\d` is a
 
 | Piece | Matches |
 | --- | --- |
-| `\d`, `\w`, `\s` | a digit; a letter, digit or `_`; a space |
+| `\d`, `\w`, `\s` | a digit; a letter A to Z, digit or `_`; white space |
 | `.` | any character except a new line |
 | `[abc]`, `[^abc]` | one of these; anything but these |
 | `x?`, `x*`, `x+` | none or one; any number; one or more |
@@ -2041,7 +2041,7 @@ for (const month of [1, 2, 3]) {
 
 There are two traps in this program, and it steps around both. **Months count from 0**, so January is 0 and December is 11. That’s where `month - 1` comes from. Days count from 1. The weekday goes from 0 for Sunday to 6 for Saturday.
 
-The other trap is the time zone. A `Date` is a moment, counted in milliseconds since the start of 1970 in London time, more exactly UTC. It has no zone of its own. When you ask for the hour or the day, JavaScript uses the zone of the computer it runs on, unless you ask with `UTC` in the name of the method.
+The other trap is the time zone. A `Date` is a moment, counted in milliseconds since the start of 1970 in UTC, the world’s reference time. It has no zone of its own. When you ask for the hour or the day, JavaScript uses the zone of the computer it runs on, unless you ask with `UTC` in the name of the method.
 
 ### Make one
 
@@ -2129,7 +2129,7 @@ One moment, three clocks. Store moments in UTC, and choose the zone at the last 
 
 ### What is coming
 
-`Date` is old, and you’ve now seen most of its oddities. Its successor is called `Temporal`. It has separate types for a day, a time and a moment with a zone. Newer browsers have begun to include it, and Node 22 doesn’t have it. If you must do serious work with dates today, look at a library such as Luxon or date-fns.
+`Date` is old, and you’ve now seen most of its oddities. Its successor is called `Temporal`. It has separate types for a day, a time and a moment with a zone. The newest versions of the big browsers include it, and so does Node from version 26 (last checked: 2026-12-30). Older ones don’t. If you must do serious work with dates today, look at a library such as Luxon or date-fns.
 
 ### Practice
 
@@ -2457,7 +2457,7 @@ This creates a file called `package.json`. With `type=module`, plain `.js` files
 
 `npm install` does three things. It downloads the package into the folder `node_modules`. It writes the name under `dependencies`. And it notes the exact version of everything in `package-lock.json`. Give the two JSON files to Git and leave `node_modules` out, by writing its name in a file called `.gitignore`. Whoever gets your project types `npm install` and has the same packages.
 
-The numbers of a version have a meaning: 4.1.0 is change that breaks things, new feature, repair. The `^` allows newer versions as long as the first number stays the same.
+The numbers of a version have a meaning: 4.1.0 is change that breaks things, new feature, repair. The `^` allows newer versions as long as the first number stays the same. If that is 0, the second must stay the same too.
 
 The entries under `scripts` are short names for commands. `npm test` and `npm start` work directly, others need a `run`: `npm run check`.
 
@@ -2571,7 +2571,7 @@ Cannot read properties of undefined (reading 'count')
 2
 ```
 
-`const add = counter.add` takes the function out of the object. Called on its own, it has no object, and `this` is `undefined`. You’ll run into this as soon as you hand a method to somebody else, for example to a button: `button.addEventListener("click", counter.add)`. Wrap it in an arrow function, as in `safe`, and the dot is back.
+`const add = counter.add` takes the function out of the object. Called on its own, it has no object, and `this` is `undefined`. You’ll run into this as soon as you hand a method to somebody else, for example to a button: `button.addEventListener("click", counter.add)`. There `this` is the button, so you get no error, and the counter stays where it was. Wrap it in an arrow function, as in `safe`, and the dot is back.
 
 Arrow functions have no `this` of their own. They use the one from around them. So they are right for callbacks inside a method and wrong as methods of a plain object.
 
@@ -3042,7 +3042,7 @@ Tove would rather have people write their own sheet, on the tablet, while they w
 
 Listen for `submit` on the form, not for `click` on the button. People also send a form by pressing Enter. Without `preventDefault` the browser would send the data to the server and load a new page, and everything in your variables would be gone.
 
-`FormData` collects all the fields that have a `name`. A box that isn’t ticked doesn’t appear in it at all. One that is ticked says `"on"`. Everything is text, numbers included.
+`FormData` collects all the fields that have a `name`. A box that isn’t ticked doesn’t appear in it at all. One that is ticked says `"on"`. Everything except a chosen file is text, numbers included.
 
 The last three lines fill in the form and send it, for the picture. `requestSubmit` does the same as pressing the button. The first field is called `thing` for a reason: `form.elements` already has a method called `item`, and a field with that name can’t be reached with a dot.
 
@@ -3453,7 +3453,7 @@ fuse ordered
 tube - not made since 1974
 ```
 
-If nobody waits for the promise and nobody catches the error, Node stops the program with an `UnhandledPromiseRejection`. A browser only writes a line in the console, and the visitor sees nothing happen. Wait for every promise you start, or give it a `.catch`.
+If nobody waits for the promise and nobody catches the error, Node prints the error and stops the program. A browser only writes a line in the console, and the visitor sees nothing happen. Wait for every promise you start, or give it a `.catch`.
 
 ### At the same time
 
@@ -3754,7 +3754,7 @@ On the server, the key comes from the surroundings of the program and not from t
 API_KEY=abc123 node server.js
 ```
 
-In the program it’s `process.env.API_KEY`. Node can also read a file with such lines: `node --env-file=.env server.js`. Keep that file out of Git.
+In the program it’s `process.env.API_KEY`. That line works on a Mac and on Linux. On every system, Node can read a file with the line `API_KEY=abc123` in it: `node --env-file=.env server.js`. Keep that file out of Git.
 
 ### Practice
 
@@ -4723,7 +4723,7 @@ export function show() { }
    1:35 2:05 0:07
    ```
 
-3. JavaScript adds a semicolon after a lone `return` at the end of a line, so the function returns nothing and the line below is never reached. Put the opening bracket on the same line as `return`. Leaving out semicolons is allowed in most other places. This is the one that hurts.
+3. JavaScript adds a semicolon after a lone `return` at the end of a line, so the function returns nothing and the line below is never reached. Put the opening bracket on the same line as `return`. Leaving out semicolons is allowed in most other places. It also hurts when the next line starts with `(` or `[`, because JavaScript then joins the two lines.
 4. Each call of `countdown` makes its own `n`, so two countdowns can run side by side.
 
    ```javascript run

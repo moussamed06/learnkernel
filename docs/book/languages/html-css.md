@@ -373,7 +373,7 @@ The text doesn’t fit and runs over what comes next. Someone with larger letter
 
 ### Block and inline
 
-A paragraph or a `<div>` takes the whole width and starts a new line. These are block elements. A link or a `<strong>` flows along in the text, and is inline. An inline element ignores `width` and `height`. If a link should look like a button, give it `display: inline-block`, which stays in the line and accepts sizes.
+A paragraph or a `<div>` takes the whole width and starts a new line. These are block elements. A link or a `<strong>` flows along in the text, and is inline. An inline element ignores `width` and `height`, unless it is a picture or a form field. If a link should look like a button, give it `display: inline-block`, which stays in the line and accepts sizes.
 
 `display: none` takes an element off the page entirely, for screen readers as well.
 
@@ -744,8 +744,8 @@ That is like removing the mouse pointer. If you don’t like the ring, draw a be
 
 ### A test of five minutes
 
-1. Unplug the mouse. Reach everything with Tab, go back with Shift+Tab, press buttons with Enter or the space bar. Can you always see where you are?
-2. Zoom to 200% with Ctrl and plus. Does anything overlap or disappear?
+1. Unplug the mouse. Reach everything with Tab, go back with Shift+Tab, press buttons with Enter or the space bar. Can you always see where you are? (Safari on a Mac needs Option+Tab for links.)
+2. Zoom to 200% with Ctrl and plus, or Command and plus on a Mac. Does anything overlap or disappear?
 3. Turn on the screen reader you already have: VoiceOver on a Mac or iPhone, Narrator on Windows, TalkBack on Android. Close your eyes and find the opening hours.
 4. Run the Lighthouse check in Chrome’s developer tools. It finds missing labels and low contrast. It can’t tell whether your `alt` texts make sense.
 
@@ -1126,7 +1126,7 @@ This is the page with the form added and the most important rules, as the browse
 
 ### Put it online
 
-A site made of HTML and CSS needs only a place that hands out files. GitHub Pages, Netlify and Cloudflare Pages all do that without charge for a small site. You upload the folder, and you get an address. Because the first page is called `index.html`, the address works without a file name.
+A site made of HTML and CSS needs only a place that hands out files. GitHub Pages, Netlify and Cloudflare Pages all do that without charge for a small site (last checked: 2026-12-30). On GitHub’s free plan, the repository has to be public, so everyone can read its files. (Last checked: 2026-12-30.) You upload the folder, and you get an address. Because the first page is called `index.html`, the address works without a file name.
 
 The form won’t work there, since nothing receives it. Until you have a server, a `mailto:` link is honest and works.
 

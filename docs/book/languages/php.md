@@ -34,7 +34,7 @@ PHP runs on the server, not in the browser. For learning, your own computer is t
 php --version
 ```
 
-If the command isn’t found, install it. On a Mac, use Homebrew: `brew install php`. On Linux, the package is called `php-cli` or `php`. On Windows, follow the instructions under Downloads at php.net. This book was run with PHP 8.3, and newer versions will do.
+If the command isn’t found, install it. On a Mac, use Homebrew: `brew install php`. On Linux, the package is called `php-cli` or `php`. Debian and Ubuntu also need `php-mbstring` and `php-sqlite3` for later chapters. On Windows, follow the instructions under Downloads at php.net, and switch on `mbstring` and `pdo_sqlite` in the file `php.ini`. This book was run with PHP 8.3, and newer versions will do.
 
 ### Two ways to run it
 
@@ -614,7 +614,7 @@ The first line hands the visitor’s text to every other visitor’s browser as 
 
 `htmlspecialchars` replaces the characters that mean something in HTML. `<` becomes `&lt;`, which the browser shows as a harmless `<`. The visitor’s text looks exactly as typed, and stays text.
 
-Do this at the moment you put a value into HTML, every time, wherever the value came from. Don’t do it earlier. In the database you want the text the visitor wrote. Since you’ll need it on every line, give it a short name:
+Do this at the moment you put a value into HTML, every time, wherever the value came from. Put quotes around it in an attribute. Inside a `<script>`, or as a whole address in `href`, it isn’t enough, so keep visitors’ text out of there. Don’t do it earlier. In the database you want the text the visitor wrote. Since you’ll need it on every line, give it a short name:
 
 ```php run
 <?php
@@ -695,7 +695,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 ## A guest book in a database
 
-Two hikers sign the book in the same second, and the text file loses one of them. Files are fine for one writer. For anything more, use a database.
+Two hikers change the text file in the same second, and one of the changes can be lost. Files are fine for one writer. For anything more, use a database.
 
 PHP talks to databases through **PDO**. It speaks to SQLite, MySQL, PostgreSQL and others in the same way. SQLite needs no server. (If you haven’t met SQL yet, the SQL part of this book starts at the beginning.)
 
@@ -753,7 +753,7 @@ echo count($good->fetchAll()), " rows\n";
 
 There is no guest with that odd name. The first query still returned everything, because the visitor’s quote ended the text and the rest was read as SQL. This is **SQL injection**.
 
-`prepare` sends the query with a gap in it, and `execute` sends the values separately. A value can’t turn into SQL that way. Use it for every query with a variable in it, even if you are sure that the variable is harmless. You can also name the gaps, `:name`, and pass `["name" => $name]`.
+`prepare` sends the query with a gap in it, and `execute` sends the values separately. A value can’t turn into SQL that way. Use it for every query with a variable in it, even if you are sure that the variable is harmless. A gap can hold only a value. If visitors choose a column to sort by, compare their choice with a fixed list. You can also name the gaps, `:name`, and pass `["name" => $name]`.
 
 Old tutorials use `mysql_query`. It was removed from the language in PHP 7, so close that tab.
 
@@ -1115,7 +1115,7 @@ if (!hash_equals($_SESSION["token"], $_POST["token"] ?? "")) {
 session_set_cookie_params([
     "httponly" => true,     // scripts on the page can't read it
     "secure" => true,       // sent only over https
-    "samesite" => "Lax",    // not sent with forms from other sites
+    "samesite" => "Lax",    // not sent with POST forms from elsewhere
 ]);
 ```
 

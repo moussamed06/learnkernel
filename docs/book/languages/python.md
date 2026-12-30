@@ -16,7 +16,7 @@ That one line is a whole program. `print` shows something on the screen. The par
 
 ### Get Python
 
-Go to python.org, open Downloads, and install the version it offers. On Windows, tick the box that adds Python to your PATH before you press Install. Without that box, the next step fails with a message that the command was not found.
+Go to python.org, open Downloads, and install the version it offers. On Windows, that is the Python install manager, which then fetches Python itself. If it asks to change a setting such as PATH, say yes. (Last checked: 2026-12-30.)
 
 Then open a terminal. On Windows it is called Terminal or PowerShell, and on a Mac it is called Terminal. Type this and press Enter:
 
@@ -24,7 +24,7 @@ Then open a terminal. On Windows it is called Terminal or PowerShell, and on a M
 python3 --version
 ```
 
-You should see the word Python and a number that starts with 3. On Windows the command may be `python` or `py` instead. Use whichever one answers, everywhere this book says `python3`.
+You should see the word Python and a number that starts with 3. On Windows the command is `python` or `py` instead. Use whichever one answers, everywhere this book says `python3`.
 
 ### Put it in a file
 
@@ -131,7 +131,7 @@ Tea and cake: 6.5
 
 A name that holds a value is a **variable**. The `=` puts the value on the right into the name on the left, so read `tea = 2.50` as “tea becomes 2.50”. No quotes around `tea` when you use it, because you want what it holds and not the word.
 
-Names can contain letters, digits and underscores, and can’t start with a digit. Python programmers write them in small letters with underscores between the words: `cups_sold`, `price_per_cup`. Python would accept `x7` as well. The person who reads it in March won’t.
+Names can contain letters, digits and underscores, and can’t start with a digit. Python’s own words, such as `if`, are taken. Python programmers write them in small letters with underscores between the words: `cups_sold`, `price_per_cup`. Python would accept `x7` as well. The person who reads it in March won’t.
 
 ### Changing a value
 
@@ -422,7 +422,7 @@ Closed on a Friday? Python reads this as two separate questions: is the day Sund
 
 ### Empty counts as no
 
-That same rule is useful when you mean it. Zero, empty text and empty lists count as `False` in an `if`. Everything else counts as `True`.
+That same rule is useful when you mean it. Zero, `None` and anything empty, such as a text or a list, count as `False` in an `if`. Nearly everything else counts as `True`.
 
 ```python run in=""
 name = input("Name for the cup? ")
@@ -2272,7 +2272,7 @@ print(load())
 {'January': 210, 'February': 185}
 ```
 
-`save` writes to a second file and then puts it in the place of the first. If the power fails halfway, the old file is still whole. It costs one more line, and one day you’ll be pleased about it.
+`save` writes to a second file and then puts it in the place of the first. If the program is stopped halfway, the old file is still whole. It costs one more line, and one day you’ll be pleased about it.
 
 ### Practice
 
@@ -2579,7 +2579,7 @@ source .venv/bin/activate
 python -m pip install requests
 ```
 
-On Windows, the third line is `.venv\Scripts\activate`. The prompt then shows `(.venv)`, and `python` and `pip` mean the ones in the folder until you type `deactivate` or close the window. Do the activation again each time you open a terminal. If you forget, you get a `ModuleNotFoundError` for a package you know you installed.
+On Windows, the third line is `.venv\Scripts\activate`. If PowerShell refuses to run it, type `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser` once and try again. The prompt then shows `(.venv)`, and `python` and `pip` mean the ones in the folder until you type `deactivate` or close the window. Do the activation again each time you open a terminal. If you forget, you get a `ModuleNotFoundError` for a package you know you installed.
 
 Some systems refuse a `pip install` outside an environment with the message `externally-managed-environment`. They’re protecting the Python that the system itself uses. Make an environment, as above, and the message is gone.
 
@@ -4163,7 +4163,7 @@ def get_weather(base, city):
     except HTTPError as error:
         details = json.load(error)
         print(f"{error.code}: {details['error']}")
-    except URLError:
+    except (URLError, TimeoutError):
         print("can't reach the weather service")
     return None
 
@@ -4181,7 +4181,7 @@ can't reach the weather service
 None
 ```
 
-An `HTTPError` means that the server answered, and the answer was no. A `URLError` means that there was no answer at all. `HTTPError` is a kind of `URLError`, so it has to come first.
+An `HTTPError` means that the server answered, and the answer was no. A `URLError` means that there was no answer at all, and a `TimeoutError` that it took too long. `HTTPError` is a kind of `URLError`, so it has to come first.
 
 | Status | Meaning | What to do |
 | --- | --- | --- |
@@ -4263,7 +4263,7 @@ The function `page` only turns data into text. It knows nothing about the networ
 
 ### Now the real thing
 
-Open-Meteo at open-meteo.com offers weather data without a key for non-commercial use. Its answers have other names than ours, so read its documentation, print the first answer in full, and change `page` to fit. Here is the start:
+Open-Meteo at open-meteo.com offers weather data without a key for non-commercial use (last checked: 2026-12-30). Its answers have other names than ours, so read its documentation, print the first answer in full, and change `page` to fit. Here is the start:
 
 ```python
 url = "https://api.open-meteo.com/v1/forecast?" + urlencode({
@@ -6770,7 +6770,7 @@ if __name__ == "__main__": main()
                return get()
            except HTTPError:
                raise
-           except URLError:
+           except (URLError, TimeoutError):
                if attempt == tries:
                    raise
                sleep(wait)
@@ -6801,7 +6801,7 @@ if __name__ == "__main__": main()
    try:
        weather = download(city)
        store.write_text(json.dumps(weather), encoding="utf-8")
-   except URLError:
+   except (URLError, TimeoutError):
        if not store.exists():
            raise
        weather = json.loads(store.read_text(encoding="utf-8"))

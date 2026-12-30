@@ -78,4 +78,4 @@ After a check, the type is narrower. In the case `"moving"`, there is a `place`.
 
 1. **`any` to silence an error.** It switches the checker off, here and in everything made from it. Use `unknown` and find out.
 2. **Believing data from outside.** `const p: Parcel = JSON.parse(text)` checks nothing. The types are gone when the program runs, so test the values with an `if`.
-3. **`strict` switched off.** Then null is allowed everywhere. Turn it on in `tsconfig.json` on the first day.
+3. **`strict` switched off.** Then null is allowed everywhere. It is on by default since TypeScript 6. In an older project, look for it in `tsconfig.json`.
