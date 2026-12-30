@@ -140,6 +140,18 @@ const html = page({
       <a class="btn" href="how-it-works.html">See them all</a>
     </div>
   </section>
+
+  <section class="sheet blue" id="who">
+    ${dots}
+    <div class="wrap maker">
+      <div>
+        <h2>Who made this?</h2>
+        <p class="name">Moussa Mohamed Sid’Ahmed</p>
+        <p class="lead">LearnKernel is free. No account, no email, no score.</p>
+      </div>
+      <div class="win photo">${bar('Hello', 'yellow')}<img src="assets/img/moussa.jpg" width="540" height="660" loading="lazy" alt="Moussa Mohamed Sid’Ahmed, in a blue robe with gold embroidery over a white shirt"></div>
+    </div>
+  </section>
 </main>
 <footer class="sheet ink">
   ${dots}
