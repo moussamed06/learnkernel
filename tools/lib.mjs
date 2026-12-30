@@ -1,5 +1,5 @@
 // Shared by build-home.mjs and build-field.mjs: the research, the logo and the page frame.
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 
 // Reading the research files
 export const plain = s => s.replace(/[\u{1F000}-\u{1FFFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim();
@@ -93,7 +93,7 @@ export const FRAMES = [
     ['numpy', 'NumPy', 'blue', 'python', ['python-science', 'machine-learning', 'data-structures']], ['pandas', 'pandas', 'pink', 'python', ['python-science', 'machine-learning', 'backend']],
     ['scikit-learn', 'scikit-learn', 'yellow', 'python', ['machine-learning', 'python-science', 'ai-engineering']], ['pytorch', 'PyTorch', 'red', 'python', ['machine-learning', 'ai-engineering', 'python-science']],
     ['langchain', 'LangChain', 'green', 'python', ['ai-agents', 'ai-engineering', 'prompt-engineering']]]],
-].map(([name, note, list]) => ({ name, note, list: list.map(([id, name, color, lang, fields]) => ({ id, name, color, lang, fields })).filter(f => existsSync(new URL(`docs/research/frameworks/${f.id}.md`, root))) }));
+].map(([name, note, list]) => ({ name, note, list: list.map(([id, name, color, lang, fields]) => ({ id, name, color, lang, fields })) }));
 export const FRAMEWORKS = FRAMES.flatMap(g => g.list);
 // How it works: id, name, colour, the fields that lean on it most, a peek. Each has a page, <id>.html, from docs/research/computer.
 const topic = ([id, name, color, fields, peek]) => ({ id, name, color, fields, peek });
