@@ -121,7 +121,7 @@ Verdicts are LearnKernel opinions. "Used by" is the share in the [Stack Overflow
 | 2006 | John Resig's jQuery library is released | [wikipedia.org](https://en.wikipedia.org/wiki/JQuery) |
 | 2010 | Ethan Marcotte's article names responsive web design | [alistapart.com](https://alistapart.com/article/responsive-web-design/) |
 | 2012 | Microsoft unveils TypeScript | [devblogs.microsoft.com](https://devblogs.microsoft.com/typescript/ten-years-of-typescript/) |
-| 2013 | React is released as open source | [wikipedia.org](https://en.wikipedia.org/wiki/React_(software)) |
+| 2013 | React is released as open source | [wikipedia.org](https://en.wikipedia.org/wiki/React_%28software%29) |
 | 2014 | HTML5 becomes a W3C Recommendation | [wikipedia.org](https://en.wikipedia.org/wiki/HTML5) |
 | 2016 | Next.js is released | [wikipedia.org](https://en.wikipedia.org/wiki/Next.js) |
 | 2022 | Internet Explorer 11 is retired | [blogs.windows.com](https://blogs.windows.com/windowsexperience/2022/06/15/internet-explorer-11-has-retired-and-is-officially-out-of-support-what-you-need-to-know/) |

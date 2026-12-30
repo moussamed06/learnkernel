@@ -1,0 +1,6 @@
+# Only the site goes online. These stay in the repository.
+docs
+tools
+.claude
+CLAUDE.md
+README.md

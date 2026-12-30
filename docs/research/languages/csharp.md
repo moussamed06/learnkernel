@@ -138,10 +138,10 @@ Ask today: Here is my Unity script. Which lines run every frame? Let me guess fi
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 2000 | Microsoft presents it | [wikipedia.org](https://en.wikipedia.org/wiki/C_Sharp_(programming_language)) |
-| 2002 | The first version ships with .NET | [wikipedia.org](https://en.wikipedia.org/wiki/C_Sharp_(programming_language)) |
+| 2000 | Microsoft presents it | [wikipedia.org](https://en.wikipedia.org/wiki/C_Sharp_%28programming_language%29) |
+| 2002 | The first version ships with .NET | [wikipedia.org](https://en.wikipedia.org/wiki/C_Sharp_%28programming_language%29) |
 | 2007 | LINQ lets you ask questions about lists | [wikipedia.org](https://en.wikipedia.org/wiki/Language_Integrated_Query) |
-| 2014 | Microsoft makes its compiler open source | [wikipedia.org](https://en.wikipedia.org/wiki/Roslyn_(compiler)) |
+| 2014 | Microsoft makes its compiler open source | [wikipedia.org](https://en.wikipedia.org/wiki/Roslyn_%28compiler%29) |
 | 2016 | .NET Core 1.0 takes it to Mac and Linux | [wikipedia.org](https://en.wikipedia.org/wiki/.NET) |
 
 ## Official sources

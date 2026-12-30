@@ -121,9 +121,9 @@ Verdicts are LearnKernel opinions. "Used by" is the share in the [Stack Overflow
 | 1993 | CGI lets web servers run programs to answer requests | [arxiv.org](https://arxiv.org/html/0801.2618v1) |
 | 1995 | Netscape and Sun announce JavaScript | [wikipedia.org](https://en.wikipedia.org/wiki/JavaScript) |
 | 1995 | Rasmus Lerdorf releases the tools that became PHP | [php.net](https://www.php.net/manual/en/history.php.php) |
-| 1998 | The LAMP name is coined: one free stack for whole websites | [wikipedia.org](https://en.wikipedia.org/wiki/LAMP_(software_bundle)) |
+| 1998 | The LAMP name is coined: one free stack for whole websites | [wikipedia.org](https://en.wikipedia.org/wiki/LAMP_%28software_bundle%29) |
 | 2004 | Ruby on Rails is released | [wikipedia.org](https://en.wikipedia.org/wiki/Ruby_on_Rails) |
-| 2005 | The word Ajax is coined for pages that update without reloading | [wikipedia.org](https://en.wikipedia.org/wiki/Ajax_(programming)) |
+| 2005 | The word Ajax is coined for pages that update without reloading | [wikipedia.org](https://en.wikipedia.org/wiki/Ajax_%28programming%29) |
 | 2009 | Node.js puts JavaScript on the server | [wikipedia.org](https://en.wikipedia.org/wiki/Node.js) |
 | 2016 | Next.js is released | [wikipedia.org](https://en.wikipedia.org/wiki/Next.js) |
 | 2022 | Next.js 13 brings React Server Components to its new app router | [nextjs.org](https://nextjs.org/blog/next-13) |

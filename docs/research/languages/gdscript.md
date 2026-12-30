@@ -131,10 +131,10 @@ Ask today: I’m using Godot 4. Here is my player script. Ask me what happens wh
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 2014 | Godot becomes open source, with GDScript inside | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_(game_engine)) |
-| 2018 | Godot 3.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_(game_engine)) |
-| 2023 | Godot 4.0 comes with a rewritten GDScript | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_(game_engine)) |
-| 2023 | Rival Unity announces a fee per install, then drops it a year later | [wikipedia.org](https://en.wikipedia.org/wiki/Unity_(game_engine)) |
+| 2014 | Godot becomes open source, with GDScript inside | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_%28game_engine%29) |
+| 2018 | Godot 3.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_%28game_engine%29) |
+| 2023 | Godot 4.0 comes with a rewritten GDScript | [wikipedia.org](https://en.wikipedia.org/wiki/Godot_%28game_engine%29) |
+| 2023 | Rival Unity announces a fee per install, then drops it a year later | [wikipedia.org](https://en.wikipedia.org/wiki/Unity_%28game_engine%29) |
 
 ## Official sources
 

@@ -130,10 +130,10 @@ Ask today: Here is my chart and my claim. Argue against me: what else could expl
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 1976 | Bell Labs starts S, the language R copies | [wikipedia.org](https://en.wikipedia.org/wiki/S_(programming_language)) |
-| 1993 | Ross Ihaka and Robert Gentleman show R to others | [wikipedia.org](https://en.wikipedia.org/wiki/R_(programming_language)) |
-| 1997 | CRAN opens, the library of R packages | [wikipedia.org](https://en.wikipedia.org/wiki/R_(programming_language)) |
-| 2000 | R 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/R_(programming_language)) |
+| 1976 | Bell Labs starts S, the language R copies | [wikipedia.org](https://en.wikipedia.org/wiki/S_%28programming_language%29) |
+| 1993 | Ross Ihaka and Robert Gentleman show R to others | [wikipedia.org](https://en.wikipedia.org/wiki/R_%28programming_language%29) |
+| 1997 | CRAN opens, the library of R packages | [wikipedia.org](https://en.wikipedia.org/wiki/R_%28programming_language%29) |
+| 2000 | R 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/R_%28programming_language%29) |
 | 2011 | RStudio makes it pleasant to use | [wikipedia.org](https://en.wikipedia.org/wiki/RStudio) |
 
 ## Official sources

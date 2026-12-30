@@ -135,7 +135,7 @@ Ask today: This code uses “any” in three places. For each one, ask me what t
 | --- | --- | --- |
 | 2012 | Microsoft shows it to the public | [devblogs.microsoft.com](https://devblogs.microsoft.com/typescript/ten-years-of-typescript/) |
 | 2014 | Version 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/TypeScript) |
-| 2016 | Angular 2 arrives, written in TypeScript | [wikipedia.org](https://en.wikipedia.org/wiki/Angular_(web_framework)) |
+| 2016 | Angular 2 arrives, written in TypeScript | [wikipedia.org](https://en.wikipedia.org/wiki/Angular_%28web_framework%29) |
 | 2025 | It becomes the most used language on GitHub | [github.blog](https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/) |
 | 2026 | TypeScript 7 arrives, a much faster version written in Go | [devblogs.microsoft.com](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) |
 

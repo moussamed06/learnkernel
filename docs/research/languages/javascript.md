@@ -140,7 +140,7 @@ Ask today: Explain what this function does to someone who can read HTML but not 
 | --- | --- | --- |
 | 1995 | Brendan Eich builds the first version in ten days | [wikipedia.org](https://en.wikipedia.org/wiki/Brendan_Eich) |
 | 1997 | It becomes a standard called ECMAScript | [wikipedia.org](https://en.wikipedia.org/wiki/ECMAScript) |
-| 2005 | The name Ajax is coined for pages that update without reloading | [wikipedia.org](https://en.wikipedia.org/wiki/Ajax_(programming)) |
+| 2005 | The name Ajax is coined for pages that update without reloading | [wikipedia.org](https://en.wikipedia.org/wiki/Ajax_%28programming%29) |
 | 2009 | Node.js takes it out of the browser | [wikipedia.org](https://en.wikipedia.org/wiki/Node.js) |
 | 2015 | ES6 brings classes, modules and arrow functions | [wikipedia.org](https://en.wikipedia.org/wiki/ECMAScript_version_history) |
 

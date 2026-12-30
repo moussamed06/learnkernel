@@ -138,10 +138,10 @@ Ask today: The compiler rejected this. Don’t give me the fix. Explain what the
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 2006 | Graydon Hoare starts it as a side project | [wikipedia.org](https://en.wikipedia.org/wiki/Rust_(programming_language)) |
-| 2010 | Mozilla shows it to the public | [wikipedia.org](https://en.wikipedia.org/wiki/Rust_(programming_language)) |
+| 2006 | Graydon Hoare starts it as a side project | [wikipedia.org](https://en.wikipedia.org/wiki/Rust_%28programming_language%29) |
+| 2010 | Mozilla shows it to the public | [wikipedia.org](https://en.wikipedia.org/wiki/Rust_%28programming_language%29) |
 | 2015 | Rust 1.0 is released | [blog.rust-lang.org](https://blog.rust-lang.org/2015/05/15/Rust-1.0/) |
-| 2021 | A foundation takes over from Mozilla | [wikipedia.org](https://en.wikipedia.org/wiki/Rust_(programming_language)) |
+| 2021 | A foundation takes over from Mozilla | [wikipedia.org](https://en.wikipedia.org/wiki/Rust_%28programming_language%29) |
 | 2022 | Linux accepts its first Rust code | [wikipedia.org](https://en.wikipedia.org/wiki/Rust_for_Linux) |
 
 ## Official sources

@@ -139,12 +139,12 @@ Ask today: Here is my C function. Don’t fix it. Tell me who owns each piece of
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 1972 | Dennis Ritchie develops C at Bell Labs | [wikipedia.org](https://en.wikipedia.org/wiki/C_(programming_language)) |
-| 1973 | The Unix kernel is rewritten in it | [wikipedia.org](https://en.wikipedia.org/wiki/C_(programming_language)) |
+| 1972 | Dennis Ritchie develops C at Bell Labs | [wikipedia.org](https://en.wikipedia.org/wiki/C_%28programming_language%29) |
+| 1973 | The Unix kernel is rewritten in it | [wikipedia.org](https://en.wikipedia.org/wiki/C_%28programming_language%29) |
 | 1978 | “The C Programming Language” teaches the world | [wikipedia.org](https://en.wikipedia.org/wiki/The_C_Programming_Language) |
 | 1989 | C becomes an American standard, a year before the world one | [wikipedia.org](https://en.wikipedia.org/wiki/ANSI_C) |
 | 1991 | Linus Torvalds starts Linux, written in C | [wikipedia.org](https://en.wikipedia.org/wiki/Linux) |
-| 2024 | The newest standard, C23, is published | [wikipedia.org](https://en.wikipedia.org/wiki/C23_(C_standard_revision)) |
+| 2024 | The newest standard, C23, is published | [wikipedia.org](https://en.wikipedia.org/wiki/C23_%28C_standard_revision%29) |
 
 ## Official sources
 

@@ -134,10 +134,10 @@ Ask today: Here is my Kotlin code. Find one place where a value could be missing
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 2011 | JetBrains presents it, named after an island | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_(programming_language)) |
-| 2016 | Kotlin 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_(programming_language)) |
-| 2017 | Google supports it on Android | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_(programming_language)) |
-| 2019 | Google makes it the first choice for Android | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_(programming_language)) |
+| 2011 | JetBrains presents it, named after an island | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_%28programming_language%29) |
+| 2016 | Kotlin 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_%28programming_language%29) |
+| 2017 | Google supports it on Android | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_%28programming_language%29) |
+| 2019 | Google makes it the first choice for Android | [wikipedia.org](https://en.wikipedia.org/wiki/Kotlin_%28programming_language%29) |
 | 2021 | Jetpack Compose 1.0 changes how Android screens are made | [android-developers.googleblog.com](https://android-developers.googleblog.com/2021/07/jetpack-compose-announcement.html) |
 
 ## Official sources

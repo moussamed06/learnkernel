@@ -138,9 +138,9 @@ Ask today: Here is my class. Ask me what it is responsible for. If my answer has
 
 | Year | What happened | Source |
 | --- | --- | --- |
-| 1991 | James Gosling’s team starts it at Sun, for interactive television | [wikipedia.org](https://en.wikipedia.org/wiki/Java_(programming_language)) |
-| 1996 | Java 1.0 is released: “write once, run anywhere” | [wikipedia.org](https://en.wikipedia.org/wiki/Java_(programming_language)) |
-| 2006 | Sun starts releasing Java as free software | [wikipedia.org](https://en.wikipedia.org/wiki/Java_(programming_language)) |
+| 1991 | James Gosling’s team starts it at Sun, for interactive television | [wikipedia.org](https://en.wikipedia.org/wiki/Java_%28programming_language%29) |
+| 1996 | Java 1.0 is released: “write once, run anywhere” | [wikipedia.org](https://en.wikipedia.org/wiki/Java_%28programming_language%29) |
+| 2006 | Sun starts releasing Java as free software | [wikipedia.org](https://en.wikipedia.org/wiki/Java_%28programming_language%29) |
 | 2010 | Oracle takes over Java when it buys Sun | [wikipedia.org](https://en.wikipedia.org/wiki/Sun_Microsystems) |
 | 2014 | Java 8 brings lambdas | [wikipedia.org](https://en.wikipedia.org/wiki/Java_version_history) |
 | 2025 | Java 25 lets beginners write a program without a class | [openjdk.org](https://openjdk.org/jeps/512) |

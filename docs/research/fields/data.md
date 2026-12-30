@@ -88,7 +88,7 @@ Verdicts are LearnKernel opinions. "Used by" is the share in the [Stack Overflow
 | --- | --- | --- |
 | 1970 | Edgar Codd publishes the relational model | [wikipedia.org](https://en.wikipedia.org/wiki/SQL) |
 | 2006 | Hadoop makes huge datasets practical on ordinary machines | [wikipedia.org](https://en.wikipedia.org/wiki/Apache_Hadoop) |
-| 2008 | Wes McKinney starts pandas | [wikipedia.org](https://en.wikipedia.org/wiki/Pandas_(software)) |
+| 2008 | Wes McKinney starts pandas | [wikipedia.org](https://en.wikipedia.org/wiki/Pandas_%28software%29) |
 | 2014 | Apache Spark 1.0 is released | [wikipedia.org](https://en.wikipedia.org/wiki/Apache_Spark) |
 | 2014 | Project Jupyter begins | [wikipedia.org](https://en.wikipedia.org/wiki/Project_Jupyter) |
 

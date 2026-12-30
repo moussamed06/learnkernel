@@ -129,9 +129,9 @@ Verdicts are LearnKernel opinions. "Used by" is the share in the [Stack Overflow
 | 1995 | PHP is released and becomes a common way to build websites | [wikipedia.org](https://en.wikipedia.org/wiki/PHP) |
 | 1996 | The Postgres database project is renamed PostgreSQL | [wikipedia.org](https://en.wikipedia.org/wiki/PostgreSQL) |
 | 2000 | Roy Fielding defines REST, a common style for web APIs | [wikipedia.org](https://en.wikipedia.org/wiki/REST) |
-| 2005 | Django is released, a Python framework with much built in | [wikipedia.org](https://en.wikipedia.org/wiki/Django_(web_framework)) |
+| 2005 | Django is released, a Python framework with much built in | [wikipedia.org](https://en.wikipedia.org/wiki/Django_%28web_framework%29) |
 | 2009 | Node.js brings JavaScript to the server | [wikipedia.org](https://en.wikipedia.org/wiki/Node.js) |
-| 2013 | Docker is released and makes containers popular | [wikipedia.org](https://en.wikipedia.org/wiki/Docker_(software)) |
+| 2013 | Docker is released and makes containers popular | [wikipedia.org](https://en.wikipedia.org/wiki/Docker_%28software%29) |
 | 2014 | Google announces Kubernetes for running many containers | [wikipedia.org](https://en.wikipedia.org/wiki/Kubernetes) |
 | 2022 | HTTP/3 is published as a standard | [wikipedia.org](https://en.wikipedia.org/wiki/HTTP/3) |
 | 2024 | The Model Context Protocol arrives to connect AI models to tools and data | [wikipedia.org](https://en.wikipedia.org/wiki/Model_Context_Protocol) |

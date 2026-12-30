@@ -38,6 +38,8 @@ const build = async id => {
     const s = cur.split(/^## /m).find(s => s.startsWith(`Ring ${n}:`));
     return { name: cap(s.split('\n')[0].split(': ')[1]), rows: [...table(s), ...extra.filter(e => +e[5] === n)].sort((x, y) => ORDER.indexOf(x[1]) - ORDER.indexOf(y[1])) };
   });
+  const names = parts.flatMap(p => p.rows.map(r => slug(r[0]))), twice = names.filter((n, i) => names.indexOf(n) !== i);
+  if (twice.length) console.log(`${id}: the same part name twice: ${twice}`);
   const total = parts.reduce((t, p) => t + p.rows.length, 0);
   // The roadmap: a line with a stop for every part. Its topics are smaller stops on a branch.
   const ring = (p, i) => `
