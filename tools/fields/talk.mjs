@@ -76,6 +76,18 @@ export default {
     ['Look for the open door', 'Secrets, logins and other people’s data get a human check before anyone else can use it.'],
   ], 'Explain this file to me as if I had to fix it alone tomorrow. Then ask me three questions to see if I understood.'),
 
+  data: talk([
+    'Someone says, “Sales feel slow this month.” You open a table with forty thousand rows and find out if that’s true, where it’s true, and since when. Then you say it in one sentence.',
+    'A big part of the job is tidying. One city is spelled five ways, a date is missing, the same order is in there twice. After that you ask the table questions in SQL, and draw the answer so nobody has to read the table.',
+    'Later the road splits. Analysts explain what happened. Data engineers build the pipes that bring fresh numbers every morning. Data scientists guess what comes next. The first two rings are the same for all three.',
+    'You’ll like it if a number that looks wrong bothers you until you know why. You may not if you want a clear right answer every time. Often the honest answer is “we can’t tell from this.”',
+  ], [
+    ['Say what a row is', 'One order? One customer? One day? Write it down before you ask anything, yourself or AI.'],
+    ['Count before and after', 'Check the number of rows on both sides of every join. AI writes joins that double your totals.'],
+    ['Keep people out of it', 'Don’t paste names, emails or company data into a chatbot. Describe the columns and make up three rows.'],
+    ['Finish with a sentence', 'What should someone do differently now? If a chart doesn’t help with that, leave it out.'],
+  ], 'Here are my columns and my SQL. Don’t rewrite it. Ask me what one row means after each step, and stop me when a total could be counted twice.'),
+
   'python-science': talk([
     'You have a question about the world and a pile of numbers. How fast does it cool? Is this drug better than that one? Where will the comet be in March? You write a page that goes from the numbers to a picture that answers it.',
     'You work in a notebook, a page where text, code and charts sit together. You load, clean, calculate and draw, then look at the drawing and see that something is off. Usually it’s a unit, or an empty cell that became a zero.',
@@ -154,7 +166,7 @@ export default {
     'Around that there’s normal web work: a page, a wallet button, a server that watches what happened. There’s also a lot of noise. Prices, promises and scams sit right next to the real engineering.',
     'You’ll like it if careful work with high stakes sounds good. You may not if you want to ship today and fix it tomorrow. And ask of every idea if an ordinary database would do. Often it would.',
   ], [
-    ['Use play money only', 'Practise on a test network. Never type a real wallet’s secret words into anything, AI included.'],
+    ['Use play money only', 'Practise on a test network. If a site wants real coins first, use another. Never type a real wallet’s secret words into anything, AI included.'],
     ['Learn the old mistakes', 'Read about contracts that were robbed. Ask AI to walk you through one, step by step.'],
     ['Reuse checked code', 'For tokens and permissions, start from a well-known library. Don’t let AI invent its own.'],
     ['Let people attack it', 'AI can find some bugs. Before real money goes in, you need skilled people who look for the rest.'],

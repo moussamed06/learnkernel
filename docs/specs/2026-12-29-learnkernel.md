@@ -31,7 +31,7 @@ The 19 languages have pages too, plus `languages.html`, which shows the same sma
 
 Twelve pages explain how things work underneath (transistor, binary, compiler, GPU, garbage collector, memory safety, debugging, internet, networking, servers, virtual machines) and how to use Git and GitHub. `how-it-works.html` lists them. `node tools/build-how.mjs` makes them from `docs/research/computer/`; the things to play with are in `tools/demos.mjs` and `assets/js/how.js`.
 
-Every field except Data has a page, made by `node tools/build-field.mjs` from `docs/research/`. The roadmap is drawn as a line: a stop for every part, its topics on the branch (blue learn, yellow later, red skip). The `Ring` column in `docs/research/curriculum/<id>.md` places the parts we added.
+Every field has a page, made by `node tools/build-field.mjs` from `docs/research/`. The roadmap is drawn as a line: a stop for every part, its topics on the branch (blue learn, yellow later, red skip). The `Ring` column in `docs/research/curriculum/<id>.md` places the parts we added.
 
 `frontend.html`, `backend.html` and `full-stack.html` are the deep ones: nearly every topic links to a free place to learn it, and each has its own demo and advice. To make another page deep: research its topic links, add its id to `DEEP` in `tools/lib.mjs`, write `tools/fields/<id>.mjs` and `assets/js/lab-<id>.js`, then run both build scripts.
 

@@ -10,7 +10,7 @@ export const link = s => { const m = s.match(/^\[(.+?)\]\((\S+)\)(?=$|[\s.,†])
 export const links = s => s.split('\n').filter(l => l.startsWith('- ')).map(l => link(l.slice(2)));
 export const a = (l, text = l.name) => `<a href="${l.url.replace(/&/g, '&amp;')}">${esc(text)}</a>`;
 export const host = u => new URL(u).hostname.replace(/^(www|en)\./, '');
-export const code = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+export const code = s => esc(s).replace(/`([^`]+)`/g, (_, c) => `<code>${c.replace(/[“”]/g, '&quot;').replace(/[‘’]/g, '&#39;')}</code>`); // straight quotes, so commands can be copied
 export const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const box = (name, color, items, cls = '') => `<div class="win ${cls}">${bar(name, color)}<ul class="shelf">${items}</ul></div>`;
 
@@ -59,7 +59,7 @@ export const logo = `<svg viewBox="0 0 ${vw} 100" role="img" aria-label="LearnKe
 export const VC = { Learn: 'blue', Later: 'yellow', Skip: 'red' };
 // Fields with a full page: <id>.html
 // Fields with a page. DEEP ones also have their own demo and a free lesson for every topic.
-export const PAGES = FIELDS.map(f => f[0]).filter(id => id !== 'data');
+export const PAGES = FIELDS.map(f => f[0]);
 export const DEEP = ['frontend', 'backend', 'full-stack'];
 // Languages: id, name, colour, the fields that use it most. Each has a page, <id>.html, from docs/research/languages.
 export const LANGS = [

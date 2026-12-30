@@ -10,13 +10,14 @@ const LANG = { ...Object.fromEntries(LANGS.map(l => [l.name, l.id])), HTML: 'htm
 // Topics are separated by ";" outside brackets, and may be links
 const topics = s => s.split(/;\s*(?![^()]*\)(?!\())/).map(x => x.trim()).filter(Boolean).map(x => {
   const m = x.match(/^\[(.+?)\]\((https?:[^)]*(?:\([^)]*\)[^)]*)*)\)(.*)$/);
-  return `<li>${m ? a({ name: m[1], url: m[2] }) + code(m[3]) : LANG[x] ? `<a href="${LANG[x]}.html">${esc(x)}</a>` : code(x)}</li>`;
+  return `<li>${m ? `<a href="${m[2].replace(/&/g, '&amp;')}">${code(m[1])}</a>` + code(m[3]) : LANG[x] ? `<a href="${LANG[x]}.html">${esc(x)}</a>` : code(x)}</li>`;
 }).join('');
 import TALK from './fields/talk.mjs';
 const ORDER = ['Learn', 'Later', 'Skip'];
 
 // Where to go next, for pages without a file in tools/fields
 const NEXT = {
+  data: ['machine-learning', 'python-science', 'backend'],
   games: ['frontend', 'data-structures', 'software-architecture'], 'machine-learning': ['python-science', 'ai-engineering', 'data-structures'],
   'ai-engineering': ['ai-agents', 'prompt-engineering', 'backend'], 'ai-agents': ['ai-engineering', 'vibe-coding', 'red-teaming'],
   'prompt-engineering': ['vibe-coding', 'ai-engineering', 'ai-agents'], 'vibe-coding': ['prompt-engineering', 'frontend', 'ai-agents'],
@@ -44,7 +45,7 @@ const build = async id => {
   // The roadmap: a line with a stop for every part. Its topics are smaller stops on a branch.
   const ring = (p, i) => `
         <li class="hub win ${RINGS[i][3]}" id="ring-${3 - i}"><span class="num">${3 - i}</span><div><h3>${esc(p.name)}</h3><p>${esc(f.rings[i][0])}.</p><p class="make"><b>Build this:</b> ${esc(fix(f.rings[i][1]))}.</p></div></li>
-        <li class="stretch"><ul class="parts">${p.rows.map(([name, v, why, list, src]) => `<li class="v-${v.toLowerCase()}"><label><input type="checkbox" value="${slug(name)}"><span class="stop" aria-hidden="true"></span><span><b>${esc(name)}</b> <span class="tag ${VC[v]}">${v}</span></span></label><p>${code(why)}${!src ? '' : list.includes('](http') ? `. <a href="${link(src).url}">Added by us</a>` : `. Added by us. <a href="${link(src).url}">Start here</a>`}</p><ul class="branch">${topics(list)}</ul></li>`).join('')}</ul></li>`;
+        <li class="stretch"><ul class="parts">${p.rows.map(([name, v, why, list, src]) => `<li class="v-${v.toLowerCase()}"><label><input type="checkbox" value="${slug(name)}"><span class="stop" aria-hidden="true"></span><span><b>${esc(name)}</b> <span class="tag ${VC[v]}">${v}</span></span></label><p>${code(why)}${!src ? '' : list.includes('](http') ? `. <a href="${link(src).url}">${origin ? 'Added by us' : 'Main source'}</a>` : `. ${origin ? 'Added by us. ' : ''}<a href="${link(src).url}">Start here</a>`}</p><ul class="branch">${topics(list)}</ul></li>`).join('')}</ul></li>`;
   const from = section(cur, 'Where the topics come from').match(/\[[^\]]*roadmap\.sh[^\]]*\]\([^)]+\)/), origin = from && link(from[0]);
   const changed = cur.includes('\n## Changed since the roadmap\n') ? section(cur, 'Changed since the roadmap').split('\n').filter(l => l.startsWith('- ')).map(l => `<li>${code(l.slice(2)).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>')}</li>`).join('') : '';
 

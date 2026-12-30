@@ -6,7 +6,7 @@ Last checked: 2026-12-29
 
 ## Fields
 
-Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources. Every one except Data also links to a curriculum: every topic, in order.
+Each page has goals, stack, languages, libraries, courses, videos, repositories, history, AI and sources. Every one also links to a curriculum: every topic, in order.
 
 Web development:
 
@@ -49,24 +49,23 @@ Every topic on the 15 roadmaps the owner supplied, in our own order.
 
 | Curriculum | Topics from the roadmap | Parts we added |
 | --- | --- | --- |
-| [Frontend](curriculum/frontend.md) | 98 | 5 |
-| [Backend](curriculum/backend.md) | 116 | 6 |
-| [Full stack](curriculum/full-stack.md) | 24 | 5 |
-| [DevOps](curriculum/devops.md) | 106 | 8 |
-| [AI engineering](curriculum/ai-engineering.md) | 105 | 7 |
-| [AI agents](curriculum/ai-agents.md) | 100 | 6 |
-| [Prompt engineering](curriculum/prompt-engineering.md) | 56 | 4 |
-| [Machine learning](curriculum/machine-learning.md) | 124 | 7 |
-| [Claude Code](curriculum/vibe-coding.md) | 83 | 8 |
-| [Cybersecurity](curriculum/cybersecurity.md) | 256 | 10 |
-| [Games](curriculum/games.md) | 108 | 9 |
-| [Software architecture](curriculum/software-architecture.md) | 100 | 10 |
-| [AI red teaming](curriculum/red-teaming.md) | 74 | 7 |
-| [Blockchain](curriculum/blockchain.md) | 100 | 9 |
-| [Data structures and algorithms](curriculum/data-structures.md) | 87 | 9 |
+| [Frontend](curriculum/frontend.md) | 98 | 11 |
+| [Backend](curriculum/backend.md) | 116 | 14 |
+| [Full stack](curriculum/full-stack.md) | 24 | 19 |
+| [DevOps](curriculum/devops.md) | 106 | 16 |
+| [AI engineering](curriculum/ai-engineering.md) | 105 | 15 |
+| [AI agents](curriculum/ai-agents.md) | 100 | 13 |
+| [Prompt engineering](curriculum/prompt-engineering.md) | 56 | 11 |
+| [Machine learning](curriculum/machine-learning.md) | 124 | 15 |
+| [Claude Code](curriculum/vibe-coding.md) | 83 | 16 |
+| [Cybersecurity](curriculum/cybersecurity.md) | 256 | 18 |
+| [Games](curriculum/games.md) | 108 | 17 |
+| [Software architecture](curriculum/software-architecture.md) | 100 | 17 |
+| [AI red teaming](curriculum/red-teaming.md) | 74 | 15 |
+| [Blockchain](curriculum/blockchain.md) | 100 | 17 |
+| [Data structures and algorithms](curriculum/data-structures.md) | 87 | 17 |
 | [Python for science](curriculum/python-science.md) | No roadmap | 123 topics, all ours |
-
-Data has no curriculum yet, because no roadmap was supplied for it.
+| [Data](curriculum/data.md) | No roadmap | 154 topics, all ours |
 
 ## Languages
 
