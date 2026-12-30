@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents | The LearnKernel book</title>
+<meta name="description" content="You build programs where a model decides the next step and uses tools to take it.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/ai-agents.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>AI agents: chapters</summary><ol><li><a href="ai-agents.html" aria-current=page>AI agents</a></li><li><a href="ai-agents-topics.html">AI agents: everything to learn</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="field"><h1>AI agents</h1><p class="lead">You build programs where a model decides the next step and uses tools to take it.</p><h2>What the job is like</h2><p>A chat answers. An agent does. You give it a goal, a few tools and a limit, and it goes round: think, use a tool, look at what happened, think again.</p><p>The loop itself is short. What takes the time is everything around it. What may it touch? What happens when a tool fails? How does it know that it’s done? Why did it search for the same thing eleven times?</p><p>You’ll read a lot of logs. Each run takes a different path, so you can’t try it once and call it working. You run it many times and count how often it arrives, and what it cost.</p><p>You’ll like it if you enjoy giving clear instructions and then watching where they were misunderstood. You may not if you want to know exactly what your program will do next.</p><h2>Using AI while you learn</h2><dl class="rules"><dt>Build the loop yourself</dt><dd>One model, one tool, a limit of five steps. After that, the frameworks make sense.</dd><dt>Describe tools like a colleague</dt><dd>Say what it does, when to use it and when not to. Many wrong turns start in a vague description.</dd><dt>Give it the smallest key</dt><dd>Read before write. One folder before the whole disk. It can’t break what it can’t reach.</dd><dt>Keep a person at the door</dt><dd>Sending, paying and deleting wait for a yes. Text it reads online may be trying to give it orders.</dd></dl><p class="ask"><b>Something to ask today:</b> Here are my agent’s tools and one full run. Don’t change the code. At which step did it go wrong, and what did it know at that moment?</p><p>Last checked: 2026-12-29</p>
+<h2 id="ai-agents--goals">Goals</h2>
+<p>From the outside in. Each ring ends with something you made.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Ring</th>
+<th>You can</th>
+<th>Project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ring 3</td>
+<td>Call a model from code and control the answer</td>
+<td>A script that sorts your messages</td>
+</tr>
+<tr>
+<td>Ring 2</td>
+<td>Write the loop yourself, with one tool</td>
+<td>An agent that can search and then answer</td>
+</tr>
+<tr>
+<td>Ring 1</td>
+<td>Add memory, documents and MCP</td>
+<td>An assistant that knows your notes</td>
+</tr>
+<tr>
+<td>Ring 0</td>
+<td>Test it, watch it and limit it</td>
+<td>The same agent, with test cases, logs and permissions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-agents--stack">Stack</h2>
+<p>Verdicts are LearnKernel opinions. &quot;Used by&quot; is the share in the <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026 survey</a>, for the question in brackets. A dash means we have no figure.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Verdict</th>
+<th>Used by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python or TypeScript</td>
+<td><b class="v learn">Learn</b></td>
+<td>58.0% and 43.8% (languages)</td>
+<td>Most libraries support both</td>
+</tr>
+<tr>
+<td>One model API with tool calling</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>This is the whole idea. Frameworks wrap it</td>
+</tr>
+<tr>
+<td>Testing (evals)</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>Agents fail quietly</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>A shared way to connect tools</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>When a simple loop is not enough</td>
+</tr>
+<tr>
+<td>OpenAI Agents SDK</td>
+<td><b class="v later">Later</b></td>
+<td>24% (agent tools)</td>
+<td>A light framework</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td><b class="v later">Later</b></td>
+<td>30% (agent tools)</td>
+<td>Large. Build one by hand first</td>
+</tr>
+<tr>
+<td>AutoGen</td>
+<td><b class="v skip">Skip</b></td>
+<td>-</td>
+<td>Its repository is archived. Microsoft now has Agent Framework</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-agents--languages">Languages</h2>
+<ul>
+<li><a href="python.html">Python</a>. First</li>
+<li><a href="typescript.html">TypeScript</a>. If you come from the web</li>
+</ul>
+<h2 id="ai-agents--libraries-and-tools">Libraries and tools</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/openai/openai-agents-python">openai/openai-agents-python</a></td>
+<td>A small agent framework</td>
+<td>32k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/claude-agent-sdk-python">anthropics/claude-agent-sdk-python</a></td>
+<td>Ready-made agent loop with file tools</td>
+<td>8.9k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td>Agents with explicit steps</td>
+<td>47k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pydantic/pydantic-ai">pydantic/pydantic-ai</a></td>
+<td>Agents with checked, typed outputs</td>
+<td>22k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/huggingface/smolagents">huggingface/smolagents</a></td>
+<td>Small enough to read</td>
+<td>31k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/crewAIInc/crewAI">crewAIInc/crewAI</a></td>
+<td>Several agents with roles</td>
+<td>62k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepset-ai/haystack">deepset-ai/haystack</a></td>
+<td>Pipelines for documents and agents</td>
+<td>27k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/google/adk-python">google/adk-python</a></td>
+<td>Google toolkit for building agents</td>
+<td>23k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/python-sdk">modelcontextprotocol/python-sdk</a></td>
+<td>Build an MCP server</td>
+<td>25k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/PrefectHQ/fastmcp">PrefectHQ/fastmcp</a></td>
+<td>Shorter way to write MCP servers</td>
+<td>29k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/browser-use/browser-use">browser-use/browser-use</a></td>
+<td>Lets an agent use a browser</td>
+<td>125k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/langfuse/langfuse">langfuse/langfuse</a></td>
+<td>See each step an agent took</td>
+<td>39k</td>
+<td>2026-12-25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/confident-ai/deepeval">confident-ai/deepeval</a></td>
+<td>Test the answers</td>
+<td>21k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a></td>
+<td>One interface for many model providers</td>
+<td>66k</td>
+<td>2026-12-29</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-agents--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://huggingface.co/learn/agents-course/unit0/introduction">Agents Course, Hugging Face</a>. Best first course, from beginner up</li>
+<li><a href="https://github.com/microsoft/ai-agents-for-beginners">AI Agents for Beginners, Microsoft</a>. Lessons with code</li>
+<li><a href="https://huggingface.co/learn/mcp-course/unit0/introduction">MCP Course, Hugging Face</a>. Learn the tool standard step by step</li>
+<li><a href="https://anthropic.skilljar.com/introduction-to-model-context-protocol">Introduction to Model Context Protocol, Anthropic</a>. Build MCP servers and clients in Python</li>
+<li><a href="https://academy.langchain.com/courses/intro-to-langgraph">Introduction to LangGraph, LangChain Academy</a>. State, memory and human approval</li>
+<li><a href="https://www.deeplearning.ai/courses/ai-agents-in-langgraph">AI Agents in LangGraph, DeepLearning.AI</a>. Short course, videos free to start</li>
+<li><a href="https://rdi.berkeley.edu/agentic-ai/f25">Agentic AI, UC Berkeley, fall 2025</a>. University lectures, for later</li>
+<li><a href="https://llmagents-learning.org/f24">Large Language Model Agents MOOC, UC Berkeley</a>. Recorded university course on agent basics</li>
+</ul>
+<h2 id="ai-agents--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.deeplearning.ai/courses/agentic-ai">Agentic AI, DeepLearning.AI</a></td>
+<td>Andrew Ng, videos free, graded work paid</td>
+<td>$30/month or $25/month billed yearly</td>
+<td><a href="https://www.deeplearning.ai/courses/agentic-ai">deeplearning.ai</a></td>
+</tr>
+<tr>
+<td><a href="https://www.boot.dev/courses/build-ai-agent-python">Build an AI Agent in Python, Boot.dev</a></td>
+<td>Practice by writing a small coding agent</td>
+<td>$399/year membership</td>
+<td><a href="https://www.boot.dev/pricing">boot.dev</a></td>
+</tr>
+<tr>
+<td><a href="https://online.stanford.edu/programs/agentic-ai">Agentic AI Program, Stanford Online</a></td>
+<td>If an employer pays</td>
+<td>$1,650 plus about $100 compute</td>
+<td><a href="https://online.stanford.edu/programs/agentic-ai">online.stanford.edu</a></td>
+</tr>
+<tr>
+<td><a href="https://maven.com/parlance-labs/evals">AI Evals For Engineers and PMs, Maven</a></td>
+<td>Advanced course on testing AI apps</td>
+<td>$4,500</td>
+<td><a href="https://maven.com/parlance-labs/evals">maven.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-agents--books">Books</h2>
+<ul>
+<li><a href="https://mastra.ai/books/principles-of-building-ai-agents">Principles of Building AI Agents, Sam Bhagwat</a>. Short start, free for your email address. Free to read</li>
+<li><a href="https://www.manning.com/books/build-an-ai-agent-from-scratch">Build an AI Agent (From Scratch), Jungjun Hur and Younghee Song</a>. Builds every part without a framework. Paid</li>
+<li><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/">AI Engineering, Chip Huyen</a>. The wider picture, including agents and testing. Paid</li>
+<li><a href="https://www.oreilly.com/library/view/building-applications-with/9781098176495/">Building Applications with AI Agents, Michael Albada</a>. Design choices for one or many agents. Paid</li>
+</ul>
+<h2 id="ai-agents--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=F8NKVhkZZWI">What are AI Agents?</a>, IBM Technology. Start here, what an agent is</li>
+<li><a href="https://www.youtube.com/watch?v=ZaPbP9DwBOE">Don't learn AI Agents without Learning these Fundamentals</a>, KodeKloud. What to know first</li>
+<li><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">(1hr Talk) Intro to Large Language Models</a>, Andrej Karpathy. How the model inside works</li>
+<li><a href="https://www.youtube.com/watch?v=bZzyPscbtI8">Building AI Agents in Pure Python - Beginner Course</a>, Dave Ebbelaar. Build agents in plain Python</li>
+<li><a href="https://www.youtube.com/watch?v=D7_ipDqhtwk">How We Build Effective Agents: Barry Zhang, Anthropic</a>, AI Engineer. When an agent is worth it</li>
+<li><a href="https://www.youtube.com/watch?v=wd7TZ4w1mSw">RAG From Scratch: Part 1 (Overview)</a>, LangChain. Answering from documents</li>
+<li><a href="https://www.youtube.com/watch?v=kQmXtrmQ5Zg">Building Agents with Model Context Protocol - Full Workshop with Mahesh Murag of Anthropic</a>, AI Engineer. Connect tools with MCP</li>
+<li><a href="https://www.youtube.com/watch?v=eLXF0VojuSs">How to Construct Domain Specific LLM Evaluation Systems: Hamel Husain and Emil Sedgh</a>, AI Engineer. How to test what you built</li>
+<li><a href="https://www.youtube.com/watch?v=5ZA1lTxTH3c">Securing AI Agents: How to Prevent Hidden Prompt Injection Attacks</a>, IBM Technology. How hidden text can trick agents</li>
+</ul>
+<h2 id="ai-agents--repositories-to-learn-from">Repositories to learn from</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/microsoft/ai-agents-for-beginners">microsoft/ai-agents-for-beginners</a></td>
+<td>A free course with code</td>
+<td>84k</td>
+<td>2026-12-19</td>
+</tr>
+<tr>
+<td><a href="https://github.com/huggingface/agents-course">huggingface/agents-course</a></td>
+<td>Lessons behind the Hugging Face course</td>
+<td>37k</td>
+<td>2026-12-01</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/claude-cookbooks">anthropics/claude-cookbooks</a></td>
+<td>Worked examples</td>
+<td>57k</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/openai-cookbook">openai/openai-cookbook</a></td>
+<td>Worked examples for OpenAI tools</td>
+<td>79k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pguso/ai-agents-from-scratch">pguso/ai-agents-from-scratch</a></td>
+<td>Build agents step by step, without frameworks</td>
+<td>4.9k</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/SWE-agent/mini-swe-agent">SWE-agent/mini-swe-agent</a></td>
+<td>A tiny coding agent you can read</td>
+<td>11k</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td><a href="https://github.com/modelcontextprotocol/servers">modelcontextprotocol/servers</a></td>
+<td>Example MCP servers to read</td>
+<td>93k</td>
+<td>2026-12-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/humanlayer/12-factor-agents">humanlayer/12-factor-agents</a></td>
+<td>Design advice for dependable agents</td>
+<td>28k</td>
+<td>2025-09-21</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NirDiamant/GenAI_Agents">NirDiamant/GenAI_Agents</a></td>
+<td>Many agent tutorials with code</td>
+<td>25k</td>
+<td>2026-11-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/skills">anthropics/skills</a></td>
+<td>Example skills to copy and study</td>
+<td>213k</td>
+<td>2026-12-22</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-agents--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap">2022</td>
+<td>Researchers submitted the ReAct paper, joining reasoning and acting</td>
+<td><a href="https://arxiv.org/abs/2210.03629">arxiv.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2023</td>
+<td>OpenAI announced function calling in its API</td>
+<td><a href="https://openai.com/index/function-calling-and-other-api-updates/">openai.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2024</td>
+<td>Anthropic released computer use in public beta</td>
+<td><a href="https://www.anthropic.com/news/3-5-models-and-computer-use">anthropic.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2024</td>
+<td>Anthropic open-sourced the Model Context Protocol</td>
+<td><a href="https://www.anthropic.com/news/model-context-protocol">anthropic.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2024</td>
+<td>Anthropic published Building effective agents</td>
+<td><a href="https://www.anthropic.com/engineering/building-effective-agents">anthropic.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>OpenAI launched the Responses API and Agents SDK</td>
+<td><a href="https://openai.com/index/new-tools-for-building-agents/">openai.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Google announced the Agent2Agent protocol</td>
+<td><a href="https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/">developers.googleblog.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Anthropic introduced Agent Skills</td>
+<td><a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills">anthropic.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Anthropic announced it is donating MCP to a Linux Foundation fund</td>
+<td><a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/">blog.modelcontextprotocol.io</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>OWASP released its top ten risks for agent applications</td>
+<td><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">genai.owasp.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>OpenAI shut down the Assistants API on August 26</td>
+<td><a href="https://developers.openai.com/api/docs/assistants/migration">developers.openai.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ai-agents--how-it-is-adapting-to-ai">How it is adapting to AI</h2>
+<p>What the numbers say:</p>
+<ul>
+<li>On the OSWorld computer task test, agents rose from 12% to about 66% success (<a href="https://hai.stanford.edu/ai-index/2026-ai-index-report">source</a>).</li>
+<li>METR, a testing group, found that the length of task AI can handle has been doubling roughly every 3.6 months (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">source</a>).</li>
+<li>In LangChain's latest survey of 1,106 professionals, 87% said they test their agents with evals (<a href="https://www.langchain.com/state-of-agent-engineering">source</a>).</li>
+<li>In the same LangChain survey, 33% named security and compliance as their top blocker (<a href="https://www.langchain.com/state-of-agent-engineering">source</a>).</li>
+<li>26% of surveyed developers use AI agents or automated workflows at work (<a href="https://survey.stackoverflow.co/2026/ai/data">source</a>).</li>
+<li>In December 2025, MCP reported over 97 million monthly SDK downloads (<a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/">source</a>).</li>
+</ul>
+<p>Our view:</p>
+<ul>
+<li><strong>AI helps with:</strong> writing tools, reading logs, suggesting test cases for your agent.</li>
+<li><strong>Still your job:</strong> permissions. Decide what the agent may never do alone, such as pay, delete or send.</li>
+</ul>
+<h2 id="ai-agents--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents, Anthropic</a>. When to keep it simple</li>
+<li><a href="https://developers.openai.com/api/docs/guides/function-calling">Function calling, OpenAI</a>. How a model asks for tools</li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">Tool use, Claude docs</a>. Tools with the Claude API</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/function-calling">Function calling, Gemini API</a>. Tools with the Gemini API</li>
+<li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol documentation</a>. The tool standard itself</li>
+<li><a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a>. Official guide to the framework</li>
+<li><a href="https://learn.microsoft.com/en-us/agent-framework/overview/">Microsoft Agent Framework</a>. Microsoft guide to agents and workflows</li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html">AI Agent Security Cheat Sheet, OWASP</a>. Safety checklist before real use</li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents, Anthropic</a>. Keeping long tasks on track</li>
+<li><a href="https://agentskills.io/specification">Agent Skills specification</a>. Format for reusable instructions</li>
+</ul>
+<h2 id="ai-agents--roadmap-sh">roadmap.sh</h2>
+<p>Follow the full roadmap there. Our own version is in the <a href="ai-agents-topics.html">curriculum</a>.</p>
+<p><a href="https://roadmap.sh/ai-agents">ai-agents</a>, <a href="https://roadmap.sh/ai-engineer">ai-engineer</a>, <a href="https://roadmap.sh/prompt-engineering">prompt-engineering</a>, <a href="https://roadmap.sh/ai-red-teaming">ai-red-teaming</a></p>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="ai-engineering-topics.html"><small>Before</small>AI engineering: everything to learn</a><a class="next" href="ai-agents-topics.html"><small>Next</small>AI agents: everything to learn</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

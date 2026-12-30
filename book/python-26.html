@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: who has my drill?, Python | The LearnKernel book</title>
+<meta name="description" content="Project: who has my drill?. A free chapter on Python for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/python-26.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Python: chapters</summary><ol><li><a href="python.html">About Python</a></li><li><a href="python-01.html">Your first program</a></li><li><a href="python-02.html">Names, numbers and questions</a></li><li><a href="python-03.html">Making choices</a></li><li><a href="python-04.html">Doing things again</a></li><li><a href="python-05.html">Lists</a></li><li><a href="python-06.html">Functions</a></li><li><a href="python-07.html">Text</a></li><li><a href="python-08.html">Dictionaries and sets</a></li><li><a href="python-09.html">Comprehensions and sorting</a></li><li><a href="python-10.html">When things go wrong</a></li><li><a href="python-11.html">Files, CSV and JSON</a></li><li><a href="python-12.html">Dates and times</a></li><li><a href="python-13.html">Modules, pip and environments</a></li><li><a href="python-14.html">Classes</a></li><li><a href="python-15.html">Data classes and type hints</a></li><li><a href="python-16.html">Tests and debugging</a></li><li><a href="python-17.html">Generators</a></li><li><a href="python-18.html">Decorators and with</a></li><li><a href="python-19.html">Regular expressions</a></li><li><a href="python-20.html">A database in one file</a></li><li><a href="python-21.html">Talking to the web</a></li><li><a href="python-22.html">Command-line tools and logging</a></li><li><a href="python-23.html">Waiting for many things at once</a></li><li><a href="python-24.html">Making it faster</a></li><li><a href="python-25.html">Reading other people’s code</a></li><li><a href="python-26.html" aria-current=page>Project: who has my drill?</a></li><li><a href="python-27.html">Quick reference</a></li><li><a href="python-28.html">Answers</a></li><li><a href="python-more.html">Python: path, courses and books</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="lesson"><p class="num">Python</p><h1>Project: who has my drill?</h1><p>You lent your drill to somebody in spring. Was it Omar? You’ll build <code>lent</code>, a small tool that remembers. By the end a friend can install it and type this:</p>
+<pre class="src one" tabindex="0">lent out drill Omar --days 14
+lent list
+lent back drill</pre>
+<p>It uses most of what this part has covered: a database, classes, dates, the command line, tests. And it ends with something new, making a package that others can install.</p>
+<h3 id="python-26--decide-what-it-does-and-what-it-doesn-t">Decide what it does, and what it doesn’t</h3>
+<p>Write that down before the first line of code. A thing is lent to one person, on a day, and is due back on another. You can lend something, get it back, list what’s out, and see what’s late. One thing can’t be lent twice at the same time. No photos, no reminders by email, no accounts. Every one of those is a good idea, and with all of them you’d never finish.</p>
+<p>These are the files:</p>
+<pre class="src one" tabindex="0">lent-project/
+    pyproject.toml
+    README.md
+    lent/
+        __init__.py
+        store.py
+        cli.py
+    tests/
+        test_store.py</pre>
+<p><code>store.py</code> knows the rules and the database. <code>cli.py</code> talks to the person. Neither does the other’s job, so you could put a web page on top of the same store next year.</p>
+<h3 id="python-26--step-1-one-loan">Step 1: one loan</h3>
+<p class="cap">lent/__init__.py</p><pre class="src one" tabindex="0"><span class="sd">"""Remember what you lent, and to whom."""</span>
+
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">"0.1.0"</span></pre>
+<p class="cap">lent/loan.py</p><pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">LentError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Something the user should hear about."""</span>
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Loan</span><span class="p">:</span>
+    <span class="n">thing</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">person</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">since</span><span class="p">:</span> <span class="n">date</span>
+    <span class="n">due</span><span class="p">:</span> <span class="n">date</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">days_late</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">today</span><span class="p">:</span> <span class="n">date</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="n">today</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">due</span><span class="p">)</span><span class="o">.</span><span class="n">days</span><span class="p">)</span></pre>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lent.loan</span><span class="w"> </span><span class="kn">import</span> <span class="n">Loan</span>
+
+<span class="n">loan</span> <span class="o">=</span> <span class="n">Loan</span><span class="p">(</span><span class="s2">"drill"</span><span class="p">,</span> <span class="s2">"Omar"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loan</span><span class="o">.</span><span class="n">days_late</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">loan</span><span class="o">.</span><span class="n">days_late</span><span class="p">(</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">)))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">0
+5</pre>
+<p>The smallest piece first, and it can be tried at once. It got a file of its own, <code>loan.py</code>, which wasn’t in the plan above. Plans are for that. The class has no database in it and doesn’t look at the clock, so there’s nothing to set up when you test it.</p>
+<h3 id="python-26--step-2-remember-it">Step 2: remember it</h3>
+<p class="cap">lent/store.py</p><pre class="src" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span><span class="p">,</span> <span class="n">timedelta</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.loan</span><span class="w"> </span><span class="kn">import</span> <span class="n">LentError</span><span class="p">,</span> <span class="n">Loan</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Store</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="s2">":memory:"</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""CREATE TABLE IF NOT EXISTS loans (</span>
+<span class="s2">            thing TEXT PRIMARY KEY, person TEXT NOT NULL,</span>
+<span class="s2">            since TEXT NOT NULL, due TEXT NOT NULL)"""</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">close</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">lend</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">thing</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">today</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="mi">30</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">days</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">LentError</span><span class="p">(</span><span class="s2">"days must be at least 1"</span><span class="p">)</span>
+        <span class="n">loan</span> <span class="o">=</span> <span class="n">Loan</span><span class="p">(</span><span class="n">thing</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">person</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span>
+                    <span class="n">today</span><span class="p">,</span> <span class="n">today</span> <span class="o">+</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">days</span><span class="p">))</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+                    <span class="s2">"INSERT INTO loans VALUES (?, ?, ?, ?)"</span><span class="p">,</span>
+                    <span class="p">(</span><span class="n">loan</span><span class="o">.</span><span class="n">thing</span><span class="p">,</span> <span class="n">loan</span><span class="o">.</span><span class="n">person</span><span class="p">,</span>
+                     <span class="n">loan</span><span class="o">.</span><span class="n">since</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span> <span class="n">loan</span><span class="o">.</span><span class="n">due</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()))</span>
+        <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">IntegrityError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">LentError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">loan</span><span class="o">.</span><span class="n">thing</span><span class="si">}</span><span class="s2"> is already out"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+        <span class="k">return</span> <span class="n">loan</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">take_back</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">thing</span><span class="p">):</span>
+        <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="p">:</span>
+            <span class="n">done</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"DELETE FROM loans WHERE thing = ?"</span><span class="p">,</span>
+                                   <span class="p">(</span><span class="n">thing</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">(),))</span>
+        <span class="k">if</span> <span class="n">done</span><span class="o">.</span><span class="n">rowcount</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">LentError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">thing</span><span class="si">}</span><span class="s2"> was not lent to anyone"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">loans</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""SELECT thing, person, since, due</span>
+<span class="s2">                                  FROM loans ORDER BY due, thing"""</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">Loan</span><span class="p">(</span><span class="n">thing</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">since</span><span class="p">),</span>
+                     <span class="n">date</span><span class="o">.</span><span class="n">fromisoformat</span><span class="p">(</span><span class="n">due</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">thing</span><span class="p">,</span> <span class="n">person</span><span class="p">,</span> <span class="n">since</span><span class="p">,</span> <span class="n">due</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">]</span></pre>
+<p>A few choices here need a reason.</p>
+<ul>
+<li>The dot in <code>from .loan import</code> means “from the same package”.</li>
+<li><code>thing</code> is the primary key, so the database itself refuses to lend the same drill twice. The program turns that refusal into a sentence that a person understands. <code>from None</code> leaves the SQL error out of the traceback.</li>
+<li>Dates are stored as text in the form <code>2026-04-15</code>. That form sorts correctly, and <code>ORDER BY due</code> relies on it.</li>
+<li><code>today</code> is passed in. You know why by now.</li>
+</ul>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lent.loan</span><span class="w"> </span><span class="kn">import</span> <span class="n">LentError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lent.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">Store</span>
+
+<span class="n">store</span> <span class="o">=</span> <span class="n">Store</span><span class="p">()</span>
+<span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">"Drill"</span><span class="p">,</span> <span class="s2">"Omar"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">days</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+<span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">"tent"</span><span class="p">,</span> <span class="s2">"Lina"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">"drill "</span><span class="p">,</span> <span class="s2">"Sara"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">except</span> <span class="n">LentError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">loan</span> <span class="ow">in</span> <span class="n">store</span><span class="o">.</span><span class="n">loans</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">loan</span><span class="o">.</span><span class="n">thing</span><span class="p">,</span> <span class="n">loan</span><span class="o">.</span><span class="n">person</span><span class="p">,</span> <span class="n">loan</span><span class="o">.</span><span class="n">due</span><span class="p">)</span>
+<span class="n">store</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">No: drill is already out
+tent Lina 2026-04-10
+drill Omar 2026-04-15</pre>
+<h3 id="python-26--step-3-tests">Step 3: tests</h3>
+<p>Three rules are worth guarding: no double lending, a thing that comes back can go out again, and data survives when the program ends. The last one needs a real file.</p>
+<p class="cap">tests/test_store.py</p><pre class="src" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lent.loan</span><span class="w"> </span><span class="kn">import</span> <span class="n">LentError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lent.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">Store</span>
+
+<span class="n">DAY</span> <span class="o">=</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_lent_twice_is_refused</span><span class="p">():</span>
+    <span class="n">store</span> <span class="o">=</span> <span class="n">Store</span><span class="p">()</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">"drill"</span><span class="p">,</span> <span class="s2">"Omar"</span><span class="p">,</span> <span class="n">DAY</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">" DRILL"</span><span class="p">,</span> <span class="s2">"Sara"</span><span class="p">,</span> <span class="n">DAY</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">LentError</span><span class="p">:</span>
+        <span class="k">return</span>
+    <span class="k">raise</span> <span class="ne">AssertionError</span><span class="p">(</span><span class="s2">"the second loan went through"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_back_and_out_again</span><span class="p">():</span>
+    <span class="n">store</span> <span class="o">=</span> <span class="n">Store</span><span class="p">()</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">"drill"</span><span class="p">,</span> <span class="s2">"Omar"</span><span class="p">,</span> <span class="n">DAY</span><span class="p">)</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">take_back</span><span class="p">(</span><span class="s2">"Drill"</span><span class="p">)</span>
+    <span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">"drill"</span><span class="p">,</span> <span class="s2">"Sara"</span><span class="p">,</span> <span class="n">DAY</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="p">[</span><span class="n">loan</span><span class="o">.</span><span class="n">person</span> <span class="k">for</span> <span class="n">loan</span> <span class="ow">in</span> <span class="n">store</span><span class="o">.</span><span class="n">loans</span><span class="p">()]</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"Sara"</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_loans_survive_a_restart</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">Store</span><span class="p">(</span><span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"lent.db"</span><span class="p">)</span>
+    <span class="n">first</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="s2">"tent"</span><span class="p">,</span> <span class="s2">"Lina"</span><span class="p">,</span> <span class="n">DAY</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
+    <span class="n">first</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">Store</span><span class="p">(</span><span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"lent.db"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">second</span><span class="o">.</span><span class="n">loans</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">due</span> <span class="o">==</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+    <span class="n">second</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></pre>
+<p>With pytest, type <code>python -m pytest</code> in the project folder. Here they run without it, with a folder made by hand for the last one:</p>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tests</span><span class="w"> </span><span class="kn">import</span> <span class="n">test_store</span> <span class="k">as</span> <span class="n">t</span>
+
+<span class="n">t</span><span class="o">.</span><span class="n">test_lent_twice_is_refused</span><span class="p">()</span>
+<span class="n">t</span><span class="o">.</span><span class="n">test_back_and_out_again</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">folder</span><span class="p">:</span>
+    <span class="n">t</span><span class="o">.</span><span class="n">test_loans_survive_a_restart</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3 tests passed"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">3 tests passed</pre>
+<p>With pytest you’d write the first test more briefly, using <code>pytest.raises(LentError)</code>.</p>
+<h3 id="python-26--step-4-the-command-line">Step 4: the command line</h3>
+<p>Each command gets a <strong>subparser</strong>, with its own arguments.</p>
+<p class="cap">lent/cli.py</p><pre class="src" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">__version__</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.loan</span><span class="w"> </span><span class="kn">import</span> <span class="n">LentError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.store</span><span class="w"> </span><span class="kn">import</span> <span class="n">Store</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_parser</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
+        <span class="n">prog</span><span class="o">=</span><span class="s2">"lent"</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Remember what you lent."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--version"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"version"</span><span class="p">,</span>
+                        <span class="n">version</span><span class="o">=</span><span class="n">__version__</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--db"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span>
+                        <span class="n">default</span><span class="o">=</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".lent.db"</span><span class="p">)</span>
+    <span class="n">commands</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_subparsers</span><span class="p">(</span><span class="n">dest</span><span class="o">=</span><span class="s2">"command"</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">commands</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="s2">"out"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"lend something"</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"thing"</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"person"</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--days"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+    <span class="n">back</span> <span class="o">=</span> <span class="n">commands</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="s2">"back"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"it came back"</span><span class="p">)</span>
+    <span class="n">back</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"thing"</span><span class="p">)</span>
+    <span class="n">commands</span><span class="o">.</span><span class="n">add_parser</span><span class="p">(</span><span class="s2">"list"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"show what is out"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">parser</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">loans</span><span class="p">,</span> <span class="n">today</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">loans</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Everything is at home."</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">loan</span> <span class="ow">in</span> <span class="n">loans</span><span class="p">:</span>
+        <span class="n">late</span> <span class="o">=</span> <span class="n">loan</span><span class="o">.</span><span class="n">days_late</span><span class="p">(</span><span class="n">today</span><span class="p">)</span>
+        <span class="n">note</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">late</span><span class="si">}</span><span class="s2"> days late!"</span> <span class="k">if</span> <span class="n">late</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">loan</span><span class="o">.</span><span class="n">thing</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="n">loan</span><span class="o">.</span><span class="n">person</span><span class="si">:</span><span class="s2">&lt;10</span><span class="si">}{</span><span class="n">loan</span><span class="o">.</span><span class="n">due</span><span class="si">}{</span><span class="n">note</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">argv</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">today</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">build_parser</span><span class="p">()</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">argv</span><span class="p">)</span>
+    <span class="n">today</span> <span class="o">=</span> <span class="n">today</span> <span class="ow">or</span> <span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+    <span class="n">store</span> <span class="o">=</span> <span class="n">Store</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">db</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">command</span> <span class="o">==</span> <span class="s2">"out"</span><span class="p">:</span>
+            <span class="n">loan</span> <span class="o">=</span> <span class="n">store</span><span class="o">.</span><span class="n">lend</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">thing</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">person</span><span class="p">,</span> <span class="n">today</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">days</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">loan</span><span class="o">.</span><span class="n">thing</span><span class="si">}</span><span class="s2"> is due back on </span><span class="si">{</span><span class="n">loan</span><span class="o">.</span><span class="n">due</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">command</span> <span class="o">==</span> <span class="s2">"back"</span><span class="p">:</span>
+            <span class="n">store</span><span class="o">.</span><span class="n">take_back</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">thing</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Welcome home, </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">thing</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">show</span><span class="p">(</span><span class="n">store</span><span class="o">.</span><span class="n">loans</span><span class="p">(),</span> <span class="n">today</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">LentError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lent: </span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="n">store</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="k">return</span> <span class="mi">0</span></pre>
+<p><code>main</code> catches <code>LentError</code> and nothing else. Those are the errors that the user can do something about. Any other error is a mistake in the program, and then a full traceback is what you want to see.</p>
+<p>Here’s a month in the life of the tool:</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">lent.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lent</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">day</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"$ lent </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">main</span><span class="p">([</span><span class="s2">"--db"</span><span class="p">,</span> <span class="s2">"test.db"</span><span class="p">,</span> <span class="o">*</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()],</span> <span class="n">today</span><span class="o">=</span><span class="n">day</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">code</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(exit code </span><span class="si">{</span><span class="n">code</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+<span class="n">lent</span><span class="p">(</span><span class="s2">"out drill Omar --days 14"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">lent</span><span class="p">(</span><span class="s2">"out tent Lina"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">lent</span><span class="p">(</span><span class="s2">"list"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<span class="n">lent</span><span class="p">(</span><span class="s2">"back drill"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">21</span><span class="p">))</span>
+<span class="n">lent</span><span class="p">(</span><span class="s2">"back drill"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">21</span><span class="p">))</span>
+<span class="n">lent</span><span class="p">(</span><span class="s2">"list"</span><span class="p">,</span> <span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">21</span><span class="p">))</span></pre>
+<pre class="out" tabindex="0" aria-label="What it shows">$ lent out drill Omar --days 14
+drill is due back on 2026-04-15
+$ lent out tent Lina
+tent is due back on 2026-05-03
+$ lent list
+drill     Omar      2026-04-15  5 days late!
+tent      Lina      2026-05-03
+$ lent back drill
+Welcome home, drill
+$ lent back drill
+(exit code 1)
+$ lent list
+tent      Lina      2026-05-03
+lent: drill was not lent to anyone</pre>
+<p>The complaint stands at the end of this output because it went to the other channel, standard error. In your terminal, it appears in its place.</p>
+<h3 id="python-26--step-5-let-a-friend-install-it">Step 5: let a friend install it</h3>
+<p>One file tells Python’s tools how to install your project. It’s written in TOML, a format for settings.</p>
+<pre class="src one" tabindex="0"><span class="k">[build-system]</span>
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"setuptools&gt;=77"</span><span class="p">]</span>
+<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"setuptools.build_meta"</span>
+
+<span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lent-yourname"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Remember what you lent, and to whom"</span>
+<span class="n">readme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"README.md"</span>
+<span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.10"</span>
+<span class="n">license</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"MIT"</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+
+<span class="k">[project.scripts]</span>
+<span class="n">lent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"lent.cli:main"</span>
+
+<span class="k">[tool.setuptools]</span>
+<span class="n">packages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"lent"</span><span class="p">]</span></pre>
+<p>The line under <code>[project.scripts]</code> makes the command. It says: when someone types <code>lent</code>, call <code>main</code> in <code>lent/cli.py</code>, and use its return value as the exit code. <code>name</code> is what people type after <code>pip install</code>, and it has to be unique if you ever put it on PyPI. The name of the folder, which people import, may be different.</p>
+<p>Write a <code>README.md</code> with what the tool is for, how to install it, and one example. Then install it in a fresh environment:</p>
+<pre class="src one" tabindex="0">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+lent --version</pre>
+<p>The <code>-e</code> stands for <em>editable</em>. The command uses the files in your folder, so a change works at once. To make something you can send, build it:</p>
+<pre class="src one" tabindex="0">python -m pip install build
+python -m build</pre>
+<p>Two files appear in the folder <code>dist</code>. The one that ends in <code>.whl</code> is a <strong>wheel</strong>. Send it to your friend, who types <code>python -m pip install</code> followed by the name of the file. If the project is on GitHub, <code>python -m pip install git+</code> followed by its address works too. For a tool that should be there in every terminal, people use <code>pipx install</code>, which makes a separate environment for each tool.</p>
+<p>Putting it on PyPI takes an account and one more command, and then everyone in the world can install it. Try test.pypi.org first, a copy made for practising. And raise the version number each time. PyPI never lets you replace a file that’s been published.</p>
+<h3 id="python-26--practice">Practice</h3>
+<ol>
+<li>Let <code>lent list</code> accept <code>--late</code>, which shows only the things that are late.</li>
+<li><code>lent out drill Omar</code> followed by <code>lent out drill Sara</code> is refused. Suggest a better message, one that says who has the drill. Where do you change the code?</li>
+<li>A returned loan is deleted. What would you change to keep the history? What happens to the primary key?</li>
+<li>Your friend says: “I ran it and there’s a traceback with <code>sqlite3.OperationalError: unable to open database file</code>.” She used <code>--db backups/lent.db</code>. What happened, and what should the program do?</li>
+<li>Pick something that annoys you every week, and write down in five lines what a tool for it does and what it doesn’t. Then build step 1.</li>
+</ol>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="python-25.html"><small>Before</small>Python: Reading other people’s code</a><a class="next" href="python-27.html"><small>Next</small>Python: Quick reference</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

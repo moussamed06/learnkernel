@@ -61,6 +61,9 @@ def body(src, unit, up=0):
         n = min(6, int(m[1]) + up); s = slug(html.unescape(re.sub('<[^>]+>', '', m[2]))) or 'part'; seen[s] = seen.get(s, 0) + 1
         return f'<h{n} id="{unit}--{s}{"-" + str(seen[s]) if seen[s] > 1 else ""}">{m[2]}</h{n}>'
     h = re.sub(r'<h(\d)>(.*?)</h\1>', head, md.render(src), flags=re.S)
+    h = re.sub(r'href="#([^"]+)"', rf'href="#{unit}--\1"', h)
+    h = re.sub(r'<ol start="(\d+)">', lambda m: f'<ol start="{m[1]}" style="counter-reset: list-item {int(m[1]) - 1}">', h)  # WeasyPrint ignores start
+    h = re.sub(r'<td>(\d{4})</td>', r'<td style="white-space: nowrap">\1</td>', h)
     h = re.sub(r'<td>(Learn|Later|Skip)</td>', lambda m: f'<td><b class="v {m[1].lower()}">{m[1]}</b></td>', h)
     return re.sub(r'<table>(.*?)</table>', lambda m: f'<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c{m[1].split("</tr>")[0].count("<th")}{" one" if m[1].count("<tr") < 13 else ""}">{m[1]}</table></div>', h, flags=re.S)
 
@@ -121,7 +124,7 @@ def parts(which='full'):
 
 # ---------- links ----------
 def target(href, ids):
-    m = re.match(r'(?:\.\./)?(?:(languages|fields|frameworks|computer|curriculum|on-site-learning)/)?([a-z0-9-]+)\.md(?:#.*)?$', href)
+    m = re.match(r'(?:\.\./)*(?:research/)?(?:(languages|fields|frameworks|computer|curriculum|on-site-learning)/)?([A-Za-z0-9-]+)\.md(?:#.*)?$', href)
     if not m: return None
     n = {'findings': 'learning-research', 'sample-lesson': 'sample-lesson'}.get(m[2], m[2]) + ('-topics' if m[1] == 'curriculum' else '')
     return n if n in ids else ''
@@ -146,6 +149,7 @@ def for_print(u, ids, live):
     def a(m):
         href, text = html.unescape(m[1]), m[2]; t = target(href, ids)
         if t: return f'<a class="x" href="#{t}">{text}</a>'
+        if href.startswith('#'): return f'<a class="x" href="{href}">{text}</a>'
         if t == '' or not href.startswith('http'): return text
         n = refs.setdefault(href, len(refs) + 1); return (f'<a href="{m[1]}">{text}</a>' if live else text) + f'<sup class="ref">{n}</sup>'
     h = re.sub(r'<a href="([^"]*)">(.*?)</a>', a, u.html, flags=re.S)
@@ -164,9 +168,10 @@ def bold_index(ps):
     ix = {}
     for _, _, us in ps:
         for u in us:
-            if u.kind not in ('lesson', 'front'): continue
+            if u.kind not in ('lesson', 'front', 'idea'): continue
             def mark(m):
                 t = html.unescape(re.sub('<[^>]+>', '', m[1])).strip(' .:,'); 
+                if u.kind == 'idea' and re.search(r'[.,]$', re.sub('<[^>]+>', '', m[1]).strip()): return m[0]
                 if not 2 < len(t) < 28 or len(t.split()) > 3 or not t[0].isalpha(): return m[0]
                 k = t[0].lower() + t[1:] if not t[1:2].isupper() else t; ix.setdefault(k, {}); i = f'ix-{u.id}-{slug(t)}'
                 if u.group in ix[k]: return m[0]
@@ -269,9 +274,9 @@ def web():
             desc = u.line or f'{u.title}. A free chapter on {u.group} for beginners, with examples you can run.'
             m = f'<article class="{u.kind}">' + (f'<p class="num">{esc(u.group)}</p>' if u.group != u.title else '') + (f'<i class="mark">{mark}</i>' if mark else '') + f'<h1>{esc(u.title)}</h1>{links(u.html)}</article>'
             open(f'{OUT}/{u.id}.html', 'w').write(shell(f'{u.id}.html', u.title if u.group in u.title else f'{u.title}, {u.group}', desc, m, flat[i - 1] if i else None, flat[i + 1] if i + 1 < len(flat) else None, side))
-    size = lambda f: f'{os.path.getsize(f"{OUT}/pdf/{f}") / 1e6:.0f} MB' if os.path.exists(f'{OUT}/pdf/{f}') else ''
+    size = lambda f: (f'{b / 1e6:.0f} MB' if (b := os.path.getsize(f'{OUT}/pdf/{f}')) > 1e6 else f'{b / 1e3:.0f} KB') if os.path.exists(f'{OUT}/pdf/{f}') else ''
     pages = lambda w: sum(1 for _ in __import__('pypdf').PdfReader(f'{OUT}/pdf/learnkernel-{w}.pdf').pages) if os.path.exists(f'{OUT}/pdf/learnkernel-{w}.pdf') else 0
-    dl = ''.join(f'<li><a class="btn" href="pdf/learnkernel-{w}.pdf">{n}</a><span>{pages(w):,} pages, PDF, {size(f"learnkernel-{w}.pdf")}. {d}</span></li>' for w, n, d in (('full', 'The whole book', 'Links work.'), ('short', 'The short version', 'Two pages for each language, one for everything else.'), ('vol1', 'Print, volume 1', 'Black and white, 7 × 10 inches.'), ('vol2', 'Print, volume 2', 'Black and white, 7 × 10 inches.'), ('vol3', 'Print, volume 3', 'Black and white, 7 × 10 inches.')))
+    dl = ''.join(f'<li><a class="btn" href="pdf/learnkernel-{w}.pdf">{n}</a><span>{pages(w):,} pages, PDF, {size(f"learnkernel-{w}.pdf")}. {d}</span></li>' for w, n, d in (('full', 'The whole book', 'Links work.'), ('short', 'The short version', 'Two or three pages for each language, one or two for everything else.'), ('vol1', 'Print, volume 1', 'Black and white, 7 × 10 inches.'), ('vol2', 'Print, volume 2', 'Black and white, 7 × 10 inches.'), ('vol3', 'Print, volume 3', 'Black and white, 7 × 10 inches.')))
     toc = ''.join(f'<section class="tp"><h2><a href="{us[0].id}.html">{esc(t)}</a></h2>' + (f'<p>{esc(us[0].line or line)}</p>' if us[0].kind == 'opener' else f'<p>{esc(line)}</p>') + '<ol>' + ''.join(f'<li><a href="{u.id}.html">{esc(u.title)}</a></li>' for u in us if u.kind != 'opener') + '</ol></section>' for t, line, us in ps)
     open(f'{OUT}/index.html', 'w').write(shell('index.html', TITLE, 'A free book for beginners: 19 programming languages from the first program to a finished project, statistics and AI from zero, 24 frameworks and 20 fields.', f'<article class="home hero"><p class="num">The LearnKernel book</p><h1>{TITLE}</h1><script src="../assets/js/decode.js"></script><p class="lead">Nineteen languages, from your first program to a finished project. How AI works, built from zero. Free to read here, download or print.</p><p class="me"><img src="img/author.jpg" alt="{AUTHOR}" width="72" height="72"><span>By <b>{AUTHOR}</b></span></p><p><a class="btn" href="start-here.html">Start reading</a> <a class="btn plain" href="short.html">Read the short version</a></p><h2 id="download">Download</h2><ul class="dl">{dl}</ul><h2>Contents</h2><div class="tps">{toc}</div></article>'))
     shots(); print(f'{OUT}: {len(flat) + 1} web pages')

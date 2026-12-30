@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers, Swift | The LearnKernel book</title>
+<meta name="description" content="Answers. A free chapter on Swift for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/swift-14.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Swift: chapters</summary><ol><li><a href="swift.html">About Swift</a></li><li><a href="swift-01.html">Your first program</a></li><li><a href="swift-02.html">Values and text</a></li><li><a href="swift-03.html">The dice decide</a></li><li><a href="swift-04.html">Lists, dictionaries and sets</a></li><li><a href="swift-05.html">A value that may be missing</a></li><li><a href="swift-06.html">Functions and closures</a></li><li><a href="swift-07.html">Structs and classes</a></li><li><a href="swift-08.html">Enums and protocols</a></li><li><a href="swift-09.html">Errors, files and tests</a></li><li><a href="swift-10.html">Waiting without freezing</a></li><li><a href="swift-11.html">An app with SwiftUI</a></li><li><a href="swift-12.html">Project: a practice log that remembers</a></li><li><a href="swift-13.html">Quick reference</a></li><li><a href="swift-14.html" aria-current=page>Answers</a></li><li><a href="swift-more.html">Swift: path, courses and books</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="answers"><p class="num">Swift</p><h1>Answers</h1><h3 id="swift-14--your-first-program">Your first program</h3>
+<ol>
+<li>
+<p><code>Pupils 16</code>, then <code>Pupils 11</code>. The right side is worked out first with the old value, and <code>-=</code> is the short way to write such a step.</p>
+</li>
+<li>
+<p>The closing quote after <code>Idris</code> is missing, and <code>print</code> begins with a small letter. Swift complains about the quote first, because it can’t tell where the text ends.</p>
+</li>
+<li>
+<p>Give the numbers names, so that next year’s price has one place.</p>
+<pre class="src one" tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="nv">fee</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">24</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">pupils</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">14</span>
+<span class="bp">print</span><span class="p">(</span><span class="s">"Income:"</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pupils</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Income: 1344</pre>
+</li>
+</ol>
+<h3 id="swift-14--values-and-text">Values and text</h3>
+<ol>
+<li>
+<p><code>3 1 3.5</code>. Two <code>Int</code>s give an <code>Int</code>, <code>%</code> gives the rest, and two <code>Double</code>s divide exactly.</p>
+</li>
+<li>
+<p>Division gives the hours, and the rest is the minutes.</p>
+<pre class="src one" tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="nv">all</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">100</span>
+<span class="bp">print</span><span class="p">(</span><span class="s">"</span><span class="si">\(</span><span class="n">all</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="si">)</span><span class="s"> h </span><span class="si">\(</span><span class="n">all</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">60</span><span class="si">)</span><span class="s"> min"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">1 h 40 min</pre>
+</li>
+<li>
+<p>24.50 would have to lose its decimals to become an <code>Int</code>, and Swift never throws anything away unasked. 24 written in the program has no type yet, so it can become a <code>Double</code> without loss. A <em>variable</em> of type <code>Int</code> couldn’t.</p>
+</li>
+<li>
+<p><code>split</code> gives the words, and <code>prefix(1)</code> the first letter of each.</p>
+<pre class="src one" tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="nv">words</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">"Lea Moreau"</span><span class="p">.</span><span class="bp">split</span><span class="p">(</span><span class="n">separator</span><span class="p">:</span><span class="w"> </span><span class="s">" "</span><span class="p">)</span>
+<span class="bp">print</span><span class="p">(</span><span class="s">"</span><span class="si">\(</span><span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="kr">prefix</span><span class="si">(</span><span class="mi">1</span><span class="si">))\(</span><span class="n">words</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="kr">prefix</span><span class="si">(</span><span class="mi">1</span><span class="si">))</span><span class="s">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">LM</pre>
+<p>With a single name, <code>words[1]</code> would stop the program. For real names, use a loop over all the words.</p>
+</li>
+</ol>
+<h3 id="swift-14--the-dice-decide">The dice decide</h3>
+<ol>
+<li>
+<p>Three: <code>2 1</code>, <code>3 1</code> and <code>3 2</code>. For <code>a = 1</code> the range <code>1..&lt;1</code> is empty, which is allowed.</p>
+</li>
+<li>
+<p><code>for n in 1...10 { print(&quot;\(n) x 2 = \(n * 2)&quot;) }</code>. With <code>0...10</code> you’d get eleven lines.</p>
+</li>
+<li>
+<p>Six of the 36 combinations give 7, so about one in six, near 1,667.</p>
+<pre class="src one" tabindex="0"><span class="kd">var</span><span class="w"> </span><span class="nv">sevens</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="k">for</span><span class="w"> </span><span class="kc">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mf">1.</span><span class="p">..</span><span class="mi">10_000</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Int</span><span class="p">.</span><span class="n">random</span><span class="p">(</span><span class="k">in</span><span class="p">:</span><span class="w"> </span><span class="mf">1.</span><span class="p">..</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Int</span><span class="p">.</span><span class="n">random</span><span class="p">(</span><span class="k">in</span><span class="p">:</span><span class="w"> </span><span class="mf">1.</span><span class="p">..</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sevens</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="bp">print</span><span class="p">(</span><span class="n">sevens</span><span class="p">)</span></pre>
+<p>Rolling once with <code>Int.random(in: 2...12)</code> would be wrong. It makes 2 as likely as 7.</p>
+</li>
+<li>
+<p>The cases are <code>0</code>, <code>1..&lt;15</code>, <code>15...45</code> and <code>46...</code>, a range without an end. The negative numbers are left, and <code>default</code> has to catch them. Call them <code>impossible</code> rather than <code>nothing</code>, so that a mistake elsewhere is seen.</p>
+</li>
+</ol>
+<h3 id="swift-14--lists-dictionaries-and-sets">Lists, dictionaries and sets</h3>
+<ol>
+<li>
+<p><code>1 9</code>. <code>b</code> got a copy, and the change to <code>a</code> came later.</p>
+</li>
+<li>
+<p>Convert both before dividing.</p>
+<pre class="src one" tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="nv">minutes</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">]</span>
+<span class="bp">print</span><span class="p">(</span><span class="nb">Double</span><span class="p">(</span><span class="n">minutes</span><span class="p">.</span><span class="bp">reduce</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">+</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">Double</span><span class="p">(</span><span class="n">minutes</span><span class="p">.</span><span class="bp">count</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">20.0</pre>
+<p>With an empty array this would be 0 divided by 0, which prints <code>nan</code>, not a number. Check <code>isEmpty</code> first.</p>
+</li>
+<li>
+<p>Counting needs one line, and sorting the keys makes the order fixed.</p>
+<pre class="src one" tabindex="0"><span class="kd">var</span><span class="w"> </span><span class="nv">times</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">Character</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[:]</span>
+<span class="k">for</span><span class="w"> </span><span class="n">letter</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">"allegretto"</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">times</span><span class="p">[</span><span class="n">letter</span><span class="p">,</span><span class="w"> </span><span class="k">default</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+<span class="k">for</span><span class="w"> </span><span class="n">letter</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">times</span><span class="p">.</span><span class="n">keys</span><span class="p">.</span><span class="bp">sorted</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="bp">print</span><span class="p">(</span><span class="n">letter</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">[</span><span class="n">letter</span><span class="p">]</span><span class="o">!</span><span class="p">,</span><span class="w"> </span><span class="n">terminator</span><span class="p">:</span><span class="w"> </span><span class="s">"  "</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="bp">print</span><span class="p">()</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">a 1  e 2  g 1  l 2  o 1  r 1  t 2</pre>
+<p>The <code>!</code> is safe for once: the key came out of this very dictionary, one line earlier.</p>
+</li>
+<li>
+<p>Turn both lists into sets. <code>first.intersection(second)</code> gives what both can play, <code>first.subtracting(second)</code> what only the first can.</p>
+</li>
+</ol>
+<h3 id="swift-14--a-value-that-may-be-missing">A value that may be missing</h3>
+<ol>
+<li>
+<p><code>Int?</code>, <code>Int?</code>, <code>Int?</code> and <code>Int</code>. Text may not be a number, an array may be empty, a key may be missing. But every text has a length.</p>
+</li>
+<li>
+<p><code>5 none</code>. The first word exists and has five letters. No word equals <code>&quot;x&quot;</code>, so <code>first</code> with a condition gives <code>nil</code>, and <code>??</code> steps in.</p>
+</li>
+<li>
+<p>Loop until both questions get a yes.</p>
+<pre class="src one" tabindex="0"><span class="kd">var</span><span class="w"> </span><span class="nv">age</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">?</span>
+<span class="k">while</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">guard</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nv">line</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">readLine</span><span class="p">()</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">break</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">age</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nb">Int</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="p">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="bp">print</span><span class="p">(</span><span class="s">"Digits, please"</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="bp">print</span><span class="p">(</span><span class="n">age</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></pre><p class="cap in">You type: <kbd>ten</kbd>, then <kbd>10</kbd></p>
+<pre class="out one" tabindex="0" aria-label="What it shows">Digits, please
+10</pre>
+<p>The <code>guard</code> covers the end of the input. Without it, the loop would go on asking somebody who has left.</p>
+</li>
+<li>
+<p>Two different things: the pupil isn’t in the list, or she is and has no number. The reader can’t see which. An enum with the cases <code>unknown</code>, <code>noPhone</code> and <code>phone(String)</code> says it in words.</p>
+</li>
+</ol>
+<h3 id="swift-14--functions-and-closures">Functions and closures</h3>
+<ol>
+<li>
+<p>The body is <code>count * minutes</code>, and the call reads <code>lessons(4, of: 30)</code>. Without the underscore it would be <code>lessons(count: 4, of: 30)</code>.</p>
+</li>
+<li>
+<p>Filter first, so that less work is left for the rest.</p>
+<pre class="src one" tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="nv">names</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s">"Lea"</span><span class="p">,</span><span class="w"> </span><span class="s">"Omar"</span><span class="p">,</span><span class="w"> </span><span class="s">"Ines"</span><span class="p">]</span>
+<span class="kd">let</span><span class="w"> </span><span class="nv">long</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="bp">filter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">$0</span><span class="p">.</span><span class="bp">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}.</span><span class="bp">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">$0</span><span class="p">.</span><span class="n">uppercased</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="bp">print</span><span class="p">(</span><span class="n">long</span><span class="p">.</span><span class="bp">sorted</span><span class="p">())</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">["INES", "OMAR"]</pre>
+</li>
+<li>
+<p><code>[3, 2, 1]</code>. The closure answers “does the first belong before the second?”, and here the larger one does.</p>
+</li>
+<li>
+<p>Parameters are constants. Either make a copy inside, <code>var x = x</code>, and return the result, or declare <code>x: inout Int</code> if the caller’s own variable should change. The first is easier to follow.</p>
+</li>
+</ol>
+<h3 id="swift-14--structs-and-classes">Structs and classes</h3>
+<ol>
+<li>
+<p>2, because <code>b</code> is a copy. With a class, <code>a</code> and <code>b</code> would be the same room, and the answer would be 5.</p>
+</li>
+<li>
+<p>It’s a computed property like the others:</p>
+<pre class="src one" tabindex="0"><span class="kd">var</span><span class="w"> </span><span class="nv">perPersonText</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">String</span><span class="p">(</span><span class="n">format</span><span class="p">:</span><span class="w"> </span><span class="s">"%.2f euros"</span><span class="p">,</span><span class="w"> </span><span class="n">each</span><span class="p">)</span>
+<span class="p">}</span></pre>
+<p>You need <code>import Foundation</code> for the formatting. The number itself stays exact.</p>
+</li>
+<li>
+<p>Each share is 17.60 and becomes 18.00. That is 0.40 too much for each and 2.00 in all, so the waiter gets 10 instead of 8.</p>
+</li>
+<li>
+<p>Change <code>let pizza</code> to <code>var pizza</code>. Or make a changed copy and give it a new name: <code>var more = pizza</code>, then <code>more.join(1)</code>. The second leaves the original as it was.</p>
+</li>
+</ol>
+<h3 id="swift-14--enums-and-protocols">Enums and protocols</h3>
+<ol>
+<li>
+<p><code>switch must be exhaustive</code>, with the missing case in a note. You learn every place in the program that has to know about moved lessons.</p>
+</li>
+<li>
+<p>Take the minutes out of the one case that has them.</p>
+<pre class="src one" tabindex="0"><span class="kd">enum</span><span class="w"> </span><span class="nc">Lesson</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">planned</span><span class="p">,</span><span class="w"> </span><span class="n">done</span><span class="p">(</span><span class="n">minutes</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">),</span><span class="w"> </span><span class="n">cancelled</span><span class="p">(</span><span class="n">reason</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="kd">func</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">lessons</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">Lesson</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="nv">sum</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="k">case</span><span class="w"> </span><span class="p">.</span><span class="n">done</span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nv">minutes</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">lessons</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span>
+<span class="p">}</span>
+<span class="bp">print</span><span class="p">(</span><span class="n">total</span><span class="p">([.</span><span class="n">done</span><span class="p">(</span><span class="n">minutes</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">planned</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">done</span><span class="p">(</span><span class="n">minutes</span><span class="p">:</span><span class="w"> </span><span class="mi">45</span><span class="p">)]))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">75</pre>
+<p><code>for case</code> skips everything that doesn’t match.</p>
+</li>
+<li>
+<p>You write <code>&lt;</code>. Swift writes <code>==</code>.</p>
+<pre class="src one" tabindex="0"><span class="kd">struct</span><span class="w"> </span><span class="nc">Pupil</span><span class="p">:</span><span class="w"> </span><span class="nb">Comparable</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nv">fee</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span>
+<span class="w">    </span><span class="kd">static</span><span class="w"> </span><span class="kd">func</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="n">Pupil</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="n">Pupil</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Bool</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nv">all</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="n">Pupil</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Omar"</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">),</span><span class="w"> </span><span class="n">Pupil</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Lea"</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">),</span>
+<span class="w">           </span><span class="n">Pupil</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"Ines"</span><span class="p">,</span><span class="w"> </span><span class="n">fee</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">)]</span>
+<span class="bp">print</span><span class="p">(</span><span class="n">all</span><span class="p">.</span><span class="bp">sorted</span><span class="p">().</span><span class="bp">map</span><span class="p">(</span><span class="err">\</span><span class="p">.</span><span class="n">name</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">["Ines", "Lea", "Omar"]</pre>
+<p><code>Comparable</code> includes <code>Equatable</code>, so naming the first is enough.</p>
+</li>
+<li>
+<p><code>45.hours</code>, which is 0.75. Every <code>Int</code> in this program has it now, the number of pupils too. Add things to common types sparingly.</p>
+</li>
+</ol>
+<h3 id="swift-14--errors-files-and-tests">Errors, files and tests</h3>
+<ol>
+<li>The first throws <code>badMinutes</code>, because <code>Int(&quot;-5&quot;)</code> works and the check <code>minutes &gt;= 0</code> fails. The second has three parts and throws <code>noColon</code>, which is a misleading name for it. A case <code>wrongShape</code> would be more honest.</li>
+<li><code>let minutes = (try? parse(line))?.minutes ?? 0</code>. You lose the reason. In a sum that may be fine. When a person typed the line, tell her.</li>
+<li>With <code>String?</code> the old file still loads, and <code>piece</code> is <code>nil</code>. With a plain <code>String</code>, <code>decode</code> throws, because the key is missing and there is no value to put in. Make new properties optional when old files are around.</li>
+<li>Optional; <code>throws</code>; optional. When there is only one possible reason, <code>nil</code> says enough. A file can fail for many reasons, and somebody will want to know which.</li>
+</ol>
+<h3 id="swift-14--waiting-without-freezing">Waiting without freezing</h3>
+<ol>
+<li>
+<p>Six seconds one after the other, about three side by side.</p>
+</li>
+<li>
+<p>Only the inside changes, and that is the advantage of an actor.</p>
+<pre class="src one" tabindex="0"><span class="kd">actor</span><span class="w"> </span><span class="n">Tally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">var</span><span class="w"> </span><span class="nv">minutes</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">]</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[:]</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="kc">_</span><span class="w"> </span><span class="n">more</span><span class="p">:</span><span class="w"> </span><span class="nb">Int</span><span class="p">,</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">minutes</span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">default</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">more</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">func</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="n">of</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Int</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">minutes</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="w"> </span><span class="p">??</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nv">tally</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="n">Tally</span><span class="p">()</span>
+<span class="k">await</span><span class="w"> </span><span class="n">tally</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="k">for</span><span class="p">:</span><span class="w"> </span><span class="s">"Lea"</span><span class="p">)</span>
+<span class="k">await</span><span class="w"> </span><span class="n">tally</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="k">for</span><span class="p">:</span><span class="w"> </span><span class="s">"Lea"</span><span class="p">)</span>
+<span class="bp">print</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="n">tally</span><span class="p">.</span><span class="n">total</span><span class="p">(</span><span class="n">of</span><span class="p">:</span><span class="w"> </span><span class="s">"Lea"</span><span class="p">),</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">tally</span><span class="p">.</span><span class="n">total</span><span class="p">(</span><span class="n">of</span><span class="p">:</span><span class="w"> </span><span class="s">"Tom"</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">40 0</pre>
+</li>
+<li>
+<p>An ordinary function can’t pause. Mark it <code>async</code>, and its callers then need <code>await</code> too. Or start the work with <code>Task { … }</code> inside it. The function then returns at once, and the task finishes later.</p>
+</li>
+<li>
+<p>That you can’t change it: <code>total</code> is a <code>let</code> constant. The race is gone, and so is the counting. Constants are safe to share because nobody can write to them, which helps for everything that needn’t change.</p>
+</li>
+</ol>
+<h3 id="swift-14--an-app-with-swiftui">An app with SwiftUI</h3>
+<ol>
+<li>Nothing would move. But it doesn’t get that far: <code>body</code> may not change the view’s own properties, so the compiler says that <code>self</code> is immutable. <code>@State</code> keeps the value outside the struct, where a change is allowed and noticed.</li>
+<li>Add <code>@State private var rolls = 0</code>, then <code>rolls += 1</code> in the button, and <code>Text(&quot;Rolled \(rolls) times&quot;)</code> in the stack. You don’t tell the text to update.</li>
+<li>Only the search field. The list never changes, so <code>let</code> will do. The sum can be computed from the minutes, and a stored copy could fall out of date.</li>
+</ol>
+<h3 id="swift-14--project-a-practice-log-that-remembers">Project: a practice log that remembers</h3>
+<ol>
+<li>Add <code>case undo</code> to the enum, and the <code>switch</code> in <code>run</code> no longer compiles until you handle it. The initialiser won’t complain, because it has a <code>default</code>, so you must remember the line for <code>&quot;undo&quot;</code> yourself. In <code>PracticeLog</code>, a method <code>undo()</code> calls <code>_ = sessions.popLast()</code> and saves. (<code>removeLast()</code> would stop the program on an empty log.)</li>
+<li>The dictionary from <code>Dictionary(grouping:)</code> has no fixed order, and the comparison calls equal minutes equal. Give it a second question: <code>.sorted { ($0.1, $1.0) &gt; ($1.1, $0.0) }</code> compares the minutes first, then the names, and the swapped names put a before b.</li>
+<li>The empty log should give 0. Two sessions on day 5 and nothing else should give 1. The set makes one day out of both. A version that counted sessions would say 2, and this is the test that would catch it.</li>
+<li>The minutes are the last word, and everything between is the piece: <code>words.dropFirst().dropLast().joined(separator: &quot; &quot;)</code>. The check becomes <code>words.count &gt;= 3</code> with <code>Int(words[words.count - 1])</code>.</li>
+</ol>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="swift-13.html"><small>Before</small>Swift: Quick reference</a><a class="next" href="swift-more.html"><small>Next</small>Swift: path, courses and books</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

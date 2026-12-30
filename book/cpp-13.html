@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers, C++ | The LearnKernel book</title>
+<meta name="description" content="Answers. A free chapter on C++ for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/cpp-13.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>C++: chapters</summary><ol><li><a href="cpp.html">About C++</a></li><li><a href="cpp-01.html">Your first program</a></li><li><a href="cpp-02.html">Values, text and questions</a></li><li><a href="cpp-03.html">Guess the number</a></li><li><a href="cpp-04.html">Functions and references</a></li><li><a href="cpp-05.html">High scores</a></li><li><a href="cpp-06.html">Classes</a></li><li><a href="cpp-07.html">Who cleans up?</a></li><li><a href="cpp-08.html">One word, many shapes</a></li><li><a href="cpp-09.html">One function, many types</a></li><li><a href="cpp-10.html">Files, errors and tests</a></li><li><a href="cpp-11.html">Project: Snake</a></li><li><a href="cpp-12.html">Quick reference</a></li><li><a href="cpp-13.html" aria-current=page>Answers</a></li><li><a href="cpp-more.html">C++: path, courses and books</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="answers"><p class="num">C++</p><h1>Answers</h1><h3 id="cpp-13--your-first-program">Your first program</h3>
+<ol>
+<li>
+<p><code>2 + 3 = 5</code>. The first part is text and stays as it is. The last sum has no quotes, and <code>+</code> goes before <code>&lt;&lt;</code>, so C++ adds first and prints the result.</p>
+</li>
+<li>
+<p><code>cout</code> needs <code>std::</code> in front, the second <code>\n</code> needs quotes, and the last line has no semicolon. The compiler may complain most loudly about <code>\n</code>, because a backslash in the open means nothing to it.</p>
+</li>
+<li>
+<p>Leave both sums to the program.</p>
+<pre class="src one" tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Coins: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Euros: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">240</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Coins: 240
+Euros: 120</pre>
+<p>It prints 120 and not 120.00. <code>std::cout</code> shows no decimals that aren’t needed. <code>std::format</code> with <code>{:.2f}</code> would.</p>
+</li>
+</ol>
+<h3 id="cpp-13--values-text-and-questions">Values, text and questions</h3>
+<ol>
+<li>
+<p><code>2 1 2.25</code>. The first division has whole numbers on both sides and drops the rest, <code>%</code> gives that rest, and <code>4.0</code> makes the last one exact.</p>
+</li>
+<li>
+<p>The price should be a <code>double</code>, which also makes the division exact.</p>
+<pre class="src one" tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;format&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">players</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">players</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">format</span><span class="p">(</span><span class="s">"{:.2f} each</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">players</span><span class="p">);</span>
+<span class="p">}</span></pre><p class="cap in">You type: <kbd>20 3</kbd></p>
+<pre class="out one" tabindex="0" aria-label="What it shows">6.67 each</pre>
+<p>Three times 6.67 is 20.01. Somebody at the table makes a cent.</p>
+</li>
+<li>
+<p><code>rfind</code> gives the last space, and the letter after it is the second initial.</p>
+<pre class="src one" tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">getline</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">cin</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">space</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">.</span><span class="n">rfind</span><span class="p">(</span><span class="sc">' '</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">space</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">::</span><span class="n">npos</span><span class="p">)</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Two words, please</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">else</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="n">space</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></pre><p class="cap in">You type: <kbd>Noor Hadi</kbd></p>
+<pre class="out one" tabindex="0" aria-label="What it shows">NH</pre>
+<p>A name of one word has no space, and without the check <code>npos + 1</code> would point back to the first letter.</p>
+</li>
+<li>
+<p>Text in quotes is not a <code>std::string</code>. It is an old C array of characters, and two of those can’t be added. As soon as one side is a real <code>std::string</code>, the <code>+</code> of that class takes over.</p>
+</li>
+</ol>
+<h3 id="cpp-13--guess-the-number">Guess the number</h3>
+<ol>
+<li>Three times: 3, 6 and 12. The next value would be 24, and the question says no.</li>
+<li>Add <code>#include &lt;random&gt;</code>, make the engine with <code>std::random_device{}()</code>, and write <code>const int secret = pick(engine);</code> before the loop. Inside the loop there would be a new secret for every guess, which is a different and crueller game.</li>
+<li>Change the question to <code>while (tries &lt; 7 &amp;&amp; std::cin &gt;&gt; word)</code> and print the secret afterwards if the last guess was wrong. Each good guess halves what is left: 100, 50, 25, 12, 6, 3, 1. After the seventh there is nothing left to hide in.</li>
+<li>One <code>=</code> stores the secret in <code>guess</code>. The result of storing is the stored value, 37, and any number other than 0 counts as yes, so everybody wins. <code>-Wall</code> suggests brackets around it, which is its polite way of asking whether you meant <code>==</code>.</li>
+</ol>
+<h3 id="cpp-13--functions-and-references">Functions and references</h3>
+<ol>
+<li>
+<p><code>12</code>. <code>a</code> was a copy of <code>x</code>, so <code>x</code> is still 1. <code>b</code> was another name for <code>y</code>.</p>
+</li>
+<li>
+<p><code>return c &gt;= '0' &amp;&amp; c &lt;= '9';</code>. The digits stand next to each other in the character table, in order, so two comparisons are enough. The quotes matter: <code>'0'</code> is the character, and its number is 48.</p>
+</li>
+<li>
+<p>The parameters must be references, or only copies change places.</p>
+<pre class="src one" tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">exchange</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">keep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">keep</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pong"</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"rally"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">exchange</span><span class="p">(</span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">rally pong</pre>
+<p><code>std::swap(left, right)</code> does the same for any type, and moves the contents where this one copies them.</p>
+</li>
+<li>
+<p><code>change</code> wants another name for an existing string that it may alter. <code>&quot;OPEN&quot;</code> isn’t a <code>std::string</code>, and the temporary one made from it would vanish straight away with your change in it. <code>copy</code> only needs a value.</p>
+</li>
+</ol>
+<h3 id="cpp-13--high-scores">High scores</h3>
+<ol>
+<li>
+<p><code>5</code>. <code>x</code> is a copy of each value. With <code>for (int&amp; x : v)</code> the vector itself would change, and the answer would be 10.</p>
+</li>
+<li>
+<p>Sort with the largest first, and stop at 3 or at the end, whichever comes first: <code>for (std::size_t i = 0; i &lt; 3 &amp;&amp; i &lt; v.size(); i++)</code>. The second question is what keeps a vector of two alive.</p>
+</li>
+<li>
+<p>Add everything up as a <code>double</code>, then divide by <code>v.size()</code>. For an empty vector, 0 would be a lie, since a real average can be 0 as well. Throw an exception, or return a <code>std::optional&lt;double&gt;</code>; both are in the chapter on files and errors.</p>
+</li>
+<li>
+<p>The counting loop from the chapter does the work, with <code>while (std::cin &gt;&gt; word) times[word]++;</code>. If <code>Pong</code> and <code>pong</code> should be one key, turn each letter into a small one first, with <code>tolower</code> from <code>&lt;cctype&gt;</code>:</p>
+<pre class="src one" tabindex="0"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">char</span><span class="o">&amp;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">word</span><span class="p">)</span>
+<span class="w">    </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">tolower</span><span class="p">(</span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="o">&gt;</span><span class="p">(</span><span class="n">c</span><span class="p">));</span></pre>
+<p>For a list of games they are surely the same. For a list of passwords they aren’t.</p>
+</li>
+</ol>
+<h3 id="cpp-13--classes">Classes</h3>
+<ol>
+<li>
+<p>It doesn’t compile. The class has a constructor that needs a name and a price, and once you write a constructor, C++ no longer supplies one without parameters. A machine without a price would have been a mistake anyway.</p>
+</li>
+<li>
+<p>Keep the number, clear the counter, return the number.</p>
+<pre class="src one" tabindex="0"><span class="kt">int</span><span class="w"> </span><span class="nf">give_back</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">coins_</span><span class="p">;</span>
+<span class="w">    </span><span class="n">coins_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">rest</span><span class="p">;</span>
+<span class="p">}</span></pre>
+<p>It changes a member, so it can’t be <code>const</code>. If you return <code>coins_</code> first, the line that clears it never runs.</p>
+</li>
+<li>
+<p>The rule sits in <code>lose</code>, and nobody can get around it.</p>
+<pre class="src one" tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Lives</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">lose</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">left_</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">left_</span><span class="o">--</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">left</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">left_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">left_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Lives</span><span class="w"> </span><span class="n">lives</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">lives</span><span class="p">.</span><span class="n">lose</span><span class="p">();</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">lives</span><span class="p">.</span><span class="n">left</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">0</pre>
+</li>
+<li>
+<p>Ask her to look at <code>insert</code>. It refuses numbers below 1, and with a public <code>coins_</code> that check protects nothing. Any line can write -50 past it.</p>
+</li>
+</ol>
+<h3 id="cpp-13--who-cleans-up">Who cleans up?</h3>
+<ol>
+<li>
+<p>C, B, A. The last one made may depend on the earlier ones, so it goes first.</p>
+</li>
+<li>
+<p><code>a</code> is empty after the move, and <code>a-&gt;what</code> follows a <code>nullptr</code>. That is undefined behaviour, and usually a crash. Use <code>b</code>, which owns the kite now.</p>
+</li>
+<li>
+<p><code>std::vector&lt;int&gt; scores(count);</code> followed by <code>fill(scores);</code>. The vector frees its memory in its destructor, even when <code>fill</code> throws an exception. In the old version, an exception would skip the <code>delete[]</code>.</p>
+</li>
+<li>
+<p>As the first line of the function.</p>
+<pre class="src one" tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Timer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="o">~</span><span class="n">Timer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"done: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Timer</span><span class="w"> </span><span class="n">t</span><span class="p">{</span><span class="s">"check"</span><span class="p">};</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">check</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">done: check
+1</pre>
+<p>All three returns leave the block, so all three run the destructor. To measure time, store <code>std::chrono::steady_clock::now()</code> when the object is made and subtract at the end.</p>
+</li>
+</ol>
+<h3 id="cpp-13--one-word-many-shapes">One word, many shapes</h3>
+<ol>
+<li>The class needs <code>name</code> and <code>earned</code> and a member for the number of strips. In <code>main</code> you add one line, <code>hall.push_back(std::make_unique&lt;PhotoBooth&gt;(10));</code>. The loop stays as it is, and that is what the base class was for.</li>
+<li>A car <em>has</em> an engine, so that is a member. A circle <em>is</em> a shape: inheritance fits if you treat many shapes alike. A player has scores, a member again, most likely a vector.</li>
+<li>The error appears at <code>make_unique&lt;Gumball&gt;</code>, and deep in the library. The useful words are <code>invalid new-expression of abstract class type</code> and the note that lists the functions without a body, with <code>earned</code> in it. Abstract means that some answer is still missing.</li>
+</ol>
+<h3 id="cpp-13--one-function-many-types">One function, many types</h3>
+<ol>
+<li>
+<p>Two: one for <code>int</code> and one for <code>double</code>. The second call uses the function made for the first.</p>
+</li>
+<li>
+<p>The two types are the same <code>T</code>.</p>
+<pre class="src one" tabindex="0"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">values</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">wanted</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">values</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">wanted</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">scores</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">4200</span><span class="p">,</span><span class="w"> </span><span class="mi">9900</span><span class="p">};</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span><span class="w"> </span><span class="mi">9900</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">contains</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">10</pre>
+</li>
+<li>
+<p>A <code>const char*</code> is an address, so <code>&lt;</code> compares where the texts live and not what they say. The answer depends on where the compiler put them. Use <code>std::string</code> in the vector.</p>
+</li>
+</ol>
+<h3 id="cpp-13--files-errors-and-tests">Files, errors and tests</h3>
+<ol>
+<li>
+<p>After <code>stoi</code>, write <code>if (score &lt; 0) throw std::out_of_range(&quot;score below 0&quot;);</code>. <code>std::runtime_error</code> would do as well. Both are caught by the <code>catch</code> that is already there, because they are kinds of <code>std::exception</code>.</p>
+</li>
+<li>
+<p>Compare the place where it stopped with the length of the text.</p>
+<pre class="src one" tabindex="0"><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">substr</span><span class="p">(</span><span class="n">cut</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">score</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stoi</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">end</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">size</span><span class="p">())</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s">"extra characters"</span><span class="p">);</span></pre>
+</li>
+<li>
+<p>The settings file: an exception, because there is no way to go on. The search: <code>optional</code>, since finding nothing is a normal result. The date can be argued. People mistype dates all day, so inside a form it is a normal case, and an <code>optional</code> or an error text suits it.</p>
+</li>
+<li>
+<p>The linker needs the body, and that is in <code>score.cpp</code>. The header only promises it. Compile both files, <code>g++ … main.cpp score.cpp</code>, or add <code>score.cpp</code> to <code>add_executable</code>.</p>
+</li>
+</ol>
+<h3 id="cpp-13--project-snake">Project: Snake</h3>
+<ol>
+<li>In <code>step</code>, bring the new head back onto the board: <code>next.x = (next.x + direction_.x + width_) % width_;</code>, and the same for <code>y</code>. Adding the width first matters, because <code>-1 % 8</code> is -1 in C++. The check with <code>outside</code> never says yes any more and can go.</li>
+<li>There is no free square, so every position it tries is on the snake. Before calling it, compare <code>body_.size()</code> with <code>width_ * height_</code>. If they are equal, set a member <code>won_</code> and stop the game.</li>
+<li>Read it with <code>std::ifstream</code> into an <code>int</code> that starts at 0. If the file isn’t there the first time, the reading fails and the 0 stays, or you check <code>if (in)</code>. At the end, write the file only when the new score is higher.</li>
+<li>The test is three pairs of <code>turn</code> and <code>step</code>, then <code>assert(game.alive())</code>. The head goes from (3, 2) to (3, 3), (2, 3) and (2, 2). A piece of the snake was lying on (2, 2) at the start. By the third step the end of the snake has moved on, so the place is free. A snake of five would have bitten itself.</li>
+</ol>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="cpp-12.html"><small>Before</small>C++: Quick reference</a><a class="next" href="cpp-more.html"><small>Next</small>C++: path, courses and books</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

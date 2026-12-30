@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers, Rust | The LearnKernel book</title>
+<meta name="description" content="Answers. A free chapter on Rust for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/rust-25.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Rust: chapters</summary><ol><li><a href="rust.html">About Rust</a></li><li><a href="rust-01.html">Your first program</a></li><li><a href="rust-02.html">Names, numbers and types</a></li><li><a href="rust-03.html">Choices and loops</a></li><li><a href="rust-04.html">Functions and a guessing game</a></li><li><a href="rust-05.html">Who owns the bag?</a></li><li><a href="rust-06.html">Borrowing</a></li><li><a href="rust-07.html">Slices</a></li><li><a href="rust-08.html">Structs and methods</a></li><li><a href="rust-09.html">Enums and match</a></li><li><a href="rust-10.html">Nothing, errors and the question mark</a></li><li><a href="rust-11.html">Lists, maps and sets</a></li><li><a href="rust-12.html">Text and UTF-8</a></li><li><a href="rust-13.html">Generics and traits</a></li><li><a href="rust-14.html">Lifetimes</a></li><li><a href="rust-15.html">Closures and iterators</a></li><li><a href="rust-16.html">Modules, crates and tests</a></li><li><a href="rust-17.html">Project: files and a small grep</a></li><li><a href="rust-18.html">Smart pointers</a></li><li><a href="rust-19.html">Threads</a></li><li><a href="rust-20.html">Waiting with async</a></li><li><a href="rust-21.html">Unsafe</a></li><li><a href="rust-22.html">Reading errors</a></li><li><a href="rust-23.html">Project: a web server with workers</a></li><li><a href="rust-24.html">Quick reference</a></li><li><a href="rust-25.html" aria-current=page>Answers</a></li><li><a href="rust-more.html">Rust: path, courses and books</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="answers"><p class="num">Rust</p><h1>Answers</h1><h3 id="rust-25--your-first-program">Your first program</h3>
+<ol>
+<li>
+<p>It shows <code>3 bags, 2 + 1</code>. The first <code>{}</code> gets the result of the sum. The second gets a text, and text between quotes is never calculated.</p>
+</li>
+<li>
+<p><code>Main</code> should be <code>main</code>, because capital letters count in names. The first <code>println!</code> lacks its closing quote, and the semicolon at its end. The last line has no semicolon either, but nothing follows it, so Rust lets that pass.</p>
+<p>The compiler starts somewhere else. It says that <code>Sunday</code> is an <code>unknown prefix</code>, one line below the real mistake. The open text ran on until it met the next quote, the one in front of <code>Closed</code>, so from there everything that was text looks like code and the other way round. When a message about quotes or brackets makes no sense, look at the line above it.</p>
+</li>
+<li>
+<p>One hour at 3 and eight at 2:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Price: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Price: 19</pre>
+</li>
+<li>
+<p>Without the last semicolon it still runs. Between two statements the semicolon is needed, and the compiler says so and shows where to put it:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Open"</span><span class="p">)</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Closed"</span><span class="p">)</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">error: expected `;`, found `println`
+ --&gt; main.rs:2:21
+  |
+2 |     println!("Open")
+  |                     ^ help: add `;` here
+3 |     println!("Closed")
+  |     ------- unexpected token
+
+error: aborting due to 1 previous error</pre>
+<p>Semicolons mean more in Rust than in most languages. The chapter about functions comes back to it.</p>
+</li>
+</ol>
+<h3 id="rust-25--names-numbers-and-types">Names, numbers and types</h3>
+<ol>
+<li>
+<p><code>3</code>, <code>2</code>, <code>3.4</code> and <code>true</code>. The first two belong together: 17 is three times 5 with 2 left over. The third has a point on both sides, so nothing is cut off. Characters can be compared, and <code>a</code> comes before <code>b</code>.</p>
+</li>
+<li>
+<p>The euros are how often 100 fits, the cents are what remains.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">cents</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[</span><span class="mi">1850</span><span class="p">,</span><span class="w"> </span><span class="mi">1805</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}.{:02}"</span><span class="p">,</span><span class="w"> </span><span class="n">cents</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="n">cents</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">18.50
+18.05</pre>
+<p>Without <code>:02</code> the second line would be <code>18.5</code>, which is another amount. <code>02</code> means at least two digits, filled up with zeros.</p>
+</li>
+<li>
+<p><code>count</code> was made without <code>mut</code>, so it can’t get a second value. Either write <code>let mut count = 5;</code>, or make a new value with <code>let count = count + 1;</code>. The first is right when the number goes on changing, for example in a loop. The second fits when you need the change once and want everything after it to stay put.</p>
+</li>
+<li>
+<p><code>println!(&quot;{} {} {}&quot;, u8::MAX, i32::MAX, u64::MAX);</code> shows 255, 2147483647 and 18446744073709551615. There is a <code>MIN</code> as well.</p>
+</li>
+</ol>
+<h3 id="rust-25--choices-and-loops">Choices and loops</h3>
+<ol>
+<li>
+<p>Four lines: 0, 3, 6 and 9. The numbers that can’t be divided by three are skipped. The range stops before 10, so 9 is the last one either way.</p>
+</li>
+<li>
+<p>The <code>break</code> comes after the line is printed, so the hour that reaches the maximum still shows:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">hour</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="mi">24</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">cents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">hour</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">cents</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1500</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{hour} h and more: 1500"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{hour} h: {cents}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">1 h: 300
+2 h: 500
+3 h: 700
+4 h: 900
+5 h: 1100
+6 h: 1300
+7 h and more: 1500</pre>
+</li>
+<li>
+<p>An <code>if</code> without <code>else</code> has nothing to give when the condition is false. “Nothing” is a type in Rust, written <code>()</code> and called <strong>unit</strong>. The two sides then have different types, a text and a unit, and <code>place</code> can’t be both. The compiler says that the <code>if</code> <code>may be missing an else clause</code>.</p>
+<p>Add <code>else { &quot;shelf&quot; }</code>.</p>
+</li>
+<li>
+<p>Keep the heaviest you have seen so far, and start with the first bag:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">weights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">heaviest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weights</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">kg</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">weights</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">kg</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">heaviest</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">heaviest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kg</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{heaviest}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">31</pre>
+<p>Starting with 0 would work for bags. It would give a wrong answer for a list of temperatures in January.</p>
+</li>
+</ol>
+<h3 id="rust-25--functions-and-a-guessing-game">Functions and a guessing game</h3>
+<ol>
+<li>
+<p>The parameters have no types. Rust works out the types of names inside a function, but never those in its first line. Write <code>fn heavier(a: i32, b: i32) -&gt; i32</code>. The compiler stops at the comma after <code>a</code>, says it expected a <code>:</code> there, and asks for a <code>TypeName</code>.</p>
+</li>
+<li>
+<p>The old function stays as it is:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="n">hours</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">hours</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">hours</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">200</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">price_capped</span><span class="p">(</span><span class="n">hours</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">price</span><span class="p">(</span><span class="n">hours</span><span class="p">).</span><span class="n">min</span><span class="p">(</span><span class="mi">1500</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {}"</span><span class="p">,</span><span class="w"> </span><span class="n">price_capped</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="n">price_capped</span><span class="p">(</span><span class="mi">20</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">700 1500</pre>
+<p><code>min</code> picks the smaller of two numbers, so it sets a maximum. Everybody mixes that up once.</p>
+</li>
+<li>
+<p><code>5 6</code>. The function gets a copy of the 5 and makes a new <code>n</code> of its own. The first call works out a 6 that nobody keeps.</p>
+</li>
+<li>
+<p>Only the loop changes. <code>for</code> counts the tries, and <code>return</code> leaves <code>main</code> as soon as the guess is right:</p>
+<pre class="src" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">secret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">62</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="o">..</span><span class="mi">7</span><span class="p">).</span><span class="n">rev</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">        </span><span class="n">io</span><span class="p">::</span><span class="n">stdin</span><span class="p">().</span><span class="n">read_line</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">line</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">trim</span><span class="p">().</span><span class="n">parse</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">Ok</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">secret</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Yes!"</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="nb">Ok</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">secret</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Higher, {left} left"</span><span class="p">),</span>
+<span class="w">            </span><span class="nb">Ok</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Lower, {left} left"</span><span class="p">),</span>
+<span class="w">            </span><span class="nb">Err</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Not a number, {left} left"</span><span class="p">),</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"It was {secret}"</span><span class="p">);</span>
+<span class="p">}</span></pre><p class="cap in">You type: <kbd>50</kbd>, then <kbd>75</kbd>, then <kbd>x</kbd>, then <kbd>60</kbd>, then <kbd>61</kbd>, then <kbd>63</kbd>, then <kbd>64</kbd>, then <kbd>65</kbd></p>
+<pre class="out one" tabindex="0" aria-label="What it shows">Higher, 6 left
+Lower, 5 left
+Not a number, 4 left
+Higher, 3 left
+Higher, 2 left
+Lower, 1 left
+Lower, 0 left
+It was 62</pre>
+<p>A word costs a try here. If you find that unfair, count inside the arms for real guesses. <code>Ok(n) if n &lt; secret</code> is a pattern with an extra condition, and <code>parse::&lt;u32&gt;()</code> is the way to name the type when there is no <code>let</code> to hang it on.</p>
+</li>
+</ol>
+<h3 id="rust-25--who-owns-the-bag">Who owns the bag?</h3>
+<ol>
+<li>
+<p>Only the last <code>println!</code> fails. The text belongs to <code>a</code>, then <code>b</code>, then <code>c</code>. It was never copied, so after line 4 <code>a</code> and <code>b</code> are names for nothing. A name whose value was moved away is fine as long as you don’t use it.</p>
+</li>
+<li>
+<p><code>i32</code> is a Copy type. The function gets its own 12, and <code>kg</code> keeps the first one. If <code>i32</code> moved, you couldn’t use a number twice in the same sum.</p>
+</li>
+<li>
+<p>Values go in the opposite order of the names that hold them, last one first:</p>
+<pre class="src one" tabindex="0"><span class="k">struct</span><span class="w"> </span><span class="nc">Bag</span><span class="p">(</span><span class="o">&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">);</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="nb">Drop</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Bag</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  {} is cleared away"</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bag</span><span class="p">(</span><span class="s">"first"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">_second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bag</span><span class="p">(</span><span class="s">"second"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">_third</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">first</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"end of main"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">end of main
+  first is cleared away
+  second is cleared away</pre>
+<p>The bag called “first” is now owned by <code>_third</code>, the newest name, so it leaves before “second”. The name <code>first</code> owns nothing any more, and nothing happens for it. Last in, first out is the safe order, because something made later may depend on something made earlier.</p>
+</li>
+<li>
+<p>Let the function give the text back, or let it look without taking. The first uses only what this chapter showed:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">shout</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}!"</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">to_uppercase</span><span class="p">());</span>
+<span class="w">    </span><span class="n">text</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"last train"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">shout</span><span class="p">(</span><span class="n">call</span><span class="p">);</span>
+<span class="w">    </span><span class="n">shout</span><span class="p">(</span><span class="n">call</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">LAST TRAIN!
+LAST TRAIN!</pre>
+<p>It works, and it is clumsy. The better repair is <code>fn shout(text: &amp;str)</code>, called with <code>shout(&amp;call)</code>.</p>
+</li>
+</ol>
+<h3 id="rust-25--borrowing">Borrowing</h3>
+<ol>
+<li>
+<p>Only the first compiles. There, both readers are finished before <code>n</code> changes. In the second, <code>n += 1</code> comes while <code>a</code> and <code>b</code> are still needed on the next line, and the compiler says <code>cannot assign to n because it is borrowed</code>. In the third, <code>a</code> and <code>b</code> are used together, one reader and one writer at the same time.</p>
+</li>
+<li>
+<p>Without the check, <code>shelf.len() - 1</code> would go below zero for an empty list and panic.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">swap_ends</span><span class="p">(</span><span class="n">shelf</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">shelf</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">shelf</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">shelf</span><span class="p">.</span><span class="n">swap</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">shelf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span>
+<span class="w">    </span><span class="n">swap_ends</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">shelf</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{shelf:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">swap_ends</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">());</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">[3, 2, 1]</pre>
+</li>
+<li>
+<p>Either print <code>last</code> before you sort, or take a copy of the number. Then there is no reference that could be in the way:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">waiting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">waiting</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">    </span><span class="n">waiting</span><span class="p">.</span><span class="n">sort</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{last} {waiting:?}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">2 [1, 2, 3]</pre>
+<p>The two repairs mean different things if you add more lines later. With a reference you would be asking for “whatever is in place 2”. The copy is “the number that was there before sorting”.</p>
+</li>
+<li>
+<p>The function only looks, so it borrows:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">longest</span><span class="p">(</span><span class="n">bags</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="nb">String</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">most</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">bag</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">bags</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">most</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">most</span><span class="p">.</span><span class="n">max</span><span class="p">(</span><span class="n">bag</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">most</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">bags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"cello"</span><span class="p">),</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"rucksack"</span><span class="p">)];</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">longest</span><span class="p">(</span><span class="o">&amp;</span><span class="n">bags</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">longest</span><span class="p">(</span><span class="o">&amp;</span><span class="n">bags</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">8
+8</pre>
+<p><code>&amp;Vec&lt;String&gt;</code> would do as well. <code>&amp;[String]</code> accepts arrays and parts of a list too, as the next chapter shows.</p>
+</li>
+</ol>
+<h3 id="rust-25--slices">Slices</h3>
+<ol>
+<li>
+<p><code>3 20 [30, 40]</code>. The slice holds 20, 30 and 40, and counts from its own zero. A slice of a slice works the same way.</p>
+</li>
+<li>
+<p>The space itself is one byte long, so the word begins one later:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">last_word</span><span class="p">(</span><span class="n">tag</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">tag</span><span class="p">.</span><span class="n">rfind</span><span class="p">(</span><span class="sc">' '</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tag</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="p">],</span>
+<span class="w">        </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tag</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">last_word</span><span class="p">(</span><span class="s">"117 rucksack blue"</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">last_word</span><span class="p">(</span><span class="s">"88"</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">blue
+88</pre>
+</li>
+<li>
+<p>Both ends have to be kept inside the list, and the start must not pass the end:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">part</span><span class="p">(</span><span class="n">list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">],</span><span class="w"> </span><span class="n">from</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="n">to</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">to</span><span class="p">.</span><span class="n">min</span><span class="p">(</span><span class="n">list</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">from</span><span class="p">.</span><span class="n">min</span><span class="p">(</span><span class="n">to</span><span class="p">);</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">list</span><span class="p">[</span><span class="n">from</span><span class="o">..</span><span class="n">to</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">];</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">part</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">part</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">part</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">[3, 4, 5]
+[]
+[]</pre>
+<p>If a wrong range is a mistake in the program, a panic may be the better answer, because it shows you where. Slices also have a method <code>get(2..9)</code> that answers <code>None</code>.</p>
+</li>
+<li>
+<p>As soon as one pair is the wrong way round, the answer is no:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">is_sorted_up</span><span class="p">(</span><span class="n">list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">pair</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">windows</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kc">true</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">is_sorted_up</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">]));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">is_sorted_up</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">]));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">is_sorted_up</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="mi">4</span><span class="p">]));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">true
+false
+true</pre>
+<p>One value has no pairs, so nothing can be wrong and the answer is <code>true</code>. The same goes for an empty list.</p>
+</li>
+</ol>
+<h3 id="rust-25--structs-and-methods">Structs and methods</h3>
+<ol>
+<li>
+<p>The body is <code>format!(&quot;#{} {} ({} kg)&quot;, self.number, self.what, self.kg)</code>. A label is made by looking, so <code>&amp;self</code> is enough. With <code>self</code> the bag would be gone after its label was printed.</p>
+</li>
+<li>
+<p><code>add</code> changes the list, so it takes <code>&amp;mut self</code>. <code>total</code> reads.</p>
+<pre class="src one" tabindex="0"><span class="k">struct</span><span class="w"> </span><span class="nc">Shelf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">weights</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Shelf</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">kg</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">weights</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">kg</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">weights</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">shelf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Shelf</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"A"</span><span class="p">.</span><span class="n">into</span><span class="p">(),</span><span class="w"> </span><span class="n">weights</span><span class="p">:</span><span class="w"> </span><span class="nc">vec</span><span class="o">!</span><span class="p">[]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">shelf</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="mi">14</span><span class="p">);</span>
+<span class="w">    </span><span class="n">shelf</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="mi">9</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}: {} kg"</span><span class="p">,</span><span class="w"> </span><span class="n">shelf</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">shelf</span><span class="p">.</span><span class="n">total</span><span class="p">());</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">A: 23 kg</pre>
+</li>
+<li>
+<p><code>bag.what</code> moved into <code>name</code>, so the last line fails with <code>borrow of moved value: bag.what</code>. <code>bag.kg</code> is a Copy type and is still usable. Rust keeps track of single fields inside a function. <code>println!(&quot;{bag:?}&quot;)</code> would fail too, since the bag as a whole now has a hole in it.</p>
+</li>
+<li>
+<p><code>fn is_heavier(&amp;self, other: &amp;Bag) -&gt; bool { self.kg &gt; other.kg }</code>, called as <code>a.is_heavier(&amp;b)</code>. Both bags are only looked at. The version that takes both would make sense if the loser really were to be thrown away.</p>
+</li>
+</ol>
+<h3 id="rust-25--enums-and-match">Enums and match</h3>
+<ol>
+<li>
+<p>The card number belongs only to the card, so nobody can print it for a cash payment by mistake.</p>
+<pre class="src" tabindex="0"><span class="k">enum</span><span class="w"> </span><span class="nc">Payment</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Cash</span><span class="p">(</span><span class="kt">u32</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">last_digits</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Free</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">receipt</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Payment</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Payment</span><span class="p">::</span><span class="n">Cash</span><span class="p">(</span><span class="n">cents</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{cents} cents in cash"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Payment</span><span class="p">::</span><span class="n">Card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">last_digits</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">format!</span><span class="p">(</span><span class="s">"card ending in {last_digits:04}"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Payment</span><span class="p">::</span><span class="n">Free</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"no charge"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">receipt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payment</span><span class="p">::</span><span class="n">Cash</span><span class="p">(</span><span class="mi">700</span><span class="p">)));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">receipt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payment</span><span class="p">::</span><span class="n">Card</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">last_digits</span><span class="p">:</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">receipt</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Payment</span><span class="p">::</span><span class="n">Free</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">700 cents in cash
+card ending in 0042
+no charge</pre>
+</li>
+<li>
+<p><code>fragile</code> in small letters isn’t the constant. In a pattern, a new name fits any value and gives it that name, so the first arm takes everything. The compiler reports an <code>unreachable pattern</code> and an unused variable. Read warnings: this one is a bug.</p>
+</li>
+<li>
+<p><code>let … else</code> says what you expect, and the <code>else</code> part handles the rest. <code>panic!</code> stops the program with your message.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">collect</span><span class="p">(</span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="nc">Status</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">Status</span><span class="p">::</span><span class="n">OnShelf</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">panic!</span><span class="p">(</span><span class="s">"this bag is not on a shelf"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="n">Status</span><span class="p">::</span><span class="n">Collected</span>
+<span class="p">}</span></pre>
+<p>A program that serves people shouldn’t stop because of one bag. The next chapter has a better answer than a panic.</p>
+</li>
+<li>
+<p>The type is small and has no data, so <code>Copy</code> is fine and <code>next</code> can take <code>self</code>:</p>
+<pre class="src" tabindex="0"><span class="cp">#[derive(Debug, Clone, Copy)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">Light</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Red</span><span class="p">,</span><span class="w"> </span><span class="n">Green</span><span class="p">,</span><span class="w"> </span><span class="n">Yellow</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Light</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="bp">self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Light</span><span class="p">::</span><span class="n">Red</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Light</span><span class="p">::</span><span class="n">Green</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Light</span><span class="p">::</span><span class="n">Green</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Light</span><span class="p">::</span><span class="n">Yellow</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Light</span><span class="p">::</span><span class="n">Yellow</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Light</span><span class="p">::</span><span class="n">Red</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">light</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Light</span><span class="p">::</span><span class="n">Red</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">"{light:?} "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">light</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">light</span><span class="p">.</span><span class="n">next</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">();</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Red Green Yellow Red</pre>
+</li>
+</ol>
+<h3 id="rust-25--nothing-errors-and-the-question-mark">Nothing, errors and the question mark</h3>
+<ol>
+<li>
+<p><code>Some(3)</code>, <code>10</code>, <code>None</code> and <code>None</code>. <code>or</code> takes the first one that has something. 3 isn’t above 5, so <code>filter</code> turns it into <code>None</code>, and <code>map</code> leaves a <code>None</code> alone. <code>ok()</code> throws the reason away and leaves <code>None</code>.</p>
+</li>
+<li>
+<p>An empty list has no average. Dividing by zero would give <code>NaN</code>, a number that isn’t one, and that would spread through every later sum.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">weights</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u32</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">weights</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">sum</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weights</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">();</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="n">sum</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">weights</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?} {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">average</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">]),</span><span class="w"> </span><span class="n">average</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[]));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Some(11.5) None</pre>
+</li>
+<li>
+<p>One line remains: <code>Ok(a.parse::&lt;i32&gt;()? * 2)</code>. The <code>Ok</code> is necessary, because <code>?</code> has taken the number out of its Result and the function promised to give one back.</p>
+</li>
+<li>
+<p>The caller gets the numbers and can say “take out six kilos”, without picking them out of a sentence.</p>
+<pre class="src one" tabindex="0"><span class="cp">#[derive(Debug)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">StoreError</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TooHeavy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kg</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">},</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">kg</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="n">StoreError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">kg</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">StoreError</span><span class="p">::</span><span class="n">TooHeavy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kg</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">StoreError</span><span class="p">::</span><span class="n">TooHeavy</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">kg</span><span class="p">,</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">check</span><span class="p">(</span><span class="mi">36</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Take out {} kg"</span><span class="p">,</span><span class="w"> </span><span class="n">kg</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">limit</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Take out 6 kg</pre>
+</li>
+</ol>
+<h3 id="rust-25--lists-maps-and-sets">Lists, maps and sets</h3>
+<ol>
+<li>
+<p>The loop reads the list while <code>remove</code> changes it, one reader and one writer. In a language that allows this, the loop would skip the bag after each one it removes. <code>kg.retain(|n| *n &lt;= 30)</code> does the work in one pass.</p>
+</li>
+<li>
+<p><code>or_default</code> puts an empty list where there is none yet:</p>
+<pre class="src one" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">BTreeMap</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">bags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"cello"</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"B"</span><span class="p">,</span><span class="w"> </span><span class="s">"trunk"</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"hatbox"</span><span class="p">)];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">by_shelf</span><span class="p">:</span><span class="w"> </span><span class="nc">BTreeMap</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BTreeMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">shelf</span><span class="p">,</span><span class="w"> </span><span class="n">what</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">bags</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">by_shelf</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">shelf</span><span class="p">).</span><span class="n">or_default</span><span class="p">().</span><span class="n">push</span><span class="p">(</span><span class="n">what</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{by_shelf:?}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">{"A": ["cello", "hatbox"], "B": ["trunk"]}</pre>
+</li>
+<li>
+<p>Count first, then look for the largest number:</p>
+<pre class="src one" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">BTreeMap</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BTreeMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">"tag bag tag rag bag tag"</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">' '</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">count</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">word</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">best</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">max_by_key</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">**</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{best:?}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Some(("tag", 3))</pre>
+<p><code>max_by_key</code> takes the last of several equal ones. With a <code>BTreeMap</code> that is at least always the same word. With a <code>HashMap</code> it could change from run to run.</p>
+</li>
+<li>
+<p>A set remembers what was there before, and <code>insert</code> answers the question for <code>retain</code>:</p>
+<pre class="src one" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">HashSet</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">seen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashSet</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="n">tags</span><span class="p">.</span><span class="n">retain</span><span class="p">(</span><span class="o">|</span><span class="n">t</span><span class="o">|</span><span class="w"> </span><span class="n">seen</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="o">*</span><span class="n">t</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{tags:?}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">tags</span><span class="p">.</span><span class="n">sort</span><span class="p">();</span>
+<span class="w">    </span><span class="n">tags</span><span class="p">.</span><span class="n">dedup</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{tags:?}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">[3, 1, 2]
+[1, 2, 3]</pre>
+<p><code>dedup</code> only removes doubles that stand next to each other, so it needs the sorting first.</p>
+</li>
+</ol>
+<h3 id="rust-25--text-and-utf-8">Text and UTF-8</h3>
+<ol>
+<li>
+<p>6 and 5. The <code>ï</code> takes the bytes 2 and 3, so <code>[..3]</code> cuts it in half and panics. All others are fine, 6 included, since the end of the text is a border as well.</p>
+</li>
+<li>
+<p>Ask the iterator whether anything was left over. Comparing with <code>len</code> would be wrong for the café.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">shorten</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">letters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">chars</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">short</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">letters</span><span class="p">.</span><span class="n">by_ref</span><span class="p">().</span><span class="n">take</span><span class="p">(</span><span class="n">max</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">letters</span><span class="p">.</span><span class="n">next</span><span class="p">().</span><span class="n">is_some</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">short</span><span class="p">.</span><span class="n">push_str</span><span class="p">(</span><span class="s">"..."</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">short</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {}"</span><span class="p">,</span><span class="w"> </span><span class="n">shorten</span><span class="p">(</span><span class="s">"café chair"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="n">shorten</span><span class="p">(</span><span class="s">"café"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">café... café</pre>
+<p><code>by_ref</code> lends <code>letters</code> to <code>take</code>, so that you can go on asking it afterwards.</p>
+</li>
+<li>
+<p>The German <code>ß</code> is usually written <code>SS</code> in capitals. So <code>to_uppercase</code> on a single <code>char</code> can’t give back one <code>char</code>. It gives an iterator, and you <code>collect</code> that into a <code>String</code>. Any program that reserves exactly as much room for the result as for the original has a bug waiting for a customer from Germany.</p>
+</li>
+<li>
+<p><code>filter_map</code> keeps the results that are <code>Some</code> and unpacks them:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"kg=14, shelf=A4, fragile=yes, blue"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">pairs</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">note</span>
+<span class="w">        </span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">", "</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">filter_map</span><span class="p">(</span><span class="o">|</span><span class="n">part</span><span class="o">|</span><span class="w"> </span><span class="n">part</span><span class="p">.</span><span class="n">split_once</span><span class="p">(</span><span class="sc">'='</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{pairs:?}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">[("kg", "14"), ("shelf", "A4"), ("fragile", "yes")]</pre>
+<p>A part without <code>=</code> disappears. If that would be a mistake in your data, give back a Result and name the part.</p>
+</li>
+</ol>
+<h3 id="rust-25--generics-and-traits">Generics and traits</h3>
+<ol>
+<li>
+<p>The type parameter is written after <code>impl</code> as well, where it is introduced, and then after the name:</p>
+<pre class="src one" tabindex="0"><span class="cp">#[derive(Debug)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Pair</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Pair</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">swap</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Pair</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">a</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">Pair</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">}.</span><span class="n">swap</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">Pair</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="s">"cello"</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="s">"bow"</span><span class="w"> </span><span class="p">}.</span><span class="n">swap</span><span class="p">());</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Pair { a: 2, b: 1 }
+Pair { a: "bow", b: "cello" }</pre>
+<p>No bound is needed, because moving works for every type.</p>
+</li>
+<li>
+<p><code>write!(f, &quot;#{} {}&quot;, self.number, self.what)</code> inside <code>fmt</code>. Every type with <code>Display</code> also gets <code>to_string()</code>. That is why you never implement <code>to_string</code> yourself.</p>
+</li>
+<li>
+<p>In the trait: <code>fn name(&amp;self) -&gt; String { String::from(&quot;item&quot;) }</code>. In <code>impl Stored for Bicycle</code>, write the same first line with another body. The bag needs no change at all, which is what defaults are good for: a trait can grow without breaking the types that use it.</p>
+</li>
+<li>
+<p>A function has to leave room for its answer, and <code>dyn Stored</code> could be a small bag or a large piano. Give back the box, <code>-&gt; Box&lt;dyn Stored&gt;</code>, or a reference to something that stays in the list, <code>-&gt; &amp;dyn Stored</code>, with <code>room</code> borrowed. Boxes and references have a known size whatever they lead to.</p>
+</li>
+</ol>
+<h3 id="rust-25--lifetimes">Lifetimes</h3>
+<ol>
+<li>
+<p>Only <code>pick</code>. <code>first_word</code> has one reference going in, so the rule fills it in. <code>length</code> gives back a number and <code>join</code> a <code>String</code>, and neither borrows anything from anybody.</p>
+</li>
+<li>
+<p>In the second function only <code>text</code> and the answer belong together, so only they share a lifetime:</p>
+<pre class="src" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">or_default</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">default</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">default</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">announce</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">by</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{by} says:"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">text</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"Platform 3"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">said</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"Ines"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">said</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">announce</span><span class="p">(</span><span class="o">&amp;</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">by</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{said}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">or_default</span><span class="p">(</span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"no news"</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Ines says:
+Platform 3
+no news</pre>
+<p>With <code>by: &amp;'a str</code> this program would be refused for no good reason. Tie together only what belongs together.</p>
+</li>
+<li>
+<p>The tag dies at the inner bracket, so <code>label</code> must own its text: <code>label = tag[..3].to_string();</code>. Here the copy is the right answer. The value has to outlive its source.</p>
+</li>
+<li>
+<p>The words are pieces of the text, and the text was there before the struct and stays after it.</p>
+<pre class="src" tabindex="0"><span class="k">struct</span><span class="w"> </span><span class="nc">Words</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">rest</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Words</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">next_word</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">rest</span><span class="p">.</span><span class="n">trim_start</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="sc">' '</span><span class="p">).</span><span class="n">unwrap_or</span><span class="p">(</span><span class="n">text</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">rest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">text</span><span class="p">[</span><span class="n">end</span><span class="o">..</span><span class="p">];</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="o">&amp;</span><span class="n">text</span><span class="p">[</span><span class="o">..</span><span class="n">end</span><span class="p">])</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Words</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">rest</span><span class="p">:</span><span class="w"> </span><span class="s">"red  rucksack"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">words</span><span class="p">.</span><span class="n">next_word</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">words</span><span class="p">.</span><span class="n">next_word</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{first:?} {second:?} {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">words</span><span class="p">.</span><span class="n">next_word</span><span class="p">());</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Some("red") Some("rucksack") None</pre>
+<p>With <code>Option&lt;&amp;str&gt;</code> the first word would count as borrowed from <code>words</code>, and you couldn’t ask for the second while you still held the first.</p>
+</li>
+</ol>
+<h3 id="rust-25--closures-and-iterators">Closures and iterators</h3>
+<ol>
+<li>
+<p>Only <code>done</code>. <code>map</code> makes an iterator that nobody asks for values. The compiler warns that it is <code>unused</code> and adds that <code>iterators are lazy and do nothing unless consumed</code>. For printing, use a <code>for</code> loop, or <code>for_each</code>.</p>
+</li>
+<li>
+<p><code>filter_map</code> throws out everything that turned into <code>None</code> on the way:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ana:3,Bo:1,Cy:x,Di:5"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">sum</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span>
+<span class="w">        </span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">','</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">filter_map</span><span class="p">(</span><span class="o">|</span><span class="n">part</span><span class="o">|</span><span class="w"> </span><span class="n">part</span><span class="p">.</span><span class="n">split_once</span><span class="p">(</span><span class="sc">':'</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="n">filter_map</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">parse</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">().</span><span class="n">ok</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="n">sum</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{sum}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">9</pre>
+</li>
+<li>
+<p>The closure changes <code>squares</code>, so it is an <code>FnMut</code>:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="n">times</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">action</span><span class="p">:</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="nb">FnMut</span><span class="p">(</span><span class="kt">u32</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="n">times</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">action</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">squares</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="n">repeat</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">|</span><span class="n">n</span><span class="o">|</span><span class="w"> </span><span class="n">squares</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{squares:?}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">[1, 4, 9, 16, 25]</pre>
+<p>With <code>Fn</code> in the signature the compiler would refuse the call, because the closure would then have promised to change nothing.</p>
+</li>
+<li>
+<p><code>bags.iter().filter(|b| b.kg &gt; 20).map(|b| b.what.to_uppercase()).collect()</code>, and then <code>names.sort()</code> as before, since sorting needs the whole list at once. It is shorter, and each step has a name. If you also had to print a line for each bag you skip, the loop would win.</p>
+</li>
+</ol>
+<h3 id="rust-25--modules-crates-and-tests">Modules, crates and tests</h3>
+<ol>
+<li>
+<p>In <code>main.rs</code> it can’t, because <code>per_hour</code> is private to the module <code>prices</code>. It has to use <code>rate.price(hours)</code>. Inside <code>prices.rs</code> it could, since all code in a module sees its private parts. Being able to isn’t a reason, though: if it calls <code>price</code>, there is still only one place that knows the rule.</p>
+</li>
+<li>
+<p>The line is <code>(300 + (hours - 1) * 200).min(1500)</code>, and the test is <code>assert_eq!(price(2), 500);</code>. The case of zero hours returns before that, so <code>hours - 1</code> can’t go below zero.</p>
+</li>
+<li>
+<p>It never checks anything. It passes whatever <code>price</code> answers, as long as nothing panics. A test needs an <code>assert</code>, and its name should say what is expected: <code>five_hours_cost_eleven_euros</code>.</p>
+</li>
+<li>
+<p><code>is_err()</code> is enough when you only care that it failed:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">parse_tag</span><span class="p">(</span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">digits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">text</span><span class="p">.</span><span class="n">strip_prefix</span><span class="p">(</span><span class="sc">'#'</span><span class="p">).</span><span class="n">unwrap_or</span><span class="p">(</span><span class="n">text</span><span class="p">);</span>
+<span class="w">    </span><span class="n">digits</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{text:?}: {e}"</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">tags_with_and_without_a_hash</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">parse_tag</span><span class="p">(</span><span class="s">"#117"</span><span class="p">),</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="mi">117</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">parse_tag</span><span class="p">(</span><span class="s">"117"</span><span class="p">),</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="mi">117</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">other_text_is_refused</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">assert!</span><span class="p">(</span><span class="n">parse_tag</span><span class="p">(</span><span class="s">"#"</span><span class="p">).</span><span class="n">is_err</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">assert!</span><span class="p">(</span><span class="n">parse_tag</span><span class="p">(</span><span class="s">"##117"</span><span class="p">).</span><span class="n">is_err</span><span class="p">());</span>
+<span class="p">}</span></pre>
+<p><code>map_err</code> changes the reason inside an <code>Err</code> and leaves an <code>Ok</code> alone.</p>
+</li>
+</ol>
+<h3 id="rust-25--project-files-and-a-small-grep">Project: files and a small grep</h3>
+<ol>
+<li>
+<p><code>search</code> can no longer give back slices of a text that is never complete in memory, so the test for one line moves into a function of its own, <code>fn fits(word: &amp;str, line: &amp;str, options: &amp;Options) -&gt; bool</code>. <code>run</code> then calls it for each line from a <code>BufReader</code>. That function is even easier to test than <code>search</code> was. The price is that <code>run</code> now does the counting.</p>
+</li>
+<li>
+<p><code>config.rs</code> gets a field <code>count</code> and one more arm in the <code>match</code>. In <code>run</code>, print <code>hits.len()</code> and skip the loop if it is set. <code>search.rs</code> stays as it is, which is a sign that the parts were cut in the right places.</p>
+</li>
+<li>
+<p>The error from the system doesn’t know the name, so add it where you do:</p>
+<pre class="src one" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fs</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="n">path</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fs</span><span class="p">::</span><span class="n">read_to_string</span><span class="p">(</span><span class="n">path</span><span class="p">).</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{path}: {e}"</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="s">"bok.txt"</span><span class="p">)</span><span class="o">?</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Error: "bok.txt: No such file or directory (os error 2)"</pre>
+<p>In <code>seek</code>, <code>run</code> would then return <code>Result&lt;usize, String&gt;</code>.</p>
+</li>
+<li>
+<p>Make <code>path</code> a <code>Vec&lt;String&gt;</code> and collect all words after the first into it. In <code>run</code>, loop over the files and add up the hits. If <code>paths.len() &gt; 1</code>, print the name and a colon in front. One missing file shouldn’t stop the search in the others: report it, remember that something went wrong, and end with exit code 2.</p>
+</li>
+</ol>
+<h3 id="rust-25--smart-pointers">Smart pointers</h3>
+<ol>
+<li>
+<p>A: 1, B: 2, C: 3, D: 2. <code>c</code> ends at the inner bracket and takes its count with it.</p>
+</li>
+<li>
+<p>An expression contains expressions, so it needs boxes for the same reason as the crate:</p>
+<pre class="src" tabindex="0"><span class="k">enum</span><span class="w"> </span><span class="nc">Expr</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Num</span><span class="p">(</span><span class="kt">i64</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Add</span><span class="p">(</span><span class="nb">Box</span><span class="o">&lt;</span><span class="n">Expr</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="n">Expr</span><span class="o">&gt;</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Mul</span><span class="p">(</span><span class="nb">Box</span><span class="o">&lt;</span><span class="n">Expr</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Box</span><span class="o">&lt;</span><span class="n">Expr</span><span class="o">&gt;</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="k">use</span><span class="w"> </span><span class="n">Expr</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">value</span><span class="p">(</span><span class="n">e</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Expr</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Num</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">*</span><span class="n">n</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">b</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Mul</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">b</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">hours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mul</span><span class="p">(</span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Num</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span><span class="w"> </span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Num</span><span class="p">(</span><span class="mi">200</span><span class="p">)));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Add</span><span class="p">(</span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Num</span><span class="p">(</span><span class="mi">300</span><span class="p">)),</span><span class="w"> </span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">hours</span><span class="p">))));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">1100</pre>
+<p>Calculators and programming languages are built on this shape.</p>
+</li>
+<li>
+<p>Let the reader finish first. Either put the reading and printing into a block of its own before the <code>push</code>, or call <code>drop(reader)</code> in between. A borrow from a <code>RefCell</code> lasts until its guard is cleared away, even if you never use it again, because the guard has a <code>Drop</code> of its own.</p>
+</li>
+<li>
+<p><code>&amp;self</code> promises not to change the struct, so <code>self.count += 1</code> is refused. A <code>Cell</code> allows it for small values, by copying them in and out:</p>
+<pre class="src one" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cell</span><span class="p">::</span><span class="n">Cell</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Sign</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">looks</span><span class="p">:</span><span class="w"> </span><span class="nc">Cell</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Sign</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">look</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">looks</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">looks</span><span class="p">.</span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">text</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">sign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Sign</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="s">"Open"</span><span class="p">,</span><span class="w"> </span><span class="n">looks</span><span class="p">:</span><span class="w"> </span><span class="nc">Cell</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">sign</span><span class="p">.</span><span class="n">look</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} {}"</span><span class="p">,</span><span class="w"> </span><span class="n">sign</span><span class="p">.</span><span class="n">look</span><span class="p">(),</span><span class="w"> </span><span class="n">sign</span><span class="p">.</span><span class="n">looks</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Open 2</pre>
+</li>
+</ol>
+<h3 id="rust-25--threads">Threads</h3>
+<ol>
+<li>
+<p><code>receiver.iter().collect()</code>. The three clones disappear with their threads, but the first sender still lives in <code>main</code>, so another value could come at any moment. The receiver waits for it.</p>
+</li>
+<li>
+<p>The first lock is held until the end of the line, and inside the line the same thread asks for it a second time. A Mutex doesn’t notice that it is you. The program hangs, or it panics, and the documentation allows both. Take the lock once and give it a name:</p>
+<pre class="src one" tabindex="0"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">shelf</span><span class="p">.</span><span class="n">lock</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+<span class="n">list</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">n</span><span class="p">);</span></pre>
+</li>
+<li>
+<p>You don’t. Each thread gives its count back through <code>join</code>, and only one thread adds them up:</p>
+<pre class="src one" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">texts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"a red trunk"</span><span class="p">,</span><span class="w"> </span><span class="s">"one cello"</span><span class="p">,</span><span class="w"> </span><span class="s">"two very old hatboxes"</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">scope</span><span class="p">(</span><span class="o">|</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">jobs</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">texts</span>
+<span class="w">            </span><span class="p">.</span><span class="n">iter</span><span class="p">()</span>
+<span class="w">            </span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">t</span><span class="o">|</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">split_whitespace</span><span class="p">().</span><span class="n">count</span><span class="p">()))</span>
+<span class="w">            </span><span class="p">.</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">        </span><span class="n">jobs</span><span class="p">.</span><span class="n">into_iter</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">j</span><span class="o">|</span><span class="w"> </span><span class="n">j</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">()).</span><span class="n">sum</span><span class="p">()</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{total}"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">9</pre>
+<p>The <code>collect</code> in the middle matters. Without it the chain would start one thread, wait for it, and only then start the next.</p>
+</li>
+<li>
+<p>In a scope the threads may borrow, so nobody has to share ownership, and <code>Arc</code> goes:</p>
+<pre class="src one" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::</span><span class="n">atomic</span><span class="p">::{</span><span class="n">AtomicU32</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">stored</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AtomicU32</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">thread</span><span class="p">::</span><span class="n">scope</span><span class="p">(</span><span class="o">|</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">s</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">1000</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">stored</span><span class="p">.</span><span class="n">fetch_add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">});</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">stored</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">4000</pre>
+<p><code>Ordering</code> says how strictly other memory must keep in step with this number. For a lone counter <code>Relaxed</code> is enough. For anything cleverer, use a lock.</p>
+</li>
+</ol>
+<h3 id="rust-25--waiting-with-async">Waiting with async</h3>
+<ol>
+<li>
+<p>Only <code>bye</code>. The compiler warns about an <code>unused implementer of Future that must be used</code> and adds that <code>futures do nothing unless you .await or poll them</code>. It is the same laziness as with <code>map</code> in the chapter on iterators.</p>
+</li>
+<li>
+<p><code>leek: 1 min</code>, <code>pea: 1 min</code>, then <code>leek is served</code>, <code>pea is served</code>. Each round of the loop asks the first table and then the second, and with the same number of minutes they stay in step.</p>
+</li>
+<li>
+<p>This is a complete runtime for exactly one job:</p>
+<pre class="src" tabindex="0"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">future</span><span class="p">::</span><span class="n">Future</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">pin</span><span class="p">::</span><span class="n">pin</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">task</span><span class="p">::{</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">Poll</span><span class="p">,</span><span class="w"> </span><span class="n">Waker</span><span class="p">};</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">block_on</span><span class="o">&lt;</span><span class="n">F</span><span class="p">:</span><span class="w"> </span><span class="nc">Future</span><span class="o">&gt;</span><span class="p">(</span><span class="n">future</span><span class="p">:</span><span class="w"> </span><span class="nc">F</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">F</span><span class="p">::</span><span class="n">Output</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pin</span><span class="o">!</span><span class="p">(</span><span class="n">future</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Context</span><span class="p">::</span><span class="n">from_waker</span><span class="p">(</span><span class="n">Waker</span><span class="p">::</span><span class="n">noop</span><span class="p">());</span>
+<span class="w">    </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="n">as_mut</span><span class="p">().</span><span class="n">poll</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">::</span><span class="n">yield_now</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">price</span><span class="p">(</span><span class="n">hours</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mi">300</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">hours</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">200</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">bill</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">price</span><span class="p">(</span><span class="mi">5</span><span class="p">).</span><span class="k">await</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">price</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="k">await</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">block_on</span><span class="p">(</span><span class="n">bill</span><span class="p">()));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">1400</pre>
+<p><code>yield_now</code> lets other threads go first between two questions. A better version would put the thread to sleep and let the waker wake it.</p>
+</li>
+<li>
+<p>The photos are calculation, so use threads, about as many as the processor has cores. The chat is thousands of people who mostly say nothing, which is what async is for. Renaming files is done before you have finished thinking about it, so use a loop.</p>
+</li>
+</ol>
+<h3 id="rust-25--unsafe">Unsafe</h3>
+<ol>
+<li>
+<p>Only following it. Making and printing an address touches no memory. <code>split_at_mut</code> has its unsafe part inside, behind a check.</p>
+</li>
+<li>
+<p>It gives a reason for wanting it. The comment has to say why it is correct: which conditions the operation has, and why they hold here.</p>
+</li>
+<li>
+<p>The compiler understands that the two names in the pattern stand for different places:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">ends</span><span class="p">(</span><span class="n">list</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">]</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">)),</span>
+<span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">weights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ends</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">weights</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">::</span><span class="n">swap</span><span class="p">(</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">last</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{weights:?} {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">ends</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">]));</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">[31, 8, 23] None</pre>
+</li>
+<li>
+<p>With an empty list, <code>list.len() - 1</code> goes below zero. That panics in a test build, and in a release build gives an enormous number and an address far outside. With one value, both references lead to the same place, two writers at once, which is exactly what the comment promised wouldn’t happen.</p>
+</li>
+</ol>
+<h3 id="rust-25--reading-errors">Reading errors</h3>
+<ol>
+<li>E0502. The loop reads <code>tags</code> in every round, and <code>push</code> changes it. Collect the new values in a second list and <code>extend</code> the first one after the loop.</li>
+<li>E0507. The function would take the text out of a shelf that it only borrowed. If the caller only wants to look, return <code>&amp;str</code>. If it needs its own text, <code>shelf.bags[0].clone()</code> says so.</li>
+<li>Two things: into which type <code>parse</code> should turn the text, and which type the sum has. <code>.map(|t| t.parse::&lt;i32&gt;().unwrap()).sum::&lt;i32&gt;()</code> answers both. With <code>let total: i32 = …</code> in front you can leave out the second.</li>
+<li>With <code>fn heavy(bags: &amp;[Bag])</code> the call <code>heavy(bags)</code> gives E0308, expected a slice, found a <code>Vec</code>, and the <code>help</code> line puts the missing <code>&amp;</code> in front of <code>bags</code>. A changed function often sends you on a walk along its callers, one message at each stop. That walk is the quickest way to find them all.</li>
+</ol>
+<h3 id="rust-25--project-a-web-server-with-workers">Project: a web server with workers</h3>
+<ol>
+<li>
+<p><code>b&quot;…&quot;</code> makes bytes out of a text in quotes, and <code>&amp;mut &amp;b&quot;…&quot;[..]</code> can be read like a connection:</p>
+<pre class="src one" tabindex="0"><span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">reads_method_and_path</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">b"GET /bags/7 HTTP/1.1</span><span class="se">\r\n</span><span class="s">Host: x</span><span class="se">\r\n\r\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_request</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">&amp;</span><span class="n">text</span><span class="p">[</span><span class="o">..</span><span class="p">]).</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">method</span><span class="p">,</span><span class="w"> </span><span class="s">"GET"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">r</span><span class="p">.</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="s">"/bags/7"</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">an_empty_request_is_an_error</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">assert!</span><span class="p">(</span><span class="n">read_request</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">&amp;</span><span class="s">b""</span><span class="p">[</span><span class="o">..</span><span class="p">]).</span><span class="n">is_err</span><span class="p">());</span>
+<span class="p">}</span></pre>
+</li>
+<li>
+<p>Only <code>office.rs</code>, with one more arm:</p>
+<pre class="src one" tabindex="0"><span class="p">(</span><span class="s">"DELETE"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"bags"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">])</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">tag</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">ok</span><span class="p">().</span><span class="n">and_then</span><span class="p">(</span><span class="o">|</span><span class="n">t</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="o">|</span><span class="w"> </span><span class="n">bags</span><span class="p">.</span><span class="n">remove</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">what</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">"200 OK"</span><span class="p">,</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"here is your {what}</span><span class="se">\n</span><span class="s">"</span><span class="p">)),</span>
+<span class="w">        </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="s">"404 Not Found"</span><span class="p">,</span><span class="w"> </span><span class="s">"no such tag</span><span class="se">\n</span><span class="s">"</span><span class="p">.</span><span class="n">into</span><span class="p">()),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span></pre>
+<p>If you had to touch <code>http.rs</code>, it would know too much about bags. A tag can be used again after the highest one was collected, so a careful office would keep the next number in a field of its own.</p>
+</li>
+<li>
+<p>The panic ends the worker’s thread, and nobody hires a new one. After four such visitors no worker is left to receive a job. The next <code>send</code> fails, its <code>unwrap</code> panics, and the whole server stops. That is why <code>handle</code> gives back a Result and the pool’s closure only writes the error down.</p>
+</li>
+<li>
+<p>Into <code>handle</code>, after <code>answer</code>, where all three are known: <code>println!(&quot;{} {} {status}&quot;, request.method, request.path);</code>. The office can then be tested without output, and a second program can use it with another log.</p>
+</li>
+<li>
+<p>Each visitor gets a new, empty office. The answer to <code>POST</code> looks right, 101 every time, and the next <code>GET /bags/101</code> finds nothing. The compiler checks who owns the office. It can’t know that you meant everybody to share one.</p>
+</li>
+</ol>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="rust-24.html"><small>Before</small>Rust: Quick reference</a><a class="next" href="rust-more.html"><small>Next</small>Rust: path, courses and books</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

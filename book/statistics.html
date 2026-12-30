@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics, Chance, data and AI | The LearnKernel book</title>
+<meta name="description" content="What a pile of numbers can tell you, and what it can’t.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/statistics.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Chance, data and AI: chapters</summary><ol><li><a href="statistics.html" aria-current=page>Statistics</a></li><li><a href="chance.html">Chance</a></li><li><a href="markov-chains.html">Markov chains</a></li><li><a href="ai.html">What AI is, and where it came from</a></li><li><a href="learning-from-data.html">Learning from data</a></li><li><a href="neural-networks.html">Neural networks</a></li><li><a href="language-models.html">How language models work</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="idea"><p class="num">Chance, data and AI</p><h1>Statistics</h1><p class="lead">What a pile of numbers can tell you, and what it can’t.</p><p>You need the Python lessons up to Dictionaries and sets. Everything here uses Python’s own library, so there is nothing to install.</p>
+<p>Sara runs a small café. A newspaper writes that people who work there earn “2,400 a month on average”. Her waiter reads it, looks at his payslip, and asks who these people are.</p>
+<pre class="src one" tabindex="0"><span class="n">pay</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1500</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">1600</span><span class="p">,</span> <span class="mi">1700</span><span class="p">,</span> <span class="mi">1800</span><span class="p">,</span> <span class="mi">6300</span><span class="p">]</span>
+
+<span class="n">average</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">pay</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">pay</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average:"</span><span class="p">,</span> <span class="n">average</span><span class="p">)</span>
+
+<span class="n">below</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pay</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&lt;</span> <span class="n">average</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">below</span><span class="p">),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pay</span><span class="p">),</span> <span class="s2">"earn less than that"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Average: 2400.0
+5 of 6 earn less than that</pre>
+<p>The newspaper is right, and so is the waiter. Five of six people earn less than the average, because one of the six is the owner. <strong>Statistics</strong> is the work of saying something short about many numbers without telling a lie.</p>
+<h2 id="statistics--three-kinds-of-middle">Three kinds of middle</h2>
+<p>The <strong>mean</strong> is what most people call the average: add everything and divide. The <strong>median</strong> is the value in the middle when you put them in order. The <strong>mode</strong> is the one you see most.</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span><span class="p">,</span> <span class="n">median</span><span class="p">,</span> <span class="n">mode</span>
+
+<span class="n">pay</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1500</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">1600</span><span class="p">,</span> <span class="mi">1700</span><span class="p">,</span> <span class="mi">1800</span><span class="p">,</span> <span class="mi">6300</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean  "</span><span class="p">,</span> <span class="n">mean</span><span class="p">(</span><span class="n">pay</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">median</span><span class="p">(</span><span class="n">pay</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mode  "</span><span class="p">,</span> <span class="n">mode</span><span class="p">(</span><span class="n">pay</span><span class="p">))</span>
+
+<span class="n">pay</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">63000</span>                  <span class="c1"># the owner has a good year</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean  "</span><span class="p">,</span> <span class="n">mean</span><span class="p">(</span><span class="n">pay</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">median</span><span class="p">(</span><span class="n">pay</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">mean   2400
+median 1650.0
+mode   1500
+mean   11850
+median 1650.0</pre>
+<p>Six values have no single middle, so Python takes the two in the centre, 1600 and 1700, and gives the point between them.</p>
+<p>Then the owner earns ten times as much. The mean jumps to almost five times what it was, and the median doesn’t move at all. A value far away from the others, an <strong>outlier</strong>, pulls the mean towards itself. Use the median for pay, house prices, waiting times, and anything where a few values can be enormous. Use the mean when you care about the total: if you want to know what the wages cost, the median is no help.</p>
+<p>When you read “average” somewhere, ask which one it is.</p>
+<h2 id="statistics--the-middle-is-only-half-of-it">The middle is only half of it</h2>
+<p>Two buses go to the same town. Both take 30 minutes on average.</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span>
+
+<span class="n">blue</span> <span class="o">=</span> <span class="p">[</span><span class="mi">29</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">red</span> <span class="o">=</span> <span class="p">[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">31</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">times</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"blue"</span><span class="p">,</span> <span class="n">blue</span><span class="p">),</span> <span class="p">(</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">red</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">mean</span><span class="p">(</span><span class="n">times</span><span class="p">),</span> <span class="s2">"from"</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">times</span><span class="p">),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">times</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">blue 30 from 29 to 31
+red 30 from 18 to 45</pre>
+<p>You have an exam at nine. You take the blue one. What makes them different is the <strong>spread</strong>: how far the values are from the middle.</p>
+<p>The smallest and the largest are a start, but they depend on two days out of eight. A better measure uses every value. Take each distance from the mean, square it so that minus and plus don’t cancel, take the mean of the squares, and undo the squaring with a root. The result is called the <strong>standard deviation</strong>.</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">pstdev</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">deviation</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="n">middle</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">squares</span> <span class="o">=</span> <span class="p">[(</span><span class="n">v</span> <span class="o">-</span> <span class="n">middle</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">sqrt</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">squares</span><span class="p">))</span>
+
+<span class="n">blue</span> <span class="o">=</span> <span class="p">[</span><span class="mi">29</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">29</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">red</span> <span class="o">=</span> <span class="p">[</span><span class="mi">18</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">44</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">31</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">deviation</span><span class="p">(</span><span class="n">blue</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">pstdev</span><span class="p">(</span><span class="n">blue</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">deviation</span><span class="p">(</span><span class="n">red</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">pstdev</span><span class="p">(</span><span class="n">red</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">0.71 0.71
+11.02 11.02</pre>
+<p>Read it as “a normal day is about this far from the middle”. For the blue bus that’s under a minute. For the red one it’s eleven.</p>
+<p>Python has two of these functions. <code>pstdev</code> is for when you have <em>all</em> the values. <code>stdev</code> is for a sample, when your eight days stand for a whole year. It gives a slightly larger answer, because a small sample usually misses the extremes. If you’re not sure, you have a sample.</p>
+<h2 id="statistics--look-at-it-first">Look at it first</h2>
+<p>Numbers that describe a list can hide its shape. Draw it, even with text.</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="n">minutes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span>
+           <span class="mi">21</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
+
+<span class="n">groups</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">m</span> <span class="o">//</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">5</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">minutes</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">start</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">start</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="si">:</span><span class="s2">&gt;2</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"#"</span> <span class="o">*</span> <span class="n">groups</span><span class="p">[</span><span class="n">start</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">minutes</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">minutes</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows"> 0 to  4 ######
+ 5 to  9 ##########
+10 to 14
+15 to 19
+20 to 24 ########
+mean 10.5</pre>
+<p>These are the minutes guests stay in the café. The mean says ten and a half. Nobody stays ten minutes. There are two kinds of guest, the ones who take a coffee away and the ones who sit down, and the mean describes neither. A picture like this is called a <strong>histogram</strong>, and it takes ten seconds. Make it before you calculate anything.</p>
+<p><code>m // 5 * 5</code> rounds a number down to a multiple of five, so 22 goes to the group that starts at 20.</p>
+<h3 id="statistics--where-do-i-stand">Where do I stand?</h3>
+<p>Quartiles cut a sorted list into four equal parts. They answer the question “is this a lot?” without any idea about shape.</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">quantiles</span>
+
+<span class="n">waiting</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">]</span>
+<span class="n">low</span><span class="p">,</span> <span class="n">middle</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">quantiles</span><span class="p">(</span><span class="n">waiting</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a quarter wait less than"</span><span class="p">,</span> <span class="n">low</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"half wait less than"</span><span class="p">,</span> <span class="n">middle</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a quarter wait more than"</span><span class="p">,</span> <span class="n">high</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">a quarter wait less than 3.25
+half wait less than 5.0
+a quarter wait more than 8.5</pre>
+<p>You’ll see this with websites. “Our median page takes 0.4 seconds” sounds fine until somebody asks about the slowest one in a hundred. With <code>n=100</code> the same function gives you that.</p>
+<h2 id="statistics--per-what">Per what?</h2>
+<p>A percentage without its whole means nothing. Three headlines about one café:</p>
+<pre class="src one" tabindex="0"><span class="n">last_year</span><span class="p">,</span> <span class="n">this_year</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span>      <span class="c1"># guests who complained</span>
+<span class="n">guests_before</span><span class="p">,</span> <span class="n">guests_now</span> <span class="o">=</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">6000</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="p">(</span><span class="n">this_year</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">last_year</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">last_year</span><span class="si">:</span><span class="s2">+.0%</span><span class="si">}</span><span class="s2"> complaints"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">this_year</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">last_year</span><span class="si">}</span><span class="s2"> more complaints"</span><span class="p">)</span>
+<span class="n">before</span> <span class="o">=</span> <span class="n">last_year</span> <span class="o">/</span> <span class="n">guests_before</span> <span class="o">*</span> <span class="mi">1000</span>
+<span class="n">now</span> <span class="o">=</span> <span class="n">this_year</span> <span class="o">/</span> <span class="n">guests_now</span> <span class="o">*</span> <span class="mi">1000</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"from </span><span class="si">{</span><span class="n">before</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">now</span><span class="si">}</span><span class="s2"> per 1000 guests"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">+50% complaints
+2 more complaints
+from 2.0 to 1.0 per 1000 guests</pre>
+<p>All three are true. The first sells newspapers. The third is the one you want, because it asks <em>per what</em>. More guests bring more complaints, even in a better café.</p>
+<p>Watch for percentages of percentages, too. If a tax goes from 10 per cent to 12 per cent, it rises by 2 <strong>percentage points</strong>, or by 20 per cent. Both sentences are used by people who want you to feel something.</p>
+<h2 id="statistics--small-groups-are-wild">Small groups are wild</h2>
+<p>Which school has the best results in the country? Very often a small one. The worst is often small too. Nothing about teaching is needed to explain it.</p>
+<pre class="src one" tabindex="0"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">heads</span><span class="p">(</span><span class="n">tosses</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.5</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tosses</span><span class="p">))</span> <span class="o">/</span> <span class="n">tosses</span>
+
+<span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">):</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="p">[</span><span class="n">heads</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">size</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2"> tosses: </span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">results</span><span class="p">)</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">    10 tosses: 10% to 90%
+   100 tosses: 35% to 69%
+ 10000 tosses: 49% to 51%</pre>
+<p>Every coin here is the same. Two hundred people toss it ten times, and some of them see nearly all heads. With ten thousand tosses everybody gets about half. When someone shows you a list of the best and the worst, look at how big each group is before you believe it.</p>
+<h2 id="statistics--two-things-that-move-together">Two things that move together</h2>
+<p><strong>Correlation</strong> is a number from −1 to 1 that says how well one list follows another. At 1 they rise together on a straight line. At 0 one tells you nothing about the other. At −1 one falls when the other rises.</p>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">correlation</span>
+
+<span class="n">heat</span> <span class="o">=</span> <span class="p">[</span><span class="mi">14</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">31</span><span class="p">]</span>
+<span class="n">ice_cream</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">33</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">62</span><span class="p">]</span>
+<span class="n">sunburn</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">correlation</span><span class="p">(</span><span class="n">heat</span><span class="p">,</span> <span class="n">ice_cream</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">correlation</span><span class="p">(</span><span class="n">ice_cream</span><span class="p">,</span> <span class="n">sunburn</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">1.0
+0.99</pre>
+<p>Ice cream and sunburn go together almost perfectly. Ice cream doesn’t burn anybody. The sun causes both. When A and B move together there are at least four explanations: A causes B, B causes A, something else causes both, or it is chance. The number can’t tell you which one.</p>
+<p>The way to find out is an experiment. Choose by lottery who gets A and who doesn’t, so that everything else is mixed evenly over the two groups, then compare.</p>
+<h2 id="statistics--when-the-total-lies">When the total lies</h2>
+<p>In 1973 the University of California in Berkeley looked at who had been accepted. These are the real numbers from its six largest departments (<a href="https://cloud.r-project.org/web/packages/vcdinteractive/vignettes/ucb-admissions.html">source</a>, last checked 2026-12-30).</p>
+<pre class="src one" tabindex="0"><span class="c1"># department: men in, men out, women in, women out</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"A"</span><span class="p">:</span> <span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">313</span><span class="p">,</span> <span class="mi">89</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span>
+    <span class="s2">"B"</span><span class="p">:</span> <span class="p">(</span><span class="mi">353</span><span class="p">,</span> <span class="mi">207</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+    <span class="s2">"C"</span><span class="p">:</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">205</span><span class="p">,</span> <span class="mi">202</span><span class="p">,</span> <span class="mi">391</span><span class="p">),</span>
+    <span class="s2">"D"</span><span class="p">:</span> <span class="p">(</span><span class="mi">138</span><span class="p">,</span> <span class="mi">279</span><span class="p">,</span> <span class="mi">131</span><span class="p">,</span> <span class="mi">244</span><span class="p">),</span>
+    <span class="s2">"E"</span><span class="p">:</span> <span class="p">(</span><span class="mi">53</span><span class="p">,</span> <span class="mi">138</span><span class="p">,</span> <span class="mi">94</span><span class="p">,</span> <span class="mi">299</span><span class="p">),</span>
+    <span class="s2">"F"</span><span class="p">:</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">351</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">317</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">rate</span><span class="p">(</span><span class="n">accepted</span><span class="p">,</span> <span class="n">refused</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">accepted</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">accepted</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">refused</span><span class="p">)</span><span class="si">:</span><span class="s2">&gt;3.0%</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">mi</span><span class="p">,</span> <span class="n">mo</span><span class="p">,</span> <span class="n">wi</span><span class="p">,</span> <span class="n">wo</span><span class="p">)</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"men"</span><span class="p">,</span> <span class="n">rate</span><span class="p">(</span><span class="n">mi</span><span class="p">,</span> <span class="n">mo</span><span class="p">),</span> <span class="s2">" women"</span><span class="p">,</span> <span class="n">rate</span><span class="p">(</span><span class="n">wi</span><span class="p">,</span> <span class="n">wo</span><span class="p">))</span>
+
+<span class="n">mi</span><span class="p">,</span> <span class="n">mo</span><span class="p">,</span> <span class="n">wi</span><span class="p">,</span> <span class="n">wo</span> <span class="o">=</span> <span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">column</span><span class="p">)</span> <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"All men"</span><span class="p">,</span> <span class="n">rate</span><span class="p">(</span><span class="n">mi</span><span class="p">,</span> <span class="n">mo</span><span class="p">),</span> <span class="s2">" women"</span><span class="p">,</span> <span class="n">rate</span><span class="p">(</span><span class="n">wi</span><span class="p">,</span> <span class="n">wo</span><span class="p">))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">A men 62%  women 82%
+B men 63%  women 68%
+C men 37%  women 34%
+D men 33%  women 35%
+E men 28%  women 24%
+F men  6%  women  7%
+All men 45%  women 30%</pre>
+<p>Read the last line alone and the university prefers men by a wide margin. Read the lines above it, and women do better in four departments out of six. Both are correct.</p>
+<p>The answer is in who applied where. Departments A and B took most of the people who asked, and few women asked. Departments C to F refused most people, and that’s where the women applied. Adding everything up mixes “how hard is this department” into “how are women treated”.</p>
+<p>This is <strong>Simpson’s paradox</strong>. Its lesson isn’t that totals are wrong and parts are right. You have to know how the numbers came to be before you can choose which ones to compare.</p>
+<h2 id="statistics--who-is-missing">Who is missing?</h2>
+<p>A café asks its guests: “Do you like it here?” Ninety-five per cent say yes. The people who hated it didn’t come back to answer.</p>
+<p>Every collection of numbers has an empty chair. Reviews come from people who were delighted or furious. An online survey reaches people who are online. Advice from successful founders leaves out the ones who did the same and failed. Before you calculate, write one sentence: <em>these numbers are about …</em>, and be strict with yourself about who isn’t in them.</p>
+<h3 id="statistics--practice">Practice</h3>
+<ol>
+<li><strong>Predict.</strong> <code>[1, 2, 3, 4, 100]</code>. What are the mean and the median? Which one changes if 100 becomes 1000?</li>
+<li><strong>Choose.</strong> Mean or median? a) The price of a flat in your town. b) How much flour the kitchen needs per day, to order a month’s supply. c) How long a visitor waits for a page.</li>
+<li><strong>Repair.</strong> <code>mean([])</code> stops with an error. Write a function that returns <code>None</code> for an empty list.</li>
+<li><strong>Explain.</strong> “People who own a horse live longer.” Give two explanations in which the horse does nothing.</li>
+<li><strong>Write.</strong> Write a function that takes a list and prints how many values are further than two standard deviations from the mean, and which ones. Try it on the waiting times.</li>
+<li><strong>Write.</strong> Take the Berkeley numbers and print, for each department, how many women applied and how many people were accepted in all. Can you see the reason now?</li>
+</ol>
+<h2 id="statistics--answers">Answers</h2>
+<ol>
+<li>
+<p>The mean is 110 / 5 = 22 and the median is 3. With 1000 the mean becomes 202 and the median stays 3. The median only cares about the order.</p>
+</li>
+<li>
+<p>a) The median, because a few palaces would pull the mean up. b) The mean: 30 times the mean is the total, and the total is what you buy. c) The median for the usual visitor, plus a high quantile for the unlucky ones.</p>
+</li>
+<li>
+<p>An empty list is false in Python, so one <code>if</code> is enough. Returning 0 would be worse than the error, since 0 looks like a real answer.</p>
+</li>
+</ol>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">safe_mean</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">values</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">mean</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">safe_mean</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">]),</span> <span class="n">safe_mean</span><span class="p">([]))</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">5 None</pre>
+<ol start="4" style="counter-reset: list-item 3">
+<li>
+<p>Horses cost a lot, and people with money live longer for other reasons. And people who are already healthy are the ones who can ride. In the first case something else causes both. In the second the arrow points the other way.</p>
+</li>
+<li>
+<p>Only the longest wait is that far out. Two standard deviations is a habit and not a law. Use it to find values worth looking at, never to delete them without looking.</p>
+</li>
+</ol>
+<pre class="src one" tabindex="0"><span class="kn">from</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean</span><span class="p">,</span> <span class="n">stdev</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">far_out</span><span class="p">(</span><span class="n">values</span><span class="p">):</span>
+    <span class="n">middle</span><span class="p">,</span> <span class="n">spread</span> <span class="o">=</span> <span class="n">mean</span><span class="p">(</span><span class="n">values</span><span class="p">),</span> <span class="n">stdev</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+    <span class="n">odd</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">v</span> <span class="o">-</span> <span class="n">middle</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">spread</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">odd</span><span class="p">),</span> <span class="s2">"far out:"</span><span class="p">,</span> <span class="n">odd</span><span class="p">)</span>
+
+<span class="n">far_out</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">])</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">1 far out: [25]</pre>
+<ol start="6" style="counter-reset: list-item 5">
+<li>The two departments that accept most people received 133 applications from women together. The four strict ones received 1,702.</li>
+</ol>
+<pre class="src one" tabindex="0"><span class="n">data</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"A"</span><span class="p">:</span> <span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">313</span><span class="p">,</span> <span class="mi">89</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="s2">"B"</span><span class="p">:</span> <span class="p">(</span><span class="mi">353</span><span class="p">,</span> <span class="mi">207</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span>
+    <span class="s2">"C"</span><span class="p">:</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">205</span><span class="p">,</span> <span class="mi">202</span><span class="p">,</span> <span class="mi">391</span><span class="p">),</span> <span class="s2">"D"</span><span class="p">:</span> <span class="p">(</span><span class="mi">138</span><span class="p">,</span> <span class="mi">279</span><span class="p">,</span> <span class="mi">131</span><span class="p">,</span> <span class="mi">244</span><span class="p">),</span>
+    <span class="s2">"E"</span><span class="p">:</span> <span class="p">(</span><span class="mi">53</span><span class="p">,</span> <span class="mi">138</span><span class="p">,</span> <span class="mi">94</span><span class="p">,</span> <span class="mi">299</span><span class="p">),</span> <span class="s2">"F"</span><span class="p">:</span> <span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">351</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">317</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">mi</span><span class="p">,</span> <span class="n">mo</span><span class="p">,</span> <span class="n">wi</span><span class="p">,</span> <span class="n">wo</span><span class="p">)</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">everyone</span> <span class="o">=</span> <span class="p">(</span><span class="n">mi</span> <span class="o">+</span> <span class="n">wi</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">mi</span> <span class="o">+</span> <span class="n">mo</span> <span class="o">+</span> <span class="n">wi</span> <span class="o">+</span> <span class="n">wo</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">wi</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wo</span><span class="si">:</span><span class="s2">&gt;3</span><span class="si">}</span><span class="s2"> women applied,"</span><span class="p">,</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">everyone</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of everybody got in"</span><span class="p">)</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">A: 108 women applied, 64% of everybody got in
+B:  25 women applied, 63% of everybody got in
+C: 593 women applied, 35% of everybody got in
+D: 375 women applied, 34% of everybody got in
+E: 393 women applied, 25% of everybody got in
+F: 341 women applied, 6% of everybody got in</pre>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="assembly-more.html"><small>Before</small>Assembly: path, courses and books</a><a class="next" href="chance.html"><small>Next</small>Chance</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

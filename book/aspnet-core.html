@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASP.NET Core, Frameworks | The LearnKernel book</title>
+<meta name="description" content="Build websites and web APIs in C# on Windows, Linux or macOS.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/aspnet-core.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Frameworks: chapters</summary><ol><li><a href="react.html">React</a></li><li><a href="nextjs.html">Next.js</a></li><li><a href="vue.html">Vue</a></li><li><a href="svelte.html">Svelte</a></li><li><a href="angular.html">Angular</a></li><li><a href="tailwind.html">Tailwind CSS</a></li><li><a href="nodejs.html">Node.js</a></li><li><a href="express.html">Express</a></li><li><a href="django.html">Django</a></li><li><a href="flask.html">Flask</a></li><li><a href="fastapi.html">FastAPI</a></li><li><a href="laravel.html">Laravel</a></li><li><a href="spring-boot.html">Spring Boot</a></li><li><a href="aspnet-core.html" aria-current=page>ASP.NET Core</a></li><li><a href="react-native.html">React Native</a></li><li><a href="flutter.html">Flutter</a></li><li><a href="godot.html">Godot</a></li><li><a href="unity.html">Unity</a></li><li><a href="unreal.html">Unreal Engine</a></li><li><a href="numpy.html">NumPy</a></li><li><a href="pandas.html">pandas</a></li><li><a href="scikit-learn.html">scikit-learn</a></li><li><a href="pytorch.html">PyTorch</a></li><li><a href="langchain.html">LangChain</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="framework"><p class="num">Frameworks</p><i class="mark"><img src="../assets/lang/aspnet-core.svg" alt="" width="44" height="44"></i><h1>ASP.NET Core</h1><p class="lead">Build websites and web APIs in C# on Windows, Linux or macOS.</p><p>Last checked: 2026-12-29</p>
+<h2 id="aspnet-core--what-it-is">What it is</h2>
+<p>ASP.NET Core is Microsoft's free, open source web framework for .NET. A request comes in, passes through a chain of steps called middleware, and reaches your code, which sends back an answer. For small APIs you can write routes in a few lines (minimal APIs). It also offers controllers, Razor Pages and Blazor for larger apps and pages.</p>
+<p><strong>Good for:</strong> Web APIs and business apps, especially for people and teams who already like C#.</p>
+<p><strong>Not for:</strong> If your team writes Java, Spring Boot is the natural pick. For a simple static page you do not need a framework at all.</p>
+<p><strong>Before you start:</strong> Know basic C# first: variables, lists, functions, classes, and what a web request is.</p>
+<h2 id="aspnet-core--the-same-small-program">The same small program</h2>
+<pre class="src one" tabindex="0"><span class="kt">var</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WebApplication</span><span class="p">.</span><span class="n">CreateBuilder</span><span class="p">(</span><span class="n">args</span><span class="p">).</span><span class="n">Build</span><span class="p">();</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">prices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="na">["tea"]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"cake"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"bread"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="p">};</span>
+
+<span class="n">app</span><span class="p">.</span><span class="n">MapGet</span><span class="p">(</span><span class="s">"/cheap"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">prices</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">item</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="n">Value</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Select</span><span class="p">(</span><span class="n">item</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="n">Key</span><span class="p">));</span>
+
+<span class="n">app</span><span class="p">.</span><span class="n">Run</span><span class="p">();</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">["tea","bread"]</pre>
+<p>MapGet connects the /cheap address to a few lines of code, and the result is sent back as JSON.</p>
+<p>Tested: yes, built and run with the .NET 11.0.101 SDK, then asked for /cheap</p>
+<h2 id="aspnet-core--path">Path</h2>
+<h3 id="aspnet-core--ring-3-first-steps">Ring 3: First steps</h3>
+<p>Project: An address at /hello that greets you by name</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/">C# basics</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>You need the language before the framework</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/dotnet/core/tools/">The dotnet command</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Create, build and run your projects</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api">Your first minimal API</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>A working API in a few steps</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="aspnet-core--ring-2-the-basics">Ring 2: The basics</h3>
+<p>Project: A to-do API that keeps items in memory</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing">Routing</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Choose which code answers which address</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/parameter-binding">Parameter binding</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Read values sent with a request</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection">Dependency injection</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Used everywhere in ASP.NET Core</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/">Middleware</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Steps every request passes through</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/">Configuration</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Keep settings outside your code</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="aspnet-core--ring-1-build-something-real">Ring 1: Build something real</h3>
+<p>Project: A book list API with a database and input checks</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app">Databases with EF Core</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Save data that survives a restart</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/">Database migrations</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Change your tables safely over time</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/validation">Input validation</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Never trust what a visitor sends</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api">Error handling in APIs</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Tell the caller clearly what went wrong</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi">OpenAPI documents</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Describe your API so others can use it</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="aspnet-core--ring-0-ready-for-work">Ring 0: Ready for work</h3>
+<p>Project: Add login, tests and a container to your API</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Stop</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/security/authentication/">Authentication</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Know who is using your app</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/security/authorization/introduction">Authorization</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Decide what each person may do</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests">Integration tests</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Check the whole app answers correctly</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/docker/">Docker containers</a></td>
+<td><b class="v learn">Learn</b></td>
+<td>Ship the same app to any server</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/aspnet/core/blazor/">Blazor</a></td>
+<td><b class="v later">Later</b></td>
+<td>Build web pages in C# when needed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aspnet-core--what-ai-gets-wrong">What AI gets wrong</h2>
+<ul>
+<li>AI may start your app with WebHostBuilder or WebHost. These are marked obsolete since .NET 10, so ask for WebApplication.CreateBuilder (<a href="https://learn.microsoft.com/en-us/dotnet/core/compatibility/aspnet-core/10/webhostbuilder-deprecated">source</a>).</li>
+<li>AI may expect a built-in Swagger test page. The built-in OpenAPI package does not include one, so ask how to add a viewer (<a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/using-openapi-documents">source</a>).</li>
+<li>AI may put a password or key into a settings file. Never do that: ask for user secrets while you develop (<a href="https://learn.microsoft.com/en-us/aspnet/core/security/app-secrets">source</a>).</li>
+</ul>
+<p>Ask today: what happens to a request from arrival to answer in this program? Explain each step before changing any code.</p>
+<h2 id="aspnet-core--how-much-it-is-used">How much it is used</h2>
+<ul>
+<li>In the Stack Overflow 2026 survey, 20% of those answering about web frameworks had used ASP.NET Core. (<a href="https://survey.stackoverflow.co/2026/technology/data/web-framework">source</a>)</li>
+</ul>
+<h2 id="aspnet-core--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/min-web-api">Create a Minimal API, Microsoft Learn</a>. Build a real to-do API step by step</li>
+<li><a href="https://learn.microsoft.com/en-us/training/paths/aspnet-core-minimal-api">Minimal API learning path, Microsoft Learn</a>. Short lessons with exercises</li>
+<li><a href="https://www.youtube.com/watch?v=YbRe4iIVYJk">ASP.NET Core Full Course, Julio Casal</a>. One long video for beginners</li>
+<li><a href="https://dotnet.microsoft.com/en-us/learn/aspnet/blazor-tutorial/intro">Blazor tutorial, Microsoft</a>. First web page written in C#</li>
+</ul>
+<h2 id="aspnet-core--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://juliocasal.com/courses/aspnet-core-essentials">ASP.NET Core Essentials, Julio Casal</a></td>
+<td>Focused course on building APIs</td>
+<td>$97 one time</td>
+<td><a href="https://juliocasal.com/courses/aspnet-core-essentials">juliocasal.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aspnet-core--books">Books</h2>
+<ul>
+<li><a href="https://www.manning.com/books/asp-net-core-in-action-third-edition">ASP.NET Core in Action, Third Edition, Andrew Lock</a>. Deep and clear, written for an older version. Paid</li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/">Architect Modern Web Applications, Microsoft</a>. Design guide, written for .NET 8. Free</li>
+</ul>
+<h2 id="aspnet-core--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=YbRe4iIVYJk">ASP.NET Core Full Course For Beginners (.NET 10)</a>, Julio Casal. Full beginner course on a recent version</li>
+<li><a href="https://www.youtube.com/watch?v=RwQVRXEs370">Build a .NET 10 Web API from Scratch (Controllers, EF Core, SQL Server, DTOs)</a>, Patrick God. Builds an API with a database</li>
+<li><a href="https://www.youtube.com/watch?v=W5tDM1TZNYU">Build Your First ASP.NET Core Web API | .NET 10 Full Tutorial</a>, Ripon Datta. A second take on your first API</li>
+<li><a href="https://www.youtube.com/watch?v=19L2hdUs3_s">Modern web development with ASP.NET Core &amp; Blazor in .NET 11</a>, dotnet. Official tour of what .NET 11 changed</li>
+</ul>
+<h2 id="aspnet-core--repositories">Repositories</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dotnet/AspNetCore.Docs.Samples">dotnet/AspNetCore.Docs.Samples</a></td>
+<td>Small official examples</td>
+<td>225</td>
+<td>2026-12-09</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dotnet/eShop">dotnet/eShop</a></td>
+<td>A larger shop app to study</td>
+<td>11k</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td><a href="https://github.com/andrewlock/asp-dot-net-core-in-action-3e">andrewlock/asp-dot-net-core-in-action-3e</a></td>
+<td>Code from a well known book</td>
+<td>270</td>
+<td>2025-01-31</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ardalis/CleanArchitecture">ardalis/CleanArchitecture</a></td>
+<td>One way to organise a bigger app</td>
+<td>19k</td>
+<td>2026-12-23</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aspnet-core--frameworks-and-libraries">Frameworks and libraries</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dotnet/aspnetcore">dotnet/aspnetcore</a></td>
+<td>The framework itself</td>
+<td>39k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dotnet/efcore">dotnet/efcore</a></td>
+<td>The usual way to talk to databases</td>
+<td>15k</td>
+<td>2026-12-25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/serilog/serilog">serilog/serilog</a></td>
+<td>Clear, searchable logs</td>
+<td>8.1k</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td><a href="https://github.com/FluentValidation/FluentValidation">FluentValidation/FluentValidation</a></td>
+<td>Readable rules for checking input</td>
+<td>9.8k</td>
+<td>2026-11-13</td>
+</tr>
+<tr>
+<td><a href="https://github.com/DapperLib/Dapper">DapperLib/Dapper</a></td>
+<td>Light database access with your own SQL</td>
+<td>18k</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/xunit/xunit">xunit/xunit</a></td>
+<td>Popular tool for writing tests</td>
+<td>4.6k</td>
+<td>2026-12-23</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aspnet-core--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap">2014</td>
+<td>Microsoft said it had open sourced ASP.NET and would open .NET Core</td>
+<td><a href="https://weblogs.asp.net/scottgu/announcing-open-source-of-net-core-framework-net-core-distribution-for-linux-osx-and-free-visual-studio-community-edition">weblogs.asp.net</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2016</td>
+<td>ASP.NET Core 1.0 was released</td>
+<td><a href="https://devblogs.microsoft.com/dotnet/announcing-asp-net-core-1-0">devblogs.microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2019</td>
+<td>ASP.NET Core 3.0 arrived with updates to Blazor</td>
+<td><a href="https://devblogs.microsoft.com/dotnet/asp-net-core-and-blazor-updates-in-net-core-3-0">devblogs.microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2021</td>
+<td>.NET 6 added minimal APIs</td>
+<td><a href="https://devblogs.microsoft.com/dotnet/announcing-asp-net-core-in-net-6">devblogs.microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2023</td>
+<td>ASP.NET Core in .NET 8 was released</td>
+<td><a href="https://devblogs.microsoft.com/dotnet/announcing-asp-net-core-in-dotnet-8">devblogs.microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>.NET 10, a long term support release, came out</td>
+<td><a href="https://devblogs.microsoft.com/dotnet/announcing-dotnet-10">devblogs.microsoft.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>.NET 11 came out with new ASP.NET Core features</td>
+<td><a href="https://devblogs.microsoft.com/dotnet/announcing-dotnet-11">devblogs.microsoft.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="aspnet-core--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/">ASP.NET Core fundamentals</a>. The official map of the ideas</li>
+<li><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis">Minimal APIs quick reference</a>. Short answers while you code</li>
+<li><a href="https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11">What's new in ASP.NET Core in .NET 11</a>. Spot old advice in tutorials</li>
+<li><a href="https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app">Entity Framework Core documentation</a>. Official database guide</li>
+</ul>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="spring-boot.html"><small>Before</small>Spring Boot</a><a class="next" href="react-native.html"><small>Next</small>React Native</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

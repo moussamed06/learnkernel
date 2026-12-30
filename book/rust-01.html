@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first program, Rust | The LearnKernel book</title>
+<meta name="description" content="Your first program. A free chapter on Rust for beginners, with examples you can run.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/rust-01.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Rust: chapters</summary><ol><li><a href="rust.html">About Rust</a></li><li><a href="rust-01.html" aria-current=page>Your first program</a></li><li><a href="rust-02.html">Names, numbers and types</a></li><li><a href="rust-03.html">Choices and loops</a></li><li><a href="rust-04.html">Functions and a guessing game</a></li><li><a href="rust-05.html">Who owns the bag?</a></li><li><a href="rust-06.html">Borrowing</a></li><li><a href="rust-07.html">Slices</a></li><li><a href="rust-08.html">Structs and methods</a></li><li><a href="rust-09.html">Enums and match</a></li><li><a href="rust-10.html">Nothing, errors and the question mark</a></li><li><a href="rust-11.html">Lists, maps and sets</a></li><li><a href="rust-12.html">Text and UTF-8</a></li><li><a href="rust-13.html">Generics and traits</a></li><li><a href="rust-14.html">Lifetimes</a></li><li><a href="rust-15.html">Closures and iterators</a></li><li><a href="rust-16.html">Modules, crates and tests</a></li><li><a href="rust-17.html">Project: files and a small grep</a></li><li><a href="rust-18.html">Smart pointers</a></li><li><a href="rust-19.html">Threads</a></li><li><a href="rust-20.html">Waiting with async</a></li><li><a href="rust-21.html">Unsafe</a></li><li><a href="rust-22.html">Reading errors</a></li><li><a href="rust-23.html">Project: a web server with workers</a></li><li><a href="rust-24.html">Quick reference</a></li><li><a href="rust-25.html">Answers</a></li><li><a href="rust-more.html">Rust: path, courses and books</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="lesson"><p class="num">Rust</p><h1>Your first program</h1><p>People changing trains at Merrow Junction leave their bags with Ines. Her left-luggage office is a counter, a wall of shelves and a box of paper tags. A bag costs 3 euros for the first hour and 2 for each hour after that. Somebody comes back after five hours.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Left luggage, Merrow Junction"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"To pay: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">Left luggage, Merrow Junction
+To pay: 11</pre>
+<p><code>fn main()</code> starts the part of the program that runs first, and the curly brackets hold what it does. <code>println!</code> shows a line on the screen. Where the text has <code>{}</code>, Rust puts the value that follows the comma, so the sum is worked out and dropped into the sentence. Each statement ends with a semicolon.</p>
+<p>The <code>!</code> is part of the name. It says that <code>println!</code> is a <strong>macro</strong>, a piece of code that writes more code before your program is built. For now it means: don’t forget the exclamation mark.</p>
+<h3 id="rust-01--get-rust">Get Rust</h3>
+<p>Go to rust-lang.org and press Install. On a Mac or on Linux the page gives you one line to paste into a terminal. On Windows it gives you a program called <code>rustup-init.exe</code>, which may ask you to install Microsoft’s C++ build tools first. Say yes, and make some coffee, because that part is large. If the first program complains about a missing linker, install a C compiler: <code>xcode-select --install</code> on a Mac, the package <code>build-essential</code> on Ubuntu.</p>
+<p>Close the terminal, open a new one, and ask whether it worked:</p>
+<pre class="src one" tabindex="0">rustc --version
+cargo --version</pre>
+<p>Two version numbers mean you are ready. The programs in this book ran on Rust 1.100.</p>
+<p>You also need an editor. Visual Studio Code with the extension called rust-analyzer underlines mistakes while you type and shows the type of every value. In a language with this many opinions, that saves a lot of walking back and forth.</p>
+<h3 id="rust-01--let-cargo-make-the-folder">Let Cargo make the folder</h3>
+<p><code>rustc</code> is the <strong>compiler</strong>. It turns the text you wrote into a program the computer can run. You will seldom call it yourself, because <strong>Cargo</strong> does it for you, along with a dozen other chores. Ask Cargo for a new project and go into its folder:</p>
+<pre class="src one" tabindex="0">cargo new office
+cd office</pre>
+<p>Inside are a file called <code>Cargo.toml</code>, with the name of your project and its settings, and a folder <code>src</code> with one file in it, <code>main.rs</code>. Cargo has already written a small program there. Replace it with the one from the top of this chapter, save, and run it:</p>
+<pre class="src one" tabindex="0">cargo run</pre>
+<p>Cargo builds first and says so in a few lines of its own. Then come yours.</p>
+<p>Three commands are worth learning now:</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c3 one">
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cargo run</code></td>
+<td>Builds what changed, then runs it</td>
+</tr>
+<tr>
+<td><code>cargo check</code></td>
+<td>Looks for mistakes, builds nothing. The quick one</td>
+</tr>
+<tr>
+<td><code>cargo build --release</code></td>
+<td>Builds the fast version, for other people</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without <code>--release</code> you get a program that is built quickly and runs slowly. That is what you want while you are writing it, and exactly wrong for measuring how fast Rust is.</p>
+<h3 id="rust-01--built-first-run-later">Built first, run later</h3>
+<p>Python reads your file and does what it says, line by line. Rust reads the whole file, checks it, and makes a separate program out of it. You will find that program in <code>target/debug</code>. Copy it to a computer of the same kind that has never heard of Rust, and it runs.</p>
+<p>The checking is what people come for, and what they complain about. If one line on page nine makes no sense, nothing runs, not even page one.</p>
+<h3 id="rust-01--the-first-argument-with-the-compiler">The first argument with the compiler</h3>
+<p>Leave out a quote and a semicolon now and then. The compiler will tell you. Here is a smaller mistake, one missing exclamation mark:</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">println</span><span class="p">(</span><span class="s">"Left luggage"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+<pre class="out" tabindex="0" aria-label="What it shows">error[E0423]: cannot find function `println` in this scope
+ --&gt; main.rs:2:5
+  |
+2 |     println("Left luggage");
+  |     ^^^^^^^ not found in this scope
+  |
+  = note: a macro named `println` exists in another namespace
+help: use `!` to invoke the macro
+  |
+2 |     println!("Left luggage");
+  |            +
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0423`.</pre>
+<p>Rust messages all have the same parts, and you can read them from the top.</p>
+<ul>
+<li>The first line has the word <code>error</code>, a code, and the complaint: there is no function called <code>println</code>.</li>
+<li>The line with the arrow says where: file, line 2, column 5.</li>
+<li>Then your own code is quoted, with <code>^^^</code> under the piece it means.</li>
+<li><code>help</code> is a suggestion. Here it is the right one. The <code>+</code> marks what to add.</li>
+<li>The last line offers a longer explanation. <code>rustc --explain E0423</code> prints a page about this kind of mistake.</li>
+</ul>
+<p>If there are several errors, repair the first and run <code>cargo check</code> again. The others are often echoes of it.</p>
+<h3 id="rust-01--notes-for-people">Notes for people</h3>
+<p>Two slashes start a <strong>comment</strong>. The compiler skips the rest of the line.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// The first hour is dearer: it pays for the tag and the lifting.</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"First hour: {first}"</span><span class="p">);</span><span class="w"> </span><span class="c1">// a name fits in the brackets</span>
+<span class="p">}</span></pre>
+<pre class="out one" tabindex="0" aria-label="What it shows">First hour: 3</pre>
+<p><code>let</code> gives a value a name, and <code>{first}</code> between the curly brackets puts that value into the text. Only a name can go there. For a sum, use the empty <code>{}</code> and write the sum after the comma.</p>
+<h3 id="rust-01--practice">Practice</h3>
+<ol>
+<li>
+<p>What does this show? Decide before you run it.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} bags, {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"2 + 1"</span><span class="p">);</span>
+<span class="p">}</span></pre>
+</li>
+<li>
+<p>This program has three mistakes. Find them by reading, then let the compiler check your list.</p>
+<pre class="src one" tabindex="0"><span class="k">fn</span><span class="w"> </span><span class="nf">Main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Open from 6 to 23)</span>
+<span class="s">    println!("</span><span class="n">Closed</span><span class="w"> </span><span class="n">on</span><span class="w"> </span><span class="n">Sunday</span><span class="s">")</span>
+<span class="s">}</span></pre>
+</li>
+<li>
+<p>A bag stays for nine hours. Print the price with the word <code>Price:</code> in front, and let the program do the sum.</p>
+</li>
+<li>
+<p>Take the semicolon off the last line inside <code>main</code> in exercise 1. Does it still run? Then take it off the first of two <code>println!</code> lines. What changes?</p>
+</li>
+</ol>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="rust.html"><small>Before</small>Rust</a><a class="next" href="rust-02.html"><small>Next</small>Rust: Names, numbers and types</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

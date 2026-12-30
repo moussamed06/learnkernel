@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data structures | The LearnKernel book</title>
+<meta name="description" content="You learn to store things so they are quick to find again.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/data-structures.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Data structures: chapters</summary><ol><li><a href="data-structures.html" aria-current=page>Data structures</a></li><li><a href="data-structures-topics.html">Data structures: everything to learn</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="field"><h1>Data structures</h1><p class="lead">You learn to store things so they are quick to find again.</p><h2>What the job is like</h2><p>You have a list of names and you want to know if “Sara” is in it. With ten names, you can look at them all. With ten million, it matters how you stored them. That’s this whole field in one question.</p><p>It isn’t a job by itself. It’s something you’ll use in every other field here, and something many companies ask about when you apply. So there are two reasons to learn it, and they need different amounts.</p><p>You learn a handful of shapes for keeping things, such as lists, tables, trees and graphs, and what each one is good at. Then you practise seeing which one a problem is asking for. That takes many small puzzles and a pencil.</p><p>You’ll like it if you enjoy puzzles for their own sake. If you don’t, learn the first two rings well, and come back for the rest when you need it.</p><h2>Using AI while you learn</h2><dl class="rules"><dt>Draw it on paper</dt><dd>Move the boxes by hand before you write a line. If you can’t draw it, you can’t code it yet.</dd><dt>Ask for a hint only</dt><dd>Tell it not to give the answer. Try for twenty minutes before you ask for the first hint.</dd><dt>Say how slow it is</dt><dd>Guess first, then measure with a big input. Ask AI to check your reasoning, not to do it.</dd><dt>Explain it out loud</dt><dd>Interviews want to hear you think. Practise without help, and with a clock.</dd></dl><p class="ask"><b>Something to ask today:</b> I’m stuck on this problem. Don’t show me code or name the method. Ask me one question that would help me see it.</p><p>Last checked: 2026-12-29</p>
+<h2 id="data-structures--goals">Goals</h2>
+<p>From the outside in. Each ring ends with something you made.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Ring</th>
+<th>You can</th>
+<th>Project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ring 3</td>
+<td>Use lists, sets and dictionaries well</td>
+<td>A counter that finds the most used words in a book</td>
+</tr>
+<tr>
+<td>Ring 2</td>
+<td>Measure why one way is slower</td>
+<td>Two ways to search a million names, timed</td>
+</tr>
+<tr>
+<td>Ring 1</td>
+<td>Work with trees and graphs</td>
+<td>The shortest route across a map of your town</td>
+</tr>
+<tr>
+<td>Ring 0</td>
+<td>Pick the right one and defend it</td>
+<td>A spell checker that answers as you type</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures--stack">Stack</h2>
+<p>Verdicts are LearnKernel opinions. &quot;Used by&quot; is the share in the <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026 survey</a>, for the question in brackets. A dash means we have no figure.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Verdict</th>
+<th>Used by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One language you know</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>Python is fine. This is about ideas</td>
+</tr>
+<tr>
+<td>Arrays and hash maps</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>They solve most everyday problems</td>
+</tr>
+<tr>
+<td>Big O</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>How to say &quot;slow&quot; and mean it</td>
+</tr>
+<tr>
+<td>Sorting and searching</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>Know how they work, then use the built-in ones</td>
+</tr>
+<tr>
+<td>Trees and graphs</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>After arrays and hash maps feel easy</td>
+</tr>
+<tr>
+<td>Dynamic programming</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>Hard at first. Rare in daily work</td>
+</tr>
+<tr>
+<td>Interview puzzles</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>When you have interviews</td>
+</tr>
+<tr>
+<td>Memorising solutions</td>
+<td><b class="v skip">Skip</b></td>
+<td>-</td>
+<td>The next question will be different</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures--languages">Languages</h2>
+<ul>
+<li><a href="python.html">Python</a>. Easiest to read</li>
+<li><a href="java.html">Java</a>. Used by many university courses</li>
+<li><a href="cpp.html">C++</a>. For competitions, and to see the memory</li>
+</ul>
+<h2 id="data-structures--libraries-and-tools">Libraries and tools</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/networkx/networkx">networkx/networkx</a></td>
+<td>Graphs in Python, ready to use</td>
+<td>17k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/grantjenks/python-sortedcontainers">grantjenks/python-sortedcontainers</a></td>
+<td>Python lists that stay sorted</td>
+<td>4.0k</td>
+<td>2024-03-08</td>
+</tr>
+<tr>
+<td><a href="https://github.com/more-itertools/more-itertools">more-itertools/more-itertools</a></td>
+<td>Extra loop helpers such as sliding windows</td>
+<td>4.1k</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/HypothesisWorks/hypothesis">HypothesisWorks/hypothesis</a></td>
+<td>Tests your Python code with surprising inputs</td>
+<td>9.5k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Qiskit/rustworkx">Qiskit/rustworkx</a></td>
+<td>Faster graphs for Python</td>
+<td>1.9k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/google/guava">google/guava</a></td>
+<td>Extra Java collections from Google</td>
+<td>52k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vigna/fastutil">vigna/fastutil</a></td>
+<td>Compact Java collections for numbers</td>
+<td>2.3k</td>
+<td>2026-10-08</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jgrapht/jgrapht">jgrapht/jgrapht</a></td>
+<td>Graphs for Java</td>
+<td>2.8k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/abseil/abseil-cpp">abseil/abseil-cpp</a></td>
+<td>Fast C++ containers from Google</td>
+<td>18k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petgraph/petgraph">petgraph/petgraph</a></td>
+<td>Graphs for Rust</td>
+<td>4.1k</td>
+<td>2026-12-12</td>
+</tr>
+<tr>
+<td><a href="https://github.com/graphology/graphology">graphology/graphology</a></td>
+<td>Graphs for JavaScript</td>
+<td>1.8k</td>
+<td>2026-12-07</td>
+</tr>
+<tr>
+<td><a href="https://github.com/emirpasic/gods">emirpasic/gods</a></td>
+<td>Common data structures for Go</td>
+<td>17k</td>
+<td>2025-03-12</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RoaringBitmap/RoaringBitmap">RoaringBitmap/RoaringBitmap</a></td>
+<td>Very small sets of numbers</td>
+<td>4.0k</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/facebookresearch/faiss">facebookresearch/faiss</a></td>
+<td>Finds similar items among millions</td>
+<td>42k</td>
+<td>2026-12-28</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://cs50.harvard.edu/x/">CS50x, Harvard</a>. Starts gently, weeks 3 and 5 cover this</li>
+<li><a href="https://www.w3schools.com/dsa/dsa_intro.php">DSA Tutorial, W3Schools</a>. Short pages with animations</li>
+<li><a href="https://runestone.academy/ns/books/published/pythonds3/index.html">Problem Solving with Algorithms and Data Structures using Python, Runestone Academy</a>. Run Python code inside the book</li>
+<li><a href="https://www.coursera.org/learn/algorithms-part1">Algorithms, Part I, Princeton</a>. Well made university course in Java</li>
+<li><a href="https://www.coursera.org/learn/algorithms-part2">Algorithms, Part II, Princeton</a>. Graphs and text search, after Part I</li>
+<li><a href="https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/">Introduction to Algorithms, MIT OpenCourseWare</a>. A university course with more maths</li>
+<li><a href="https://fa26.datastructur.es/">CS 61B Data Structures, UC Berkeley</a>. Bigger projects in Java</li>
+<li><a href="https://usaco.guide/">USACO Guide</a>. A free path with practice problems</li>
+</ul>
+<h2 id="data-structures--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.boot.dev/courses/learn-data-structures-and-algorithms-python">Learn Data Structures and Algorithms in Python, Boot.dev</a></td>
+<td>You write code from the first lesson</td>
+<td>$33/month billed yearly</td>
+<td><a href="https://www.boot.dev/pricing">boot.dev</a></td>
+</tr>
+<tr>
+<td><a href="https://master.dev/courses/algorithms/">The Last Algorithms Course You'll Need, Master.dev</a></td>
+<td>One video course, in TypeScript</td>
+<td>$39/month</td>
+<td><a href="https://master.dev/join/">master.dev</a></td>
+</tr>
+<tr>
+<td><a href="https://neetcode.io/pro">NeetCode Pro</a></td>
+<td>Only needed for interview practice</td>
+<td>$199/year list price</td>
+<td><a href="https://neetcode.io/pro">neetcode.io</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures--books">Books</h2>
+<ul>
+<li><a href="https://opendatastructures.org/">Open Data Structures, Pat Morin</a>. Free textbook, clear and direct. Free to read</li>
+<li><a href="https://cses.fi/book/">Competitive Programmer's Handbook, Antti Laaksonen</a>. Short free book for problem solving. Free to read</li>
+<li><a href="https://jeffe.cs.illinois.edu/teaching/algorithms/">Algorithms, Jeff Erickson</a>. Free from the author, harder maths. Free to read</li>
+<li><a href="https://www.manning.com/books/grokking-algorithms-second-edition">Grokking Algorithms, Second Edition, Aditya Bhargava</a>. Friendly pictures for first-time learners. Paid</li>
+<li><a href="https://pragprog.com/titles/jwdsal2/a-common-sense-guide-to-data-structures-and-algorithms-second-edition/">A Common-Sense Guide to Data Structures and Algorithms, Jay Wengrow</a>. Plain explanations with little maths. Paid</li>
+</ul>
+<h2 id="data-structures--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=__vX2sjlpXU">Big-O notation in 5 minutes</a>, Michael Sambol. Big O in five minutes</li>
+<li><a href="https://www.youtube.com/watch?v=pkYVOmU3MgA">Data Structures and Algorithms in Python - Full Course for Beginners</a>, freeCodeCamp.org. A full beginner course in Python</li>
+<li><a href="https://www.youtube.com/watch?v=6Svu_ae5ebk">CS50x - Lecture 3 - Algorithms</a>, CS50. Searching and sorting, taught in class</li>
+<li><a href="https://www.youtube.com/watch?v=kPRA0W1kECg">15 Sorting Algorithms in 6 Minutes</a>, Timo Bingmann. Watch and hear many sorts</li>
+<li><a href="https://www.youtube.com/watch?v=ngCos392W4w">5 Simple Steps for Solving Any Recursive Problem</a>, Reducible. A method for thinking in recursion</li>
+<li><a href="https://www.youtube.com/watch?v=xlVX7dXLS64">Breadth First Search (BFS): Visualized and Explained</a>, Reducible. See breadth first search move</li>
+<li><a href="https://www.youtube.com/watch?v=EFg3u_E6eHU">How Dijkstra's Algorithm Works</a>, Spanning Tree. Shortest paths shown with pictures</li>
+<li><a href="https://www.youtube.com/watch?v=K1a2Bk8NrYQ">Understanding B-Trees: The Data Structure Behind Modern Databases</a>, Spanning Tree. Why databases use B-trees</li>
+<li><a href="https://www.youtube.com/watch?v=aPQY__2H3tE">5 Simple Steps for Solving Dynamic Programming Problems</a>, Reducible. Dynamic programming in five steps</li>
+</ul>
+<h2 id="data-structures--repositories-to-learn-from">Repositories to learn from</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/krahets/hello-algo">krahets/hello-algo</a></td>
+<td>A free illustrated book with runnable code</td>
+<td>134k</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TheAlgorithms/Python">TheAlgorithms/Python</a></td>
+<td>Almost every algorithm, in Python</td>
+<td>227k</td>
+<td>2026-12-22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/trekhleb/javascript-algorithms">trekhleb/javascript-algorithms</a></td>
+<td>JavaScript versions with explanations</td>
+<td>197k</td>
+<td>2026-07-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/TheAlgorithms/Java">TheAlgorithms/Java</a></td>
+<td>Java versions to read and compare</td>
+<td>68k</td>
+<td>2026-12-25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/williamfiset/algorithms">williamfiset/algorithms</a></td>
+<td>Clear Java versions, with videos</td>
+<td>19k</td>
+<td>2026-11-09</td>
+</tr>
+<tr>
+<td><a href="https://github.com/cp-algorithms/cp-algorithms">cp-algorithms/cp-algorithms</a></td>
+<td>Source of a deep algorithm reference</td>
+<td>12k</td>
+<td>2026-12-14</td>
+</tr>
+<tr>
+<td><a href="https://github.com/keon/algorithms">keon/algorithms</a></td>
+<td>Short Python examples by topic</td>
+<td>26k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/yangshun/tech-interview-handbook">yangshun/tech-interview-handbook</a></td>
+<td>Short study notes for interviews</td>
+<td>144k</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td><a href="https://github.com/neetcode-gh/leetcode">neetcode-gh/leetcode</a></td>
+<td>Solutions to compare with your own</td>
+<td>6.5k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jwasham/coding-interview-university">jwasham/coding-interview-university</a></td>
+<td>A long study plan, take what you need</td>
+<td>366k</td>
+<td>2026-11-07</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap">1945</td>
+<td>John von Neumann invented merge sort</td>
+<td><a href="https://en.wikipedia.org/wiki/Merge_sort">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1946</td>
+<td>John Mauchly made the first mention of binary search</td>
+<td><a href="https://en.wikipedia.org/wiki/Binary_search">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1956</td>
+<td>Edsger Dijkstra conceived his shortest path algorithm</td>
+<td><a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1959</td>
+<td>Tony Hoare developed quicksort</td>
+<td><a href="https://en.wikipedia.org/wiki/Quicksort">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1962</td>
+<td>Adelson-Velsky and Landis published the AVL tree, a self-balancing search tree</td>
+<td><a href="https://en.wikipedia.org/wiki/AVL_tree">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1968</td>
+<td>The A* search algorithm was first published</td>
+<td><a href="https://en.wikipedia.org/wiki/A*_search_algorithm">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1970</td>
+<td>Bayer and McCreight's paper on the B-tree was first circulated</td>
+<td><a href="https://en.wikipedia.org/wiki/B-tree">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2002</td>
+<td>Tim Peters implemented Timsort for Python</td>
+<td><a href="https://en.wikipedia.org/wiki/Timsort">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2022</td>
+<td>Python 3.11 was released with Powersort for sorting lists</td>
+<td><a href="https://en.wikipedia.org/wiki/Powersort">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2023</td>
+<td>Google DeepMind announced that AlphaDev found faster sorting algorithms</td>
+<td><a href="https://deepmind.google/blog/alphadev-discovers-faster-sorting-algorithms/">deepmind.google</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Go 1.24 brought a new map design based on Swiss Tables</td>
+<td><a href="https://go.dev/blog/swisstable">go.dev</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Researchers released a paper on a shortest path method that beats Dijkstra's time bound on some graphs</td>
+<td><a href="https://arxiv.org/abs/2504.17033">arxiv.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-structures--how-it-is-adapting-to-ai">How it is adapting to AI</h2>
+<p>What the numbers say:</p>
+<ul>
+<li>In 2025 Gemini 2.5 Deep Think solved 10 of 12 problems at the ICPC World Finals programming contest (<a href="https://deepmind.google/discover/blog/gemini-achieves-gold-level-performance-at-the-international-collegiate-programming-contest-world-finals/">source</a>).</li>
+<li>On over 50 open maths problems, Google says AlphaEvolve improved the best known answer in 20% of cases (May 2025) (<a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">source</a>).</li>
+<li>In an interviewing.io survey published in 2025, 81% of interviewers at the biggest tech companies said they suspected candidates of using AI to cheat (<a href="https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot">source</a>).</li>
+<li>In the same survey, none of the 52 interviewers from big tech companies said their company had dropped algorithm questions (<a href="https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot">source</a>).</li>
+<li>In October 2025 Meta started rolling out a coding interview where candidates can use AI, Hello Interview reports (<a href="https://www.hellointerview.com/blog/meta-ai-enabled-coding">source</a>).</li>
+<li>In the Stack Overflow 2026 survey, 48% said they trust AI when they can easily check the answer (<a href="https://survey.stackoverflow.co/2026/ai">source</a>).</li>
+</ul>
+<p>Our view:</p>
+<ul>
+<li><strong>AI helps with:</strong> explaining a solution step by step, writing test cases, drawing what a loop does.</li>
+<li><strong>Still your job:</strong> choosing. AI will give you an answer that works on ten items. You check what happens with ten million.</li>
+</ul>
+<h2 id="data-structures--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://docs.python.org/3/library/collections.html">Python: collections</a>. deque, Counter and more, already installed</li>
+<li><a href="https://docs.python.org/3/library/heapq.html">Python: heapq</a>. The built-in smallest-first queue</li>
+<li><a href="https://docs.python.org/3/library/bisect.html">Python: bisect</a>. Binary search that is already written</li>
+<li><a href="https://docs.python.org/3/howto/sorting.html">Python: Sorting techniques</a>. How to sort by your own rule</li>
+<li><a href="https://wiki.python.org/moin/TimeComplexity">Python wiki: Time Complexity</a>. Cost of each built-in operation</li>
+<li><a href="https://dev.java/learn/api/collections-framework/">Java: Collections Framework</a>. Official guide to Java containers</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Keyed_collections">MDN: Keyed collections</a>. Map and Set in JavaScript</li>
+<li><a href="https://xlinux.nist.gov/dads/">NIST Dictionary of Algorithms and Data Structures</a>. Short definitions of almost every term</li>
+<li><a href="https://algs4.cs.princeton.edu/home/">Algorithms, 4th edition book site</a>. University reference with Java code</li>
+</ul>
+<h2 id="data-structures--roadmap-sh">roadmap.sh</h2>
+<p>Follow the full roadmap there. Our own version is in the <a href="data-structures-topics.html">curriculum</a>.</p>
+<p><a href="https://roadmap.sh/datastructures-and-algorithms">datastructures-and-algorithms</a></p>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="software-architecture-topics.html"><small>Before</small>Software architecture: everything to learn</a><a class="next" href="data-structures-topics.html"><small>Next</small>Data structures: everything to learn</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

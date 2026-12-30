@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data | The LearnKernel book</title>
+<meta name="description" content="You turn raw data into answers people can use.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/data.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Data: chapters</summary><ol><li><a href="data.html" aria-current=page>Data</a></li><li><a href="data-topics.html">Data: everything to learn</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="field"><h1>Data</h1><p class="lead">You turn raw data into answers people can use.</p><h2>What the job is like</h2><p>Someone says, “Sales feel slow this month.” You open a table with forty thousand rows and find out if that’s true, where it’s true, and since when. Then you say it in one sentence.</p><p>A big part of the job is tidying. One city is spelled five ways, a date is missing, the same order is in there twice. After that you ask the table questions in SQL, and draw the answer so nobody has to read the table.</p><p>Later the road splits. Analysts explain what happened. Data engineers build the pipes that bring fresh numbers every morning. Data scientists guess what comes next. The first two rings are the same for all three.</p><p>You’ll like it if a number that looks wrong bothers you until you know why. You may not if you want a clear right answer every time. Often the honest answer is “we can’t tell from this.”</p><h2>Using AI while you learn</h2><dl class="rules"><dt>Say what a row is</dt><dd>One order? One customer? One day? Write it down before you ask anything, yourself or AI.</dd><dt>Count before and after</dt><dd>Check the number of rows on both sides of every join. AI writes joins that double your totals.</dd><dt>Keep people out of it</dt><dd>Don’t paste names, emails or company data into a chatbot. Describe the columns and make up three rows.</dd><dt>Finish with a sentence</dt><dd>What should someone do differently now? If a chart doesn’t help with that, leave it out.</dd></dl><p class="ask"><b>Something to ask today:</b> Here are my columns and my SQL. Don’t rewrite it. Ask me what one row means after each step, and stop me when a total could be counted twice.</p><p>Last checked: 2026-12-30</p>
+<h2 id="data--goals">Goals</h2>
+<p>From the outside in. Each ring ends with something you made.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Ring</th>
+<th>You can</th>
+<th>Project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ring 3</td>
+<td>Answer questions from a table</td>
+<td>Ten questions about a public dataset, in SQL</td>
+</tr>
+<tr>
+<td>Ring 2</td>
+<td>Clean, explore and chart data</td>
+<td>A notebook with three honest charts</td>
+</tr>
+<tr>
+<td>Ring 1</td>
+<td>Automate it, or predict from it</td>
+<td>A daily pipeline, or a first model with a baseline</td>
+</tr>
+<tr>
+<td>Ring 0</td>
+<td>Make someone act on it</td>
+<td>One page, one finding, one recommendation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data--stack">Stack</h2>
+<p>Verdicts are LearnKernel opinions. &quot;Used by&quot; is the share in the <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026 survey</a>, for the question in brackets. A dash means we have no figure.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Verdict</th>
+<th>Used by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQL</td>
+<td><b class="v learn">Learn</b></td>
+<td>58.4% (languages)</td>
+<td>The first skill in every data job</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><b class="v learn">Learn</b></td>
+<td>58.0% (languages)</td>
+<td>For everything SQL can't do</td>
+</tr>
+<tr>
+<td>pandas</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>The everyday tool for tables</td>
+</tr>
+<tr>
+<td>A spreadsheet</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>Still where many answers end up</td>
+</tr>
+<tr>
+<td>scikit-learn</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>After you can clean and explain data</td>
+</tr>
+<tr>
+<td>Power BI or Tableau</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>If you want an analyst job. Check local job ads</td>
+</tr>
+<tr>
+<td>DuckDB</td>
+<td><b class="v later">Later</b></td>
+<td>5.7% (databases)</td>
+<td>Fast analysis on your own computer</td>
+</tr>
+<tr>
+<td>Spark and Airflow</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>Data engineering only</td>
+</tr>
+<tr>
+<td>R</td>
+<td><b class="v skip">Skip</b></td>
+<td>4.5% (languages)</td>
+<td>Unless your university or field uses it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data--languages">Languages</h2>
+<ul>
+<li><a href="sql.html">SQL</a>. First</li>
+<li><a href="python.html">Python</a>. Second</li>
+<li><a href="r.html">R</a>. Statistics and research</li>
+<li><a href="bash.html">Bash</a>. Small automation</li>
+</ul>
+<h2 id="data--libraries-and-tools">Libraries and tools</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/pandas-dev/pandas">pandas-dev/pandas</a></td>
+<td>Tables in Python</td>
+<td>51k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/numpy/numpy">numpy/numpy</a></td>
+<td>Number arrays under most Python data tools</td>
+<td>34k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/duckdb/duckdb">duckdb/duckdb</a></td>
+<td>A SQL database that runs inside your program</td>
+<td>45k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pola-rs/polars">pola-rs/polars</a></td>
+<td>Faster tables, newer than pandas</td>
+<td>41k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/matplotlib/matplotlib">matplotlib/matplotlib</a></td>
+<td>The base Python charting library</td>
+<td>24k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/mwaskom/seaborn">mwaskom/seaborn</a></td>
+<td>Statistical charts with less code</td>
+<td>14k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jupyterlab/jupyterlab">jupyterlab/jupyterlab</a></td>
+<td>Notebooks for code, charts and notes</td>
+<td>15k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/scikit-learn/scikit-learn">scikit-learn/scikit-learn</a></td>
+<td>Classic machine learning</td>
+<td>69k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenRefine/OpenRefine">OpenRefine/OpenRefine</a></td>
+<td>Clean messy tables without writing code</td>
+<td>12k</td>
+<td>2026-12-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/metabase/metabase">metabase/metabase</a></td>
+<td>Open source dashboards on your database</td>
+<td>51k</td>
+<td>2026-12-30</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dbt-labs/dbt">dbt-labs/dbt</a></td>
+<td>Organised and tested SQL for teams</td>
+<td>14k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/airflow">apache/airflow</a></td>
+<td>Schedules data pipelines</td>
+<td>48k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/apache/spark">apache/spark</a></td>
+<td>For data too big for one machine</td>
+<td>45k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/streamlit/streamlit">streamlit/streamlit</a></td>
+<td>Turn a script into a small app</td>
+<td>47k</td>
+<td>2026-12-30</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://datacarpentry.org/spreadsheets-socialsci/">Data Organization in Spreadsheets, Data Carpentry</a>. No code needed, a gentle first step</li>
+<li><a href="https://sqlbolt.com/">SQLBolt, SQLBolt</a>. Short SQL lessons you run in the browser</li>
+<li><a href="https://cs50.harvard.edu/sql/">Introduction to Databases with SQL, Harvard CS50</a>. A full SQL course with problem sets</li>
+<li><a href="https://www.kaggle.com/learn">Kaggle Learn, Kaggle</a>. Short Python and pandas lessons with exercises</li>
+<li><a href="https://datacarpentry.org/python-ecology-lesson/">Data Analysis and Visualization in Python, Data Carpentry</a>. pandas and charts on a real dataset</li>
+<li><a href="https://learn.microsoft.com/en-us/training/career-paths/data-analyst">Training for Data Analysts, Microsoft Learn</a>. Analyst lessons built around Power BI</li>
+<li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp">Data Engineering Zoomcamp, DataTalksClub</a>. Project course for the engineering side</li>
+<li><a href="https://developers.google.com/machine-learning/crash-course">Machine Learning Crash Course, Google</a>. Clear first look at prediction</li>
+<li><a href="https://inria.github.io/scikit-learn-mooc/">Machine learning in Python with scikit-learn, Inria</a>. Careful model building with exercises</li>
+</ul>
+<h2 id="data--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.coursera.org/professional-certificates/google-data-analytics">Google Data Analytics Certificate, Coursera</a></td>
+<td>A guided start toward an analyst job</td>
+<td>$49/month</td>
+<td><a href="https://www.coursera.org/professional-certificates/google-data-analytics">coursera.org</a></td>
+</tr>
+<tr>
+<td><a href="https://www.coursera.org/professional-certificates/data-engineering">Data Engineering Certificate, DeepLearning.AI</a></td>
+<td>How data systems fit together</td>
+<td>$49/month</td>
+<td><a href="https://www.coursera.org/professional-certificates/data-engineering">coursera.org</a></td>
+</tr>
+<tr>
+<td><a href="https://www.coursera.org/specializations/machine-learning-introduction">Machine Learning Specialization, DeepLearning.AI</a></td>
+<td>A patient start on the data science side</td>
+<td>$49/month</td>
+<td><a href="https://www.coursera.org/specializations/machine-learning-introduction">coursera.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data--books">Books</h2>
+<ul>
+<li><a href="https://wesmckinney.com/book/">Python for Data Analysis, Wes McKinney</a>. pandas explained by its creator. Free to read</li>
+<li><a href="https://inferentialthinking.com/">Computational and Inferential Thinking, Adhikari, DeNero and Wagner</a>. Statistics learned through code, from Berkeley. Free to read</li>
+<li><a href="https://openstax.org/books/introductory-statistics-2e/pages/1-introduction">Introductory Statistics 2e, OpenStax</a>. A standard first statistics textbook. Free to read</li>
+<li><a href="https://allendowney.github.io/ThinkStats/">Think Stats, Allen Downey</a>. Statistics for people who can program. Free to read</li>
+<li><a href="https://clauswilke.com/dataviz/">Fundamentals of Data Visualization, Claus Wilke</a>. How to make honest, readable charts. Free to read</li>
+</ul>
+<h2 id="data--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=PdJzy956wo4">How to Create Pivot Table in Excel</a>, Kevin Stratvert. Pivot tables in a spreadsheet</li>
+<li><a href="https://www.youtube.com/watch?v=7mz73uXD9DA">SQL for Data Analytics - Learn SQL in 4 Hours</a>, Luke Barousse. SQL from the start, aimed at analysts</li>
+<li><a href="https://www.youtube.com/watch?v=r-uOLxNrNk8">Data Analysis with Python - Full Course for Beginners (Numpy, Pandas, Matplotlib, Seaborn)</a>, freeCodeCamp.org. Python analysis with pandas and charts</li>
+<li><a href="https://www.youtube.com/watch?v=vmEHCJofslg">Complete Python Pandas Data Science Tutorial! (Reading CSV/Excel files, Sorting, Filtering, Groupby)</a>, Keith Galli. pandas on its own, with real files</li>
+<li><a href="https://www.youtube.com/watch?v=qBigTkBLU6g">StatQuest: Histograms, Clearly Explained</a>, StatQuest with Josh Starmer. Read a histogram, the first statistics idea</li>
+<li><a href="https://www.youtube.com/watch?v=wQQR60KtnFY">Ultimate Data Analyst Bootcamp (24 Hours!) for FREE | SQL, Excel, Tableau, Power BI, Python, Azure</a>, Alex The Analyst. One long analyst course covering the main tools</li>
+<li><a href="https://www.youtube.com/watch?v=PHsC_t0j1dU">Data Engineering Course for Beginners</a>, freeCodeCamp.org. First look at data engineering</li>
+<li><a href="https://www.youtube.com/watch?v=i_LwzRVP7bg">Machine Learning for Everybody – Full Course</a>, freeCodeCamp.org. First machine learning</li>
+</ul>
+<h2 id="data--repositories-to-learn-from">Repositories to learn from</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/microsoft/Data-Science-For-Beginners">microsoft/Data-Science-For-Beginners</a></td>
+<td>Ten week beginner course with projects</td>
+<td>39k</td>
+<td>2026-12-19</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wesm/pydata-book">wesm/pydata-book</a></td>
+<td>Code and data for a full pandas book</td>
+<td>25k</td>
+<td>2025-10-17</td>
+</tr>
+<tr>
+<td><a href="https://github.com/guipsamora/pandas_exercises">guipsamora/pandas_exercises</a></td>
+<td>Practice pandas with real tables</td>
+<td>13k</td>
+<td>2025-10-17</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rfordatascience/tidytuesday">rfordatascience/tidytuesday</a></td>
+<td>A new real dataset to practise on weekly</td>
+<td>8.6k</td>
+<td>2026-12-21</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lerocha/chinook-database">lerocha/chinook-database</a></td>
+<td>Sample database for practising SQL</td>
+<td>2.7k</td>
+<td>2025-10-05</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dbt-labs/jaffle-shop">dbt-labs/jaffle-shop</a></td>
+<td>Small example dbt project to study</td>
+<td>417</td>
+<td>2026-12-16</td>
+</tr>
+<tr>
+<td><a href="https://github.com/DataExpert-io/data-engineer-handbook">DataExpert-io/data-engineer-handbook</a></td>
+<td>Links and projects for data engineers</td>
+<td>45k</td>
+<td>2026-11-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jakevdp/PythonDataScienceHandbook">jakevdp/PythonDataScienceHandbook</a></td>
+<td>Book notebooks, last updated 2024</td>
+<td>51k</td>
+<td>2024-06-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/ML-For-Beginners">microsoft/ML-For-Beginners</a></td>
+<td>Twelve week machine learning lessons</td>
+<td>93k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/DataTalksClub/machine-learning-zoomcamp">DataTalksClub/machine-learning-zoomcamp</a></td>
+<td>Build and deploy models through projects</td>
+<td>15k</td>
+<td>2026-12-25</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap">1970</td>
+<td>Edgar Codd published a paper on the relational model</td>
+<td><a href="https://www.ibm.com/history/relational-database">ibm.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1977</td>
+<td>John Tukey wrote the book Exploratory Data Analysis</td>
+<td><a href="https://en.wikipedia.org/wiki/Exploratory_data_analysis">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1979</td>
+<td>VisiCalc, an early spreadsheet, was released</td>
+<td><a href="https://en.wikipedia.org/wiki/VisiCalc">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">1986</td>
+<td>SQL became an American national standard</td>
+<td><a href="https://en.wikipedia.org/wiki/SQL">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2006</td>
+<td>Hadoop had its first release</td>
+<td><a href="https://en.wikipedia.org/wiki/Apache_Hadoop">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2008</td>
+<td>Development of pandas started</td>
+<td><a href="https://pandas.pydata.org/about/">pandas.pydata.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2013</td>
+<td>Apache Parquet 1.0 was released</td>
+<td><a href="https://en.wikipedia.org/wiki/Apache_Parquet">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2014</td>
+<td>Apache Spark was released</td>
+<td><a href="https://en.wikipedia.org/wiki/Apache_Spark">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2014</td>
+<td>Project Jupyter was announced</td>
+<td><a href="https://en.wikipedia.org/wiki/Project_Jupyter">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2018</td>
+<td>The GDPR privacy law began to apply</td>
+<td><a href="https://eur-lex.europa.eu/EN/legal-content/summary/general-data-protection-regulation-gdpr.html">eur-lex.europa.eu</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2024</td>
+<td>DuckDB 1.0.0 was announced</td>
+<td><a href="https://duckdb.org/2024/06/03/announcing-duckdb-100">duckdb.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>pandas 3.0.0 was released</td>
+<td><a href="https://pandas.pydata.org/docs/whatsnew/v3.0.0.html">pandas.pydata.org</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data--how-it-is-adapting-to-ai">How it is adapting to AI</h2>
+<p>What the numbers say:</p>
+<ul>
+<li>In a 2026 study, leading AI models got 39.1% and 60.5% of questions right on two SQL tests built to be as messy as a big company’s data (<a href="https://aclanthology.org/2026.findings-emnlp.1971/">source</a>).</li>
+<li>In a 2026 survey by dbt Labs, which sells data tools, 72% said they prioritize AI-assisted coding, but only 24% prioritize AI help with testing and running pipelines (<a href="https://www.prnewswire.com/news-releases/new-dbt-labs-report-finds-ai-driven-acceleration-is-outpacing-trust-and-governance-302741246.html">source</a>).</li>
+<li>In the same survey, 71% named wrong AI output reaching the people who use it as a top worry (<a href="https://www.prnewswire.com/news-releases/new-dbt-labs-report-finds-ai-driven-acceleration-is-outpacing-trust-and-governance-302741246.html">source</a>).</li>
+<li>Alteryx, which sells analysis tools, reports that 85% of analysts say AI insights now shape critical decisions (<a href="https://www.alteryx.com/resources/e-book/2026-state-of-the-data-analyst-the-rise-of-business-logic">source</a>).</li>
+<li>The same report says analysts spend up to 6 hours a week checking and correcting AI output (<a href="https://www.alteryx.com/resources/e-book/2026-state-of-the-data-analyst-the-rise-of-business-logic">source</a>).</li>
+<li>In Anaconda’s survey from January 2025, 43% of data science professionals felt unprepared for the challenges of AI (<a href="https://www.anaconda.com/newsroom/ai-shortfalls-and-security-risks-demand-open-source-collaboration-anaconda-finds-in-state-of-data-science-report">source</a>).</li>
+</ul>
+<p>Our view:</p>
+<ul>
+<li><strong>AI helps with:</strong> writing SQL and chart code, cleaning messy columns, suggesting things to look at.</li>
+<li><strong>Still your job:</strong> knowing what the numbers mean. A wrong join gives a confident, wrong total and no error. Check totals against a source you trust.</li>
+</ul>
+<h2 id="data--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/">PostgreSQL documentation</a>. Exact answers about SQL behaviour</li>
+<li><a href="https://www.sqlite.org/lang.html">SQL as understood by SQLite</a>. Reference for the small database</li>
+<li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a>. The official first steps in Python</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/index.html">pandas user guide</a>. The official guide to every table task</li>
+<li><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a>. Methods explained, also a good textbook</li>
+<li><a href="https://docs.getdbt.com/">dbt documentation</a>. Models, tests and project structure</li>
+<li><a href="https://airflow.apache.org/docs/apache-airflow/stable/index.html">Apache Airflow documentation</a>. Official pipeline scheduling reference</li>
+<li><a href="https://service-manual.ons.gov.uk/data-visualisation">Data visualisation service manual, UK ONS</a>. Official rules for clear charts</li>
+<li><a href="https://eur-lex.europa.eu/EN/legal-content/summary/general-data-protection-regulation-gdpr.html">GDPR summary, EUR-Lex</a>. Official summary of the privacy law</li>
+</ul>
+<h2 id="data--roadmap-sh">roadmap.sh</h2>
+<p>Follow the full roadmap there. We used its topic, not its text.</p>
+<p><a href="https://roadmap.sh/data-analyst">data-analyst</a>, <a href="https://roadmap.sh/ai-data-scientist">ai-data-scientist</a>, <a href="https://roadmap.sh/data-engineer">data-engineer</a>, <a href="https://roadmap.sh/bi-analyst">bi-analyst</a>, <a href="https://roadmap.sh/sql">sql</a>, <a href="https://roadmap.sh/python-data-analysis">python-data-analysis</a>, <a href="https://roadmap.sh/machine-learning">machine-learning</a></p>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="games-topics.html"><small>Before</small>Games: everything to learn</a><a class="next" href="data-topics.html"><small>Next</small>Data: everything to learn</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

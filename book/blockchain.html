@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockchain | The LearnKernel book</title>
+<meta name="description" content="You write small programs that hold money and that nobody can quietly change.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://www.learnkernel.site/book/blockchain.html">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../assets/logo/icon.svg?v=2" type="image/svg+xml">
+<script src="../assets/js/theme.js"></script>
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/book.css">
+</head>
+<body>
+<!-- Made by tools/book/build.py. Change that file or docs/book, not this one. -->
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a class="logo" href="../index.html"><svg viewBox="0 0 590 100" role="img" aria-label="LearnKernel"><path class="caret" d="M4 5h5c4 0 7 1.200 9 3.400C20 6.200 23 5 27 5h5v11h-4c-3 0-4.500 1.500-4.500 4.500v59c0 3 1.500 4.500 4.500 4.500h4v11h-5c-4 0-7-1.200-9-3.400C16 93.800 13 95 9 95H4V84h4c3 0 4.500-1.500 4.500-4.500v-59C12.500 17.500 11 16 8 16H4z"/><path class="pointer" d="M33.500 45.600 88.200 8.300c4.300-2.900 9.700 1.700 7.600 6.400L68.500 47.500a5 5 0 0 0 0 5L95.800 85.300c2.100 4.700-3.300 9.300-7.600 6.400L33.500 54.400a5.300 5.300 0 0 1 0-8.800z"/><path class="word" d="M123.9 77V23.4H138.9V64.9H167.3V77ZM191.7 77.9Q184.4 77.9 179.1 75.6Q173.9 73.3 171.1 68.6Q168.3 63.8 168.3 56.4Q168.3 49.1 171 44.4Q173.8 39.6 178.9 37.3Q184 34.9 191.1 34.9Q198.2 34.9 203.2 37.2Q208.2 39.5 210.8 44.2Q213.4 48.9 213.4 56.2V59H182.1Q182.1 62.2 183.1 64.4Q184.1 66.6 186.2 67.8Q188.3 68.9 191.6 68.9Q193.6 68.9 195.1 68.4Q196.7 67.9 197.8 67.1Q198.9 66.2 199.4 65Q200 63.8 200 62.3H213.4Q213.4 66 211.9 68.9Q210.4 71.9 207.6 73.9Q204.7 75.9 200.7 76.9Q196.7 77.9 191.7 77.9ZM182.2 51.8H199.4Q199.4 49.9 198.9 48.4Q198.3 47 197.3 46Q196.2 45 194.8 44.5Q193.3 44 191.5 44Q188.6 44 186.6 44.9Q184.7 45.9 183.6 47.6Q182.5 49.3 182.2 51.8ZM230 77.9Q227.1 77.9 224.5 77.4Q221.9 76.9 219.8 75.6Q217.7 74.3 216.5 72Q215.4 69.7 215.4 66.3Q215.4 61.7 217.4 58.9Q219.4 56.1 223.2 54.5Q227 53 232.3 52.4Q237.6 51.8 244.2 51.8V49.5Q244.2 47.7 243.4 46.5Q242.6 45.3 241.1 44.6Q239.6 44 237.3 44Q235.3 44 233.7 44.4Q232.1 44.9 231.2 45.7Q230.3 46.6 230.3 47.9V48.5H216.9Q216.8 48.2 216.8 47.9Q216.8 47.6 216.8 47.2Q216.8 43.5 219.2 40.7Q221.6 38 226.3 36.5Q230.9 34.9 237.5 34.9Q243.5 34.9 248.1 36.3Q252.7 37.7 255.2 40.6Q257.8 43.5 257.8 48.3V65.4Q257.8 66.7 258.5 67.5Q259.2 68.3 260.4 68.3H263.3V76.5Q262.4 76.9 260.4 77.4Q258.4 77.9 255.8 77.9Q252.9 77.9 250.7 77.3Q248.6 76.6 247.3 75.4Q246 74.1 245.5 72.5H245Q243.3 74.1 241.2 75.3Q239 76.6 236.2 77.3Q233.5 77.9 230 77.9ZM234.9 68.9Q236.7 68.9 238.4 68.4Q240 67.9 241.3 67Q242.7 66.1 243.4 64.7Q244.2 63.4 244.2 61.8V59Q239.3 59 235.9 59.6Q232.5 60.3 230.7 61.5Q229 62.8 229 64.8Q229 66.3 229.8 67.2Q230.6 68.1 232 68.5Q233.3 68.9 234.9 68.9ZM265 77V35.9H276.1L277.1 42.3H277.6Q278.6 40 280.1 38.4Q281.6 36.7 283.7 35.8Q285.8 34.9 288.2 34.9Q289.7 34.9 290.9 35.2Q292.1 35.4 292.8 35.7V47.3H288.1Q285.6 47.3 283.8 48Q282 48.7 280.8 50Q279.7 51.4 279.1 53.3Q278.6 55.3 278.6 57.7V77ZM294.7 77V35.9H305.9L306.8 42H307.4Q309 39.6 311.2 38.1Q313.4 36.5 316.1 35.7Q318.8 34.9 321.7 34.9Q326.5 34.9 329.8 36.6Q333 38.4 334.7 41.8Q336.4 45.2 336.4 50.3V77H322.7V52.2Q322.7 50.5 322.3 49.2Q321.9 48 321.1 47.1Q320.3 46.2 319.1 45.8Q317.8 45.4 316.3 45.4Q314 45.4 312.2 46.4Q310.4 47.5 309.3 49.3Q308.3 51.1 308.3 53.4V77ZM343.5 77V23.4H358.4V47.3L380.5 23.4H399L378.5 45.3L399.4 77H381.6L368 55.3L358.4 63.9V77ZM423.6 77.9Q416.3 77.9 411.1 75.6Q405.8 73.3 403 68.6Q400.3 63.8 400.3 56.4Q400.3 49.1 403 44.4Q405.8 39.6 410.9 37.3Q416 34.9 423 34.9Q430.2 34.9 435.2 37.2Q440.2 39.5 442.8 44.2Q445.4 48.9 445.4 56.2V59H414Q414.1 62.2 415.1 64.4Q416.1 66.6 418.2 67.8Q420.3 68.9 423.5 68.9Q425.5 68.9 427.1 68.4Q428.7 67.9 429.7 67.1Q430.8 66.2 431.4 65Q431.9 63.8 432 62.3H445.3Q445.3 66 443.8 68.9Q442.4 71.9 439.5 73.9Q436.7 75.9 432.7 76.9Q428.7 77.9 423.6 77.9ZM414.1 51.8H431.4Q431.4 49.9 430.8 48.4Q430.3 47 429.2 46Q428.2 45 426.8 44.5Q425.3 44 423.5 44Q420.6 44 418.6 44.9Q416.6 45.9 415.6 47.6Q414.5 49.3 414.1 51.8ZM449.7 77V35.9H460.8L461.8 42.3H462.3Q463.3 40 464.8 38.4Q466.3 36.7 468.4 35.8Q470.5 34.9 472.9 34.9Q474.4 34.9 475.6 35.2Q476.8 35.4 477.5 35.7V47.3H472.8Q470.3 47.3 468.5 48Q466.7 48.7 465.5 50Q464.4 51.4 463.8 53.3Q463.3 55.3 463.3 57.7V77ZM479.4 77V35.9H490.6L491.5 42H492.1Q493.7 39.6 495.9 38.1Q498.1 36.5 500.8 35.7Q503.5 34.9 506.4 34.9Q511.2 34.9 514.5 36.6Q517.7 38.4 519.4 41.8Q521.1 45.2 521.1 50.3V77H507.4V52.2Q507.4 50.5 507 49.2Q506.6 48 505.8 47.1Q505 46.2 503.8 45.8Q502.6 45.4 501 45.4Q498.7 45.4 496.9 46.4Q495.1 47.5 494 49.3Q493 51.1 493 53.4V77ZM548.6 77.9Q541.3 77.9 536 75.6Q530.8 73.3 528 68.6Q525.2 63.8 525.2 56.4Q525.2 49.1 528 44.4Q530.7 39.6 535.8 37.3Q540.9 34.9 548 34.9Q555.2 34.9 560.1 37.2Q565.1 39.5 567.7 44.2Q570.3 48.9 570.3 56.2V59H539Q539.1 62.2 540.1 64.4Q541.1 66.6 543.1 67.8Q545.2 68.9 548.5 68.9Q550.5 68.9 552.1 68.4Q553.6 67.9 554.7 67.1Q555.8 66.2 556.3 65Q556.9 63.8 556.9 62.3H570.3Q570.3 66 568.8 68.9Q567.3 71.9 564.5 73.9Q561.7 75.9 557.7 76.9Q553.6 77.9 548.6 77.9ZM539.1 51.8H556.3Q556.3 49.9 555.8 48.4Q555.2 47 554.2 46Q553.2 45 551.7 44.5Q550.3 44 548.4 44Q545.5 44 543.6 44.9Q541.6 45.9 540.5 47.6Q539.4 49.3 539.1 51.8ZM574.6 77V20.5H588.2V77Z"/></svg></a><a href="index.html">Contents</a><div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div></nav></header>
+<div class="cols"><aside><details open><summary>Blockchain: chapters</summary><ol><li><a href="blockchain.html" aria-current=page>Blockchain</a></li><li><a href="blockchain-topics.html">Blockchain: everything to learn</a></li></ol></details></aside><script>if (innerWidth < 1000) document.querySelector("aside details").open = false;</script>
+<main id="main">
+<article class="field"><h1>Blockchain</h1><p class="lead">You write small programs that hold money and that nobody can quietly change.</p><h2>What the job is like</h2><p>Picture a shared notebook that thousands of strangers hold a copy of. Anyone can add a line if they follow the rules, and nobody can quietly rub one out. You write small programs that live in that notebook.</p><p>Those programs are often short, and they’re often in charge of money. Once one is out, everybody can read it, and changing it may be impossible. So you write little, test a lot, and ask others to try to break it.</p><p>Around that there’s normal web work: a page, a wallet button, a server that watches what happened. There’s also a lot of noise. Prices, promises and scams sit right next to the real engineering.</p><p>You’ll like it if careful work with high stakes sounds good. You may not if you want to ship today and fix it tomorrow. And ask of every idea if an ordinary database would do. Often it would.</p><h2>Using AI while you learn</h2><dl class="rules"><dt>Use play money only</dt><dd>Practise on a test network. If a site wants real coins first, use another. Never type a real wallet’s secret words into anything, AI included.</dd><dt>Learn the old mistakes</dt><dd>Read about contracts that were robbed. Ask AI to walk you through one, step by step.</dd><dt>Reuse checked code</dt><dd>For tokens and permissions, start from a well-known library. Don’t let AI invent its own.</dd><dt>Let people attack it</dt><dd>AI can find some bugs. Before real money goes in, you need skilled people who look for the rest.</dd></dl><p class="ask"><b>Something to ask today:</b> Here is my practice contract. Don’t fix it. Who can call each function, and what is the worst thing each caller could do?</p><p>Last checked: 2026-12-29</p>
+<p><strong>Learn on test networks, where coins are free. Nothing here is advice to buy any.</strong></p>
+<h2 id="blockchain--goals">Goals</h2>
+<p>From the outside in. Each ring ends with something you made.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4 one">
+<thead>
+<tr>
+<th>Ring</th>
+<th>You can</th>
+<th>Project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ring 3</td>
+<td>Explain what a blockchain does, and what it doesn't</td>
+<td>Test coins, sent between two wallets you made</td>
+</tr>
+<tr>
+<td>Ring 2</td>
+<td>Write a small contract in Solidity</td>
+<td>A ticket contract on a test network</td>
+</tr>
+<tr>
+<td>Ring 1</td>
+<td>Test it and connect a page</td>
+<td>A page where friends claim a ticket</td>
+</tr>
+<tr>
+<td>Ring 0</td>
+<td>Find the holes before a thief does</td>
+<td>Your own contract, attacked by you, with a report</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain--stack">Stack</h2>
+<p>Verdicts are LearnKernel opinions. &quot;Used by&quot; is the share in the <a href="https://survey.stackoverflow.co/2026/technology/data">Stack Overflow 2026 survey</a>, for the question in brackets. A dash means we have no figure.</p>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Tool</th>
+<th>Verdict</th>
+<th>Used by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JavaScript</td>
+<td><b class="v learn">Learn</b></td>
+<td>62.0% (languages)</td>
+<td>Contracts need a page, and often tests</td>
+</tr>
+<tr>
+<td>Solidity</td>
+<td><b class="v learn">Learn</b></td>
+<td>0.8% (languages)</td>
+<td>The usual language for Ethereum contracts. A small field</td>
+</tr>
+<tr>
+<td>Foundry or Hardhat 3</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>To test contracts on your own computer</td>
+</tr>
+<tr>
+<td>A test network</td>
+<td><b class="v learn">Learn</b></td>
+<td>-</td>
+<td>Real practice with coins that are worth nothing</td>
+</tr>
+<tr>
+<td>OpenZeppelin Contracts</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>Reviewed building blocks, once you can read them</td>
+</tr>
+<tr>
+<td>Slither</td>
+<td><b class="v later">Later</b></td>
+<td>-</td>
+<td>Finds common mistakes in Solidity</td>
+</tr>
+<tr>
+<td>Rust with Anchor</td>
+<td><b class="v later">Later</b></td>
+<td>18.0% for Rust (languages)</td>
+<td>For Solana. Learn one chain first</td>
+</tr>
+<tr>
+<td>Truffle</td>
+<td><b class="v skip">Skip</b></td>
+<td>-</td>
+<td>Its repository is archived. Old tutorials still use it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain--languages">Languages</h2>
+<ul>
+<li><a href="javascript.html">JavaScript</a>. First</li>
+<li><a href="typescript.html">TypeScript</a>. Second. Most page libraries use it</li>
+<li><a href="rust.html">Rust</a>. Only if you choose Solana</li>
+</ul>
+<h2 id="blockchain--libraries-and-tools">Libraries and tools</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/argotorg/solidity">argotorg/solidity</a></td>
+<td>The language most Ethereum contracts use</td>
+<td>26k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/foundry-rs/foundry">foundry-rs/foundry</a></td>
+<td>Test contracts with tests written in Solidity</td>
+<td>11k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/NomicFoundation/hardhat">NomicFoundation/hardhat</a></td>
+<td>Test and deploy contracts with TypeScript</td>
+<td>8.5k</td>
+<td>2026-12-28</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenZeppelin/openzeppelin-contracts">OpenZeppelin/openzeppelin-contracts</a></td>
+<td>Reviewed contracts to build on</td>
+<td>27k</td>
+<td>2026-12-25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wevm/viem">wevm/viem</a></td>
+<td>Connects your code to a chain</td>
+<td>3.6k</td>
+<td>2026-12-29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wevm/wagmi">wevm/wagmi</a></td>
+<td>Wallet and contract hooks for React</td>
+<td>6.8k</td>
+<td>2026-12-17</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ethers-io/ethers.js">ethers-io/ethers.js</a></td>
+<td>The older, widely used client library</td>
+<td>8.7k</td>
+<td>2026-12-11</td>
+</tr>
+<tr>
+<td><a href="https://github.com/remix-project-org/remix-project">remix-project-org/remix-project</a></td>
+<td>Write and try contracts in the browser</td>
+<td>3.1k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/crytic/slither">crytic/slither</a></td>
+<td>Scans Solidity for known mistakes</td>
+<td>6.4k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/crytic/echidna">crytic/echidna</a></td>
+<td>Throws random inputs at your rules</td>
+<td>3.2k</td>
+<td>2026-12-27</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vyperlang/vyper">vyperlang/vyper</a></td>
+<td>Python-like language for contracts</td>
+<td>5.2k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ApeWorX/web3.py">ApeWorX/web3.py</a></td>
+<td>Talk to Ethereum from Python</td>
+<td>5.5k</td>
+<td>2026-12-15</td>
+</tr>
+<tr>
+<td><a href="https://github.com/otter-sec/anchor">otter-sec/anchor</a></td>
+<td>The usual framework for Solana programs</td>
+<td>5.2k</td>
+<td>2026-12-26</td>
+</tr>
+<tr>
+<td><a href="https://github.com/argotorg/sourcify">argotorg/sourcify</a></td>
+<td>Checks source code matches a deployed contract</td>
+<td>970</td>
+<td>2026-12-23</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain--free-courses">Free courses</h2>
+<ul>
+<li><a href="https://updraft.cyfrin.io/courses/blockchain-basics">Blockchain Basics, Cyfrin Updraft</a>. Starts from zero, with test coins only</li>
+<li><a href="https://www.coursera.org/learn/cryptocurrency">Bitcoin and Cryptocurrency Technologies, Princeton</a>. University lectures on how it works, free</li>
+<li><a href="https://speedrunethereum.com/">Speedrun Ethereum, BuidlGuidl</a>. Small projects, one after another</li>
+<li><a href="https://university.alchemy.com/">Alchemy University, Alchemy</a>. Free lessons and projects in the browser</li>
+<li><a href="https://ethereum.org/learn/">Learn about Ethereum, ethereum.org</a>. Plain explanations, in a sensible order</li>
+<li><a href="https://ethernaut.openzeppelin.com/">Ethernaut, OpenZeppelin</a>. Break practice contracts, legally</li>
+<li><a href="https://www.damnvulnerabledefi.xyz/">Damn Vulnerable DeFi, The Red Guild</a>. Harder security puzzles for later</li>
+</ul>
+<h2 id="blockchain--paid-courses">Paid courses</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Course</th>
+<th>Why</th>
+<th>Price</th>
+<th>Price source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.coursera.org/specializations/blockchain">Blockchain Specialization, University at Buffalo</a></td>
+<td>Four courses, more theory</td>
+<td>$59/month (Coursera Plus)</td>
+<td><a href="https://www.coursera.org/courseraplus">coursera.org</a></td>
+</tr>
+<tr>
+<td><a href="https://zerotomastery.io/courses/blockchain-developer-bootcamp/">Blockchain Developer Bootcamp, Zero To Mastery</a></td>
+<td>One path with projects</td>
+<td>$149</td>
+<td><a href="https://zerotomastery.io/courses/blockchain-developer-bootcamp/">zerotomastery.io</a></td>
+</tr>
+<tr>
+<td><a href="https://www.rareskills.io/solidity-bootcamp">Advanced Solidity and DeFi Bootcamp, RareSkills</a></td>
+<td>Mentored, only after you know Solidity</td>
+<td>$1,950 a month for 3 months</td>
+<td><a href="https://www.rareskills.io/solidity-bootcamp">rareskills.io</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain--books">Books</h2>
+<ul>
+<li><a href="https://masteringethereum.xyz/">Mastering Ethereum, 2nd edition, Antonopoulos, Wood and others</a>. How Ethereum works, read online. Free to read</li>
+<li><a href="https://bitcoinbook.cs.princeton.edu/">Bitcoin and Cryptocurrency Technologies, Narayanan and others</a>. Clear theory, with a free draft. Free to read</li>
+<li><a href="https://github.com/bitcoinbook/bitcoinbook">Mastering Bitcoin, Antonopoulos and Harding</a>. Keys, transactions and blocks in depth. Free to read</li>
+<li><a href="https://rareskills.io/zk-book">The RareSkills Book of Zero Knowledge, RareSkills</a>. For later: the maths behind zk proofs. Free to read</li>
+</ul>
+<h2 id="blockchain--youtube">YouTube</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=SSo_EIwHSd4">How does a blockchain work - Simply Explained</a>, Simply Explained. Six minutes, no maths</li>
+<li><a href="https://www.youtube.com/watch?v=_160oMzblY8">Blockchain 101 - A Visual Demo</a>, Anders Brownworth. See hashes and blocks change live</li>
+<li><a href="https://www.youtube.com/watch?v=xIDL_akeras">Blockchain 101 - Part 2 - Public / Private Keys and Signing</a>, Anders Brownworth. Then keys and signatures, shown the same way</li>
+<li><a href="https://www.youtube.com/watch?v=bBC-nXj3Ng4">But how does bitcoin actually work?</a>, 3Blue1Brown. How it really works underneath</li>
+<li><a href="https://www.youtube.com/watch?v=umepbfKp5rI">Learn Solidity, Blockchain Development, &amp; Smart Contracts | Powered By AI - Full Course (0 - 6)</a>, Patrick Collins. Then code, in a long course</li>
+<li><a href="https://www.youtube.com/watch?v=tgs5q-GJmg4">Introduction | Testing with Foundry</a>, Smart Contract Programmer. Short lessons on testing contracts</li>
+<li><a href="https://www.youtube.com/watch?v=pUWmJ86X_do">Smart Contract Audits, Security, and DeFi FULL Course | Learn smart contract auditing</a>, Patrick Collins. Security, after you can write contracts</li>
+</ul>
+<h2 id="blockchain--repositories-to-learn-from">Repositories to learn from</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c5 one">
+<thead>
+<tr>
+<th>Repository</th>
+<th>Why</th>
+<th>Stars</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/AmazingAng/WTF-Solidity">AmazingAng/WTF-Solidity</a></td>
+<td>Short Solidity lessons</td>
+<td>14k</td>
+<td>2026-11-25</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Cyfrin/foundry-full-course-cu">Cyfrin/foundry-full-course-cu</a></td>
+<td>Code for the Cyfrin Foundry course</td>
+<td>5.9k</td>
+<td>2026-07-08</td>
+</tr>
+<tr>
+<td><a href="https://github.com/scaffold-eth/scaffold-eth-2">scaffold-eth/scaffold-eth-2</a></td>
+<td>A working app to change</td>
+<td>2.1k</td>
+<td>2026-12-23</td>
+</tr>
+<tr>
+<td><a href="https://github.com/scaffold-eth/se-2-challenges">scaffold-eth/se-2-challenges</a></td>
+<td>Small builds, one idea each</td>
+<td>216</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OpenZeppelin/ethernaut">OpenZeppelin/ethernaut</a></td>
+<td>Puzzle contracts to break on test networks</td>
+<td>2.4k</td>
+<td>2026-12-24</td>
+</tr>
+<tr>
+<td><a href="https://github.com/theredguild/damn-vulnerable-defi">theredguild/damn-vulnerable-defi</a></td>
+<td>Contracts made to be attacked</td>
+<td>1.4k</td>
+<td>2025-03-21</td>
+</tr>
+<tr>
+<td><a href="https://github.com/crytic/building-secure-contracts">crytic/building-secure-contracts</a></td>
+<td>Security checklists and testing tutorials</td>
+<td>2.5k</td>
+<td>2026-10-22</td>
+</tr>
+<tr>
+<td><a href="https://github.com/solana-foundation/program-examples">solana-foundation/program-examples</a></td>
+<td>Example Solana programs to read</td>
+<td>1.4k</td>
+<td>2026-12-21</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain--history">History</h2>
+<div class="tw" tabindex="0" role="group" aria-label="Table"><table class="c4">
+<thead>
+<tr>
+<th>Year</th>
+<th>What happened</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space: nowrap">2008</td>
+<td>The Bitcoin white paper is posted to a mailing list</td>
+<td><a href="https://en.wikipedia.org/wiki/Bitcoin">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2009</td>
+<td>The Bitcoin network is created</td>
+<td><a href="https://en.wikipedia.org/wiki/Bitcoin">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2014</td>
+<td>Gavin Wood proposes Solidity</td>
+<td><a href="https://en.wikipedia.org/wiki/Solidity">wikipedia.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2015</td>
+<td>Ethereum's first live version, Frontier, starts</td>
+<td><a href="https://ethereum.org/history/">ethereum.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2016</td>
+<td>Ethereum forks after The DAO contract is drained</td>
+<td><a href="https://ethereum.org/history/">ethereum.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2020</td>
+<td>Ethereum's Beacon Chain starts, using staking</td>
+<td><a href="https://ethereum.org/history/">ethereum.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2022</td>
+<td>Ethereum stops mining and moves to proof of stake</td>
+<td><a href="https://ethereum.org/roadmap/merge/">ethereum.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2024</td>
+<td>Ethereum runs the Dencun upgrade</td>
+<td><a href="https://ethereum.org/history/">ethereum.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2025</td>
+<td>Ethereum runs the Pectra upgrade</td>
+<td><a href="https://ethereum.org/history/">ethereum.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>The date OpenZeppelin set for closing its hosted Defender platform, July 1. Its open source tools go on</td>
+<td><a href="https://www.openzeppelin.com/news/doubling-down-on-open-source-and-phasing-out-defender">openzeppelin.com</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>Solidity 0.9.0 is released</td>
+<td><a href="https://www.soliditylang.org/blog/">soliditylang.org</a></td>
+</tr>
+<tr>
+<td style="white-space: nowrap">2026</td>
+<td>Chainalysis counts a record $10 billion in crypto theft</td>
+<td><a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds">chainalysis.com</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="blockchain--how-it-is-adapting-to-ai">How it is adapting to AI</h2>
+<p>What the numbers say:</p>
+<ul>
+<li>In tests published in 2025, AI agents built exploits on past contracts worth $4.6 million in simulated funds (<a href="https://red.anthropic.com/2025/smart-contracts/">source</a>).</li>
+<li>In OpenAI’s own 2026 test, EVMbench, its GPT-5.3-Codex scored 71.0% at exploiting known contract bugs. The older GPT-5 scored 33.3% (<a href="https://openai.com/index/introducing-evmbench">source</a>).</li>
+<li>A 2026 study found agents could detect up to 65% of the flaws behind real incidents, but none carried out a whole attack (<a href="https://arxiv.org/abs/2603.10795">source</a>).</li>
+<li>Chainalysis saw recorded compromises rise from about two a week to over four in 2026, and says AI may contribute (<a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds">source</a>).</li>
+</ul>
+<p>Our view:</p>
+<ul>
+<li><strong>AI helps with:</strong> explaining a contract line by line, drafting tests, spotting common mistakes.</li>
+<li><strong>Still your job:</strong> security. A contract is hard to change once it is live, and stolen money rarely comes back.</li>
+</ul>
+<h2 id="blockchain--official-sources">Official sources</h2>
+<ul>
+<li><a href="https://ethereum.org/developers/docs/">Ethereum developer documentation</a>. Start with the introduction</li>
+<li><a href="https://docs.soliditylang.org/en/latest/">Solidity documentation</a>. The language, from its makers</li>
+<li><a href="https://getfoundry.sh/">Foundry documentation</a>. How to build and test</li>
+<li><a href="https://hardhat.org/docs">Hardhat 3 documentation</a>. The TypeScript choice</li>
+<li><a href="https://docs.openzeppelin.com/contracts/5.x/">OpenZeppelin Contracts documentation</a>. How to use the reviewed contracts</li>
+<li><a href="https://eips.ethereum.org/">Ethereum Improvement Proposals</a>. The written standards</li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/ir/2018/NIST.IR.8202.pdf">Blockchain Technology Overview, NIST IR 8202</a>. Neutral overview, including when not to use one</li>
+<li><a href="https://scs.owasp.org/sctop10/">OWASP Smart Contract Top 10</a>. The most common contract risks</li>
+<li><a href="https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica">MiCA, European Securities and Markets Authority</a>. The EU rules, from the regulator</li>
+</ul>
+<h2 id="blockchain--roadmap-sh">roadmap.sh</h2>
+<p>Follow the full roadmap there. Our own version is in the <a href="blockchain-topics.html">curriculum</a>.</p>
+<p><a href="https://roadmap.sh/blockchain">blockchain</a></p>
+</article>
+<nav class="pn" aria-label="Previous and next chapter"><a class="prev" href="data-structures-topics.html"><small>Before</small>Data structures: everything to learn</a><a class="next" href="blockchain-topics.html"><small>Next</small>Blockchain: everything to learn</a></nav>
+</main></div>
+<footer><p><a href="../index.html">LearnKernel</a> is free. <a href="index.html#download">Download the book as a PDF</a>.</p></footer>
+</body>
+</html>

@@ -14,7 +14,8 @@
 ```python run
 import random
 random.seed(3)
-words = "the baker talks and the teacher reads and the baker reads".split()
+text = "the baker talks and the teacher reads and the baker reads"
+words = text.split()
 
 follows = {}
 for word, after in zip(words, words[1:]):
