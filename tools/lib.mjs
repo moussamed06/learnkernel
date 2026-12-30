@@ -128,7 +128,8 @@ export const chips = (title, list, at = '') => list.length ? `
     <ul class="chips">${list.map(x => `<li><a href="${x.id}.html${at}">${x.fields && (x.lang || LANGS.includes(x)) ? mark(x.id) : ''}${x.name}</a></li>`).join('')}</ul>` : '';
 export const dots = '<div class="top"><i></i><i></i><i></i></div>';
 export const modes = '<div class="modes" role="group" aria-label="How the site looks"><button type="button" data-mode="dark" aria-pressed="true" title="Dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.6A7.5 7.5 0 0 1 7.4 3.5a7.5 7.5 0 1 0 9.1 9.1z" fill="currentColor"/></svg><span>Dark</span></button><button type="button" data-mode="calm" aria-pressed="false" title="Calm: less colour"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg><span>Calm</span></button></div>';
-export const page = ({ title, description, color = '#141414', css = '', js, body, made, id }) => `<!doctype html>
+export const SITE = 'https://www.learnkernel.site/';
+export const page = ({ file = '', title, description, color = '#141414', css = '', js, body, made, id }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -136,9 +137,20 @@ export const page = ({ title, description, color = '#141414', css = '', js, body
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="theme-color" content="${color}">
-<link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
-<link rel="icon" href="assets/logo/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+<link rel="canonical" href="${SITE}${file}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearnKernel">
+<meta property="og:url" content="${SITE}${file}">
+<meta property="og:title" content="${title.replace(' | LearnKernel', '')}">
+<meta property="og:description" content="${description}">
+<meta property="og:image" content="${SITE}assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Get to the core of programming. A map where every field is a line and every skill is a stop.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="assets/logo/icon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png?v=2">
 <script src="assets/js/theme.js"></script>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">

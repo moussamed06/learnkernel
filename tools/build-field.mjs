@@ -156,7 +156,7 @@ ${own.job ? `  <section class="sheet yellow" id="job">
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-  const html = page({ title: `${own.title} | LearnKernel`, description: `${esc(f.what)} The path, the tools, courses, videos and what AI changed.`, css: 'field.css', js: DEEP.includes(id) ? ['field.js', `lab-${id}.js`] : 'field.js', made: 'build-field.mjs', body });
+  const html = page({ file: `${id}.html`, title: `${own.title} | LearnKernel`, description: `${esc(f.what)} The path, the tools, courses, videos and what AI changed.`, css: 'field.css', js: DEEP.includes(id) ? ['field.js', `lab-${id}.js`] : 'field.js', made: 'build-field.mjs', body });
   writeFileSync(new URL(`${id}.html`, root), html);
   console.log(`${id}.html: ${total} parts, ${(html.length / 1024).toFixed(0)} KB`);
 };

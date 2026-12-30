@@ -47,7 +47,7 @@ ${p.path}${p.ai}${p.courses}${p.history}</main>
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-  writeFileSync(new URL(`${l.id}.html`, root), page({ title: `${l.name} for beginners: path, history and courses | LearnKernel`, description: `${esc(l.line)} What it is, a path from zero, courses, books, history and what AI gets wrong.`, css: 'field.css', js: 'field.js', made: 'build-lang.mjs', body }));
+  writeFileSync(new URL(`${l.id}.html`, root), page({ file: `${l.id}.html`, title: `${l.name} for beginners: path, history and courses | LearnKernel`, description: `${esc(l.line)} What it is, a path from zero, courses, books, history and what AI gets wrong.`, css: 'field.css', js: 'field.js', made: 'build-lang.mjs', body }));
 }
 
 const GROUPS = [
@@ -86,5 +86,5 @@ ${GROUPS.map(([name, note, ids], i) => `  <section class="sheet ${['paper', 'blu
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-writeFileSync(new URL('languages.html', root), page({ title: `Same program, ${L.length} languages | LearnKernel`, description: `One tiny program in ${L.length} programming languages, side by side, with a page for each: path, history, courses and books.`, css: 'field.css', js: [], made: 'build-lang.mjs', body }));
+writeFileSync(new URL('languages.html', root), page({ file: 'languages.html', title: `Same program, ${L.length} languages | LearnKernel`, description: `One tiny program in ${L.length} programming languages, side by side, with a page for each: path, history, courses and books.`, css: 'field.css', js: [], made: 'build-lang.mjs', body }));
 console.log(`${L.length} language pages and languages.html`);

@@ -63,7 +63,7 @@ ${p.path}${p.ai}${p.courses}${p.history}</main>
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-  writeFileSync(new URL(`${t.id}.html`, root), page({ id: t.id, title: `${t.name}, explained for beginners | LearnKernel`, description: `${esc(t.line)} Try it, see how it works step by step, then follow a free path.`, css: ['field.css', 'how.css'], js: ['field.js', 'how.js'], made: 'build-how.mjs', body }));
+  writeFileSync(new URL(`${t.id}.html`, root), page({ file: `${t.id}.html`, id: t.id, title: `${t.name}, explained for beginners | LearnKernel`, description: `${esc(t.line)} Try it, see how it works step by step, then follow a free path.`, css: ['field.css', 'how.css'], js: ['field.js', 'how.js'], made: 'build-how.mjs', body }));
 });
 
 const body = `<header class="fhero blue lhero">
@@ -94,5 +94,5 @@ ${HOW.map((g, i) => `  <section class="sheet ${['paper', 'yellow', 'green', 'pin
     <div class="big">${logo}</div>
   </div>
 </footer>`;
-writeFileSync(new URL('how-it-works.html', root), page({ title: 'How it works: from transistor to internet | LearnKernel', description: 'Transistors, binary, compilers, GPUs, memory, debugging, networks, servers, virtual machines and Git, explained for beginners with something to try on every page.', css: ['field.css', 'how.css'], js: [], made: 'build-how.mjs', body }));
+writeFileSync(new URL('how-it-works.html', root), page({ file: 'how-it-works.html', title: 'How it works: from transistor to internet | LearnKernel', description: 'Transistors, binary, compilers, GPUs, memory, debugging, networks, servers, virtual machines and Git, explained for beginners with something to try on every page.', css: ['field.css', 'how.css'], js: [], made: 'build-how.mjs', body }));
 console.log(`${T.length} topic pages and how-it-works.html`);
